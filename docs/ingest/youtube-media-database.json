@@ -1,0 +1,139 @@
+[
+  {
+    "id": "algorithmic-thought-01",
+    "title": "Algorithmic Thought and Machine Management",
+    "type": "Podcast / Video Recording",
+    "role": "Co-Host & Systems Architect",
+    "collaborator": "Sertaç (Robotics Engineer, USA)",
+    "duration": "45 Mins (Approx.)",
+    "status": "Planned / Recorded",
+    "language": "Turkish (with English-termed systems context)",
+    "summary": "Masaüstündeki can sıkıcı, tekrarlayan işleri otomatikleştirmek ve AI'ı bir sohbet robotu olarak değil, uzman bir sekreter gibi yönetmek üzerine pratik, felsefi ve teknik bir sohbet.",
+    "topics": [
+      "Yazılım dillerinin sentaksını ezberlemenin yerini alan 'algoritmik düşünce' ve Prompt Architecture.",
+      "Sertaç'ın Claude Code ile IDE açmadan kodlama deneyimi ve Barış'ın pi.dev ile self-hosted altyapısını kurma süreci.",
+      "Canlı Uygulama: AI'ı 'expert secretary' olarak yöneten felsefi ve mimari komutlar ('Bana kör noktamı göster', 'Cevap vermeden önce soru sor', 'Adım adım düşün').",
+      "SaaS ve No-Code illüzyonlarını devredışı bırakıp, doğrudan algoritmik düşünceye odaklanma."
+    ],
+    "links": {
+      "cal_booking": "cal.bparlan.com"
+    }
+  },
+  {
+    "id": "zincirgezen-08",
+    "title": "#ZincirGezen 08 | Blokzincir ve Teknoloji Okuryazarlığı Üzerine Sohbetler",
+    "type": "Live Stream / Broadcast",
+    "role": "Solo Creator",
+    "schedule": "Every Sunday 22:00 (Her Pazar 22.00)",
+    "platforms": "dLive, Twitch, YouTube, Facebook",
+    "language": "Turkish",
+    "summary": "Teknoloji, toplumsal farkındalık ve blokzincir okuryazarlığını artırmak amacıyla her Pazar canlı yayınlanan interaktif sohbet serisinin 8. bölümü.",
+    "topics": [
+      "Haftanın önemli küresel teknoloji ve yapay zeka olayları.",
+      "Merkeziyetsiz gelecek senaryoları, Web3 felsefesi ve bireysel dijital egemenlik."
+    ]
+  },
+  {
+    "id": "zincirgezen-07",
+    "title": "#ZincirGezen 07 | Blokzincir ve Teknoloji Okuryazarlığı Üzerine Sohbetler",
+    "type": "Live Stream / Broadcast",
+    "role": "Solo Creator",
+    "schedule": "Every Sunday 22:00 (Her Pazar 22.00)",
+    "platforms": "dLive, Twitch, YouTube, Facebook",
+    "language": "Turkish",
+    "summary": "Haftalık teknolojik analizler ve interaktif topluluk katılımıyla blokzincir dünyasının kodlarını çözen interaktif yayın.",
+    "topics": [
+      "Altcoin ekosistemlerindeki gelişmeler ve blokzincirli geleceğin toplumsal etkileri.",
+      "Teknolojik araçların sivil toplum aktörleri ve aktivistler tarafından pratik kullanımı."
+    ]
+  },
+  {
+    "id": "zincirgezen-06",
+    "title": "#ZincirGezen 06 | Blokzincir ve Teknoloji Okuryazarlığı",
+    "type": "Live Stream / Broadcast",
+    "role": "Solo Creator",
+    "schedule": "Every Sunday 22:00 (Her Pazar 22.00)",
+    "platforms": "dLive, Twitch, YouTube, Facebook",
+    "language": "Turkish",
+    "summary": "Platform ekonomisinden mülkiyet ekonomisine geçişi ve kullanıcı yerine 'operatör' olma felsefesini inceleyen yayın.",
+    "topics": [
+      "Büyük teknoloji şirketlerinin dikkati manipüle etme yöntemlerine karşı güvenlik ve farkındalık.",
+      "Kullanıcıların kendi verilerine, kimliklerine ve altyapılarına sahip olabilme standartları."
+    ]
+  },
+  {
+    "id": "zincirgezen-05",
+    "title": "#ZincirGezen 05 | Blokzincir ve Teknoloji Okuryazarlığı Üzerine",
+    "type": "Live Stream / Broadcast",
+    "role": "Solo Creator",
+    "schedule": "Every Sunday 22:00 (Her Pazar 22.00)",
+    "platforms": "dLive, Twitch, YouTube, Facebook",
+    "language": "Turkish",
+    "summary": "Bireysel teknolojik altyapı kurulumları ve dijital hayatta kalma modundan egemenlik moduna geçiş pratikleri.",
+    "topics": [
+      "Açık protokollerin kapalı platform bahçelerine (walled gardens) kıyasla sunduğu özgürlük alanı.",
+      "Blokzincir teknolojisinin spekülatif bir yatırım aracından öte, koordinasyon altyapısı olarak değeri."
+    ]
+  },
+  {
+    "id": "zincirgezen-04",
+    "title": "Bitcoin Madenciliği, İklim Krizi, Disruptive Altcoin’ler, Doge Coin, Altın | #ZincirGezen 04",
+    "type": "Live Stream / Broadcast",
+    "role": "Solo Creator",
+    "schedule": "Every Sunday 22:00 (Her Pazar 22.00)",
+    "platforms": "dLive, Twitch, YouTube, Facebook",
+    "language": "Turkish",
+    "summary": "Çevre-teknoloji dengesini, madenciliğin getirdiği enerji dönüşümünü ve finansal egemenlik araçlarını masaya yatıran derinlemesine canlı yayın.",
+    "topics": [
+      "Bitcoin Madenciliğinin karbon ayak izi, enerji tüketimi ve iklim krizi bağlamındaki gerçekleri.",
+      "Geleneksel bir değer koruma aracı olan Altın ile dijital egemenlik aracı Bitcoin'in karşılaştırılması.",
+      "Spekülatif rüzgarlar (Doge Coin vb.) ve yıkıcı (disruptive) altcoin projelerinin mimari analizleri."
+    ]
+  },
+  {
+    "id": "canli-yayin-03",
+    "title": "Harari’nin Pandemi Yorumu, Thodex Olayları, Algoritmalar, Çocuklar için Tavsiyeler | Canlı Yayın #03",
+    "type": "Live Stream / Broadcast",
+    "role": "Solo Creator",
+    "date": "April 25, 2021 (25 Nisan 2021)",
+    "platforms": "dLive, Twitch, YouTube, Facebook",
+    "language": "Turkish",
+    "summary": "Pandemi sonrasındaki dijital dönüşümü, yerel finansal şokları (Thodex) ve algoritmik kontrol mekanizmalarını inceleyen canlı yayın kaydı.",
+    "topics": [
+      "Yuval Noah Harari'nin pandemi yorumları ışığında dijital gözetim, verilerin merkezileşmesi ve blokzincir koruması.",
+      "Yalın Alpay'ın algoritma felsefesi üzerine değerlendirmeler ve insan davranışını şekillendiren algoritmik yapılar.",
+      "Thodex olayı: Merkezi borsaların riskleri, self-custody (bireysel cüzdan yönetimi) önemi ve finansal okuryazarlık.",
+      "Ebeveynlere ve çocuklara yönelik dijital hijyen, dikkat yönetimi ve teknolojik güvenlik tavsiyeleri."
+    ]
+  },
+  {
+    "id": "senin-derdin-ne-01",
+    "title": "#Sohbet #SeninDerdinNe | Dijital Ekosistem Geliştirmek",
+    "type": "Live Collaborative Session / Guest Speaker",
+    "role": "Co-Host & Invited Expert",
+    "collaborator": "Redif Ekinci",
+    "date": "May 19, 2021 (19 Mayıs 2021)",
+    "language": "Turkish",
+    "summary": "Sürdürülebilir dijital ekosistemler oluşturma, Kıbrıs'ın yerel teknolojik potansiyeli ve blokzincir koordinasyonu üzerine interaktif bir sohbet.",
+    "topics": [
+      "Yerel ve küresel teknolojik potansiyelin birleştirilmesi ve Kıbrıs'taki teknoloji girişimciliği ekosistemi.",
+      "Sivil toplum, sürdürülebilirlik ve teknolojik egemenliğin yerel tabanda nasıl inşa edilebileceği.",
+      "İletişim ve yeni medya dinamiklerinin toplumsal örgütlenmedeki rolü."
+    ]
+  },
+  {
+    "id": "techcamp-2018",
+    "title": "AI-Powered NLP and Automated Video Production Pipeline",
+    "type": "Recorded Presentation / Technical Demonstration",
+    "role": "Presenter & Developer",
+    "event": "UNIC TechCamp (University of Nicosia)",
+    "date": "2018",
+    "language": "English",
+    "summary": "Yapay zeka destekli ilk çalışmalarımdan biri olan, yapılandırılmış metin veya wiki içeriklerini otomatik video dosyalarına dönüştüren teknik mimarinin sunumu.",
+    "topics": [
+      "Text-to-Speech (TTS), otomatik görsel derleme ve video render motorlarının entegre edilmesi.",
+      "İçerik üretim maliyetlerini düşürme, bilgi okuryazarlığı ve bilginin otomatik görselleştirilmesi teorisi.",
+      "İletişim tasarımı ve yapay zeka entegrasyonu alanındaki erken dönem (2018) Ar-Ge çalışması."
+    ]
+  }
+]

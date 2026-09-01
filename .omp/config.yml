@@ -1,0 +1,18 @@
+project_id: bparlan-thirdwave
+project_slug: bparlan-thirdwave
+mode: application
+artifact_settings:
+  validation:
+    enabled: true
+  storage:
+    backend: local
+    root: .omp/artifacts
+  lineage:
+    track: true
+  legacy_handling:
+    strategy: preserve
+tooling:
+  environment_manager: none
+  fast_linter_formatter: none
+  pre_commit_framework: none
+  type_checker: typescript

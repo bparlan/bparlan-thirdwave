@@ -1,5 +1,5 @@
 import React from 'react';
-import { ThemeAccent } from '../Types';
+import { ThemeAccent } from './Types';
 
 interface HeaderProps {
   activeAccent: ThemeAccent;

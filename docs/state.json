@@ -1,0 +1,39 @@
+{
+  "mode": "milestone",
+  "milestone": "pending",
+  "spec": "generated",
+  "verification": "",
+  "status": "in-progress",
+  "auto_mode": false,
+  "phases": {
+    "spec": {
+      "retryCount": 0,
+      "lastRun": "2026-06-20T00:00:00Z",
+      "lastOutcome": "success"
+    },
+    "verify": {
+      "retryCount": 0,
+      "lastRun": "",
+      "lastOutcome": "success"
+    },
+    "implement": {
+      "retryCount": 0,
+      "lastRun": "2026-06-20T00:00:00Z",
+      "lastOutcome": "success"
+    },
+    "review": {
+      "retryCount": 0,
+      "lastRun": "2026-06-20T00:00:00Z",
+      "lastOutcome": "success"
+    },
+    "debug": {
+      "retryCount": 0,
+      "lastRun": "",
+      "lastOutcome": "success"
+    }
+  },
+  "fixes_applied": [],
+  "phase": "milestone",
+  "retryCount": 0,
+  "lastOutcome": "success"
+}

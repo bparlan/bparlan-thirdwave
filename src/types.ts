@@ -1,9 +1,28 @@
+export interface ConsultTier {
+  title: string;
+  duration: string;
+  description: string;
+  cta: string;
+}
+
+export interface OnChainAddressInfo {
+  address: string;
+  label: string;
+}
+
+export interface ConsultServiceData {
+  title: string;
+  intro: string;
+  tiers: ConsultTier[];
+  onChainSupport: Record<string, OnChainAddressInfo>;
+}
+
 export interface SocialLink {
   name: string;
   url: string;
   category: 'Social' | 'Writing' | 'Formality' | 'Community' | 'Aggregator';
-  icon: string;
   description?: string;
+  icon?: string;
 }
 
 export interface ActiveEngagement {
@@ -25,12 +44,9 @@ export interface EducationalOffer {
 
 export interface Web3ResearchItem {
   title: string;
-  platform: string;
-  url: string;
-  type: string;
   summary: string;
+  url: string;
   date?: string;
-  buttonText?: string;
 }
 
 export interface TimelineEvent {
