@@ -1,5 +1,5 @@
 import { ThemeAccent, WalletAccent } from './Types';
-import { Terminal, Globe, BookOpen, Layers, Zap, Folder } from 'lucide-react';
+import { Terminal, Globe, BookOpen, Layers, Zap, Folder, Shield } from 'lucide-react';
 import React from 'react';
 
 export const getAccentForTab = (tab: string): ThemeAccent => {
@@ -58,6 +58,15 @@ export const getAccentForTab = (tab: string): ThemeAccent => {
         nodeName: 'CYAN_ALLIANCE',
         isDarkText: true
       };
+    case 'privacy':
+      return {
+        primary: '#525252',
+        glow: 'rgba(82, 82, 82, 0.15)',
+        bgBg: '#000000',
+        accent: '#a3a3a3',
+        nodeName: 'NEUTRAL_PROTOCOL',
+        isDarkText: false
+      };
     default:
       return {
         primary: '#BD0000',
@@ -94,7 +103,7 @@ export const getCategoryColor = (category: string): string => {
   }
 };
 
-export const getTabIcon = (id: string, className: string, style: React.CSSProperties): JSX.Element => {
+export const getTabIcon = (id: string, className: string, style: React.CSSProperties): React.ReactElement => {
   switch (id) {
     case 'bio': return React.createElement(Terminal, { className, style });
     case 'links': return React.createElement(Globe, { className, style });
@@ -102,6 +111,7 @@ export const getTabIcon = (id: string, className: string, style: React.CSSProper
     case 'active': return React.createElement(Folder, { className, style });
     case 'consult': return React.createElement(Layers, { className, style });
     case 'partners': return React.createElement(Zap, { className, style });
+    case 'privacy': return React.createElement(Shield, { className, style });
     default: return React.createElement(Folder, { className, style });
   }
 };

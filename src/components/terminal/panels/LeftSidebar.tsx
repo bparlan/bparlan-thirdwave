@@ -17,6 +17,7 @@ const TABS = [
   { id: 'partners', label: '~/partners', desc: 'Alliances' },
   { id: 'research', label: '~/research', desc: 'Publications' },
   { id: 'links', label: '~/links', desc: 'Node Links' },
+  { id: 'privacy', label: '~/privacy', desc: 'Policy' },
 ];
 
 export const LeftSidebar: React.FC<LeftSidebarProps> = ({

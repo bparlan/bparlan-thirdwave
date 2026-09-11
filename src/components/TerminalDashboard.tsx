@@ -107,7 +107,12 @@ export default function TerminalDashboard() {
           copyAddressToClipboard={copyAddressToClipboard}
         />
       </div>
-      <Footer activeAccent={activeAccent} hoveredBottomLink={hoveredBottomLink} setHoveredBottomLink={setHoveredBottomLink} />
+      <Footer
+          activeAccent={activeAccent}
+          hoveredBottomLink={hoveredBottomLink}
+          setHoveredBottomLink={setHoveredBottomLink}
+          onPrivacyClick={() => setActiveTab('privacy')}
+        />
     </div>
   );
 }

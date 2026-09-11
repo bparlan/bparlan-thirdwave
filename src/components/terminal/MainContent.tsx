@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Terminal, Globe, BookOpen, Layers, Zap, Folder, ExternalLink, ArrowRight, Search, Check, Copy, Calendar, Send } from 'lucide-react';
+import { Terminal, Globe, BookOpen, Layers, Zap, Folder, ExternalLink, ArrowRight, Search, Check, Copy, Calendar, Send, Shield } from 'lucide-react';
 import { ThemeAccent } from './Types';
 import { getCategoryColor } from './ThemeUtils';
 import { BIO_SUMMARY, WEB3_RESEARCH, WALLETS, COLLABORATION_PARTNERS, ACTIVE_ENGAGEMENTS, CONSULT_DATA } from '../../data';
@@ -228,6 +228,85 @@ export const MainContent: React.FC<MainContentProps> = ({
                     )}
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'privacy' && (
+            <div id="viewport_privacy" className="space-y-8" style={monoFont}>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight uppercase flex items-center gap-3 border-b py-4 border-neutral-800" style={monoFont}>
+                <Shield className="w-6 h-6 shrink-0" style={{ color: activeAccent.primary }} />
+                <span>~/PRIVACY_POLICY</span>
+              </h2>
+              <div className="max-w-4xl space-y-6 text-neutral-300 leading-relaxed text-sm">
+                <div className="p-6 border border-neutral-800 bg-neutral-950">
+                  <p className="text-neutral-500 text-xs uppercase mb-2">Last Updated</p>
+                  <p className="text-white font-bold">September 2026</p>
+                </div>
+
+                <section className="space-y-4">
+                  <h3 className="text-lg font-bold text-white uppercase tracking-tight border-b border-neutral-800 pb-2">What I Collect</h3>
+                  <ul className="space-y-3 ml-4">
+                    <li className="flex items-start gap-2">
+                      <span className="text-neutral-600 mt-1">→</span>
+                      <span><span className="text-white font-bold">Email address</span>, submitted voluntarily when you claim a PeaceDrop token.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-neutral-600 mt-1">→</span>
+                      <span><span className="text-white font-bold">Wallet address</span>, if you connect one instead of using email-based claim delivery.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-neutral-600 mt-1">→</span>
+                      <span><span className="text-white font-bold">Standard technical data</span> (IP address, browser type) collected automatically by Crossmint, the platform used to process claims.</span>
+                    </li>
+                  </ul>
+                </section>
+
+                <section className="space-y-4">
+                  <h3 className="text-lg font-bold text-white uppercase tracking-tight border-b border-neutral-800 pb-2">How It's Used</h3>
+                  <ul className="space-y-3 ml-4">
+                    <li className="flex items-start gap-2">
+                      <span className="text-neutral-600 mt-1">→</span>
+                      <span>To deliver your claimed token.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-neutral-600 mt-1">→</span>
+                      <span>To contact you about this or future PeaceDrop-related work, if you've opted in.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-neutral-600 mt-1">→</span>
+                      <span><span className="text-white font-bold">I do not sell your data.</span> I do not share it beyond what's needed to operate the claim.</span>
+                    </li>
+                  </ul>
+                </section>
+
+                <section className="space-y-4">
+                  <h3 className="text-lg font-bold text-white uppercase tracking-tight border-b border-neutral-800 pb-2">Third-Party Processing</h3>
+                  <p>Token claims are processed via <a href="https://crossmint.com" target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-neutral-300">Crossmint (crossmint.com)</a>, which handles wallet creation and token delivery on my behalf. Their privacy policy governs their handling of your data: <a href="https://crossmint.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-neutral-300">crossmint.com/legal/privacy-policy</a></p>
+                </section>
+
+                <section className="space-y-4">
+                  <h3 className="text-lg font-bold text-white uppercase tracking-tight border-b border-neutral-800 pb-2">Your Rights</h3>
+                  <p>You can request deletion of your email from my records at any time by contacting <a href="mailto:bparlan@gmail.com" className="text-white underline hover:text-neutral-300">bparlan@gmail.com</a>.</p>
+                </section>
+
+                <section className="space-y-4 pt-6 border-t border-neutral-800">
+                  <h3 className="text-lg font-bold text-white uppercase tracking-tight">Contact</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="p-4 border border-neutral-800 bg-neutral-950">
+                      <div className="text-xs text-neutral-500 uppercase mb-1">Name</div>
+                      <div className="text-white font-bold">Barış Parlan</div>
+                    </div>
+                    <div className="p-4 border border-neutral-800 bg-neutral-950">
+                      <div className="text-xs text-neutral-500 uppercase mb-1">Email</div>
+                      <a href="mailto:bparlan@gmail.com" className="text-white font-bold hover:text-neutral-300">bparlan@gmail.com</a>
+                    </div>
+                    <div className="p-4 border border-neutral-800 bg-neutral-950">
+                      <div className="text-xs text-neutral-500 uppercase mb-1">Website</div>
+                      <a href="https://bparlan.com" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-neutral-300">bparlan.com</a>
+                    </div>
+                  </div>
+                </section>
               </div>
             </div>
           )}
