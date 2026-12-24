@@ -60,4 +60,6 @@ All notable changes to this project will be documented in this file.
 - Personal yearly posts are open to readers but left out of search engines, feeds and agent files
 - Added the peaceDrop logo, icons on the links of peaceDrop and digiTale, a large language button on the blog, and one numbered block per consulting option
 - Fixed the empty space below pages on phones
+- Gave blog pages the same frame as the other pages: header with all switches, menu and fixed footer
+- Marked the blog as live on the building page, with numbers counted at build time
 - Updated Vite and closed the development server to the network, because of a critical flaw in Vite

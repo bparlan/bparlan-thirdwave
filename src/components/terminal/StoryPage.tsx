@@ -58,7 +58,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ tab, story, accent, moving
         </section>
       );
     })}
-    <section className="space-y-3 max-w-3xl">
+    <section className="space-y-3">
       <h3 className="text-lg font-bold text-white">{story.linksTitle}</h3>
       <LinkButtons links={story.links} subject={story.title} />
     </section>

@@ -1,15 +1,76 @@
 import '../index.css';
-import { applyTextSize, readComfort, saveComfort } from '../comfort';
+import { applyTextSize, type Comfort, readComfort, saveComfort } from '../comfort';
+import { drawHexField, followMouse, runFrames } from '../components/terminal/hexField';
+import { CONTENT } from '../data';
 import { loadTracking, readConsent, saveConsent } from '../tracking';
 
-// Text size: the same saved choice as on the other pages.
+// The three switches in the top bar, with the same saved choice as on the other pages.
+const { comfort: words, headerWords } = CONTENT.site;
+const screen = document.getElementById('grand_terminal_screen')!;
+const canvas = document.getElementById('background') as HTMLCanvasElement;
+const switchFor = (name: string) => document.querySelector<HTMLButtonElement>(`[data-switch="${name}"]`)!;
+const pauseIcon = switchFor('motion').innerHTML;
+const playIcon = document.getElementById('play_icon')!.innerHTML;
+
 let comfort = readComfort();
-applyTextSize(comfort.text);
-document.getElementById('text_size')?.addEventListener('click', () => {
-  comfort = { ...comfort, text: (comfort.text + 1) % 3 };
+let stopBackground = () => {};
+followMouse();
+
+const showComfort = () => {
+  const { text, motion, background } = comfort;
+  applyTextSize(text);
+  screen.toggleAttribute('data-still', !motion);
+  stopBackground();
+  canvas.hidden = background === 0;
+  stopBackground = background > 0 ? runFrames(time => drawHexField(canvas, canvas.dataset.color!, background, time), 12, motion, 1) : () => {};
+
+  const name = (button: HTMLButtonElement, label: string) => {
+    button.title = label;
+    button.setAttribute('aria-label', label);
+  };
+  (switchFor('text').firstElementChild as HTMLElement).style.fontSize = `${0.875 + text * 0.2}rem`;
+  switchFor('motion').innerHTML = motion ? pauseIcon : playIcon;
+  switchFor('background').firstElementChild!.textContent = ['·', '░', '▓'][background];
+  name(switchFor('text'), `${words.textSize}: ${words.textSizes[text]}`);
+  name(switchFor('motion'), `${words.motion}: ${motion ? words.motionOn : words.motionOff}`);
+  name(switchFor('background'), `${words.background}: ${words.backgrounds[background]}`);
+};
+const change = (part: Partial<Comfort>) => {
+  comfort = { ...comfort, ...part };
   saveComfort(comfort);
-  applyTextSize(comfort.text);
-});
+  showComfort();
+};
+switchFor('text').addEventListener('click', () => change({ text: (comfort.text + 1) % 3 }));
+switchFor('motion').addEventListener('click', () => change({ motion: !comfort.motion }));
+switchFor('background').addEventListener('click', () => change({ background: (comfort.background + 1) % 3 }));
+showComfort();
+
+// The word that types itself in the top bar.
+const headerWord = document.getElementById('header_word')!;
+let word = 0;
+let letters = headerWords[0].length;
+let erasing = false;
+const type = () => {
+  if (!comfort.motion) {
+    headerWord.textContent = headerWords[word];
+    setTimeout(type, 1000);
+    return;
+  }
+  const whole = headerWords[word].length;
+  if (erasing && letters === 0) {
+    erasing = false;
+    word = (word + 1 + Math.floor(Math.random() * (headerWords.length - 1))) % headerWords.length;
+  } else if (!erasing && letters >= whole) {
+    erasing = true;
+    setTimeout(type, 1800);
+    return;
+  } else {
+    letters += erasing ? -1 : 1;
+  }
+  headerWord.textContent = headerWords[word].slice(0, letters);
+  setTimeout(type, erasing ? 60 : 110);
+};
+type();
 
 // Tracking: loads only after the visitor agreed, here or on another page.
 const banner = document.getElementById('consent');
@@ -48,12 +109,16 @@ if (links.length > 0) {
   const current = bar.querySelector('[data-index-current]')!;
   const label = current.textContent;
   const headings = [...new Set(links.map(link => link.dataset.index!))].map(id => document.getElementById(id)!);
+  const main = document.querySelector('main')!;
   let shown = -2;
 
   const mark = () => {
     // The last heading that has passed the bar at the top. At the end of the page, short last parts count too.
-    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    const now = atEnd ? headings.length - 1 : headings.filter(heading => heading.getBoundingClientRect().top < 130).length - 1;
+    // Phones scroll the page, desktops only the content.
+    const area = main.scrollHeight > main.clientHeight + 2 ? main : document.documentElement;
+    const atEnd = area.scrollTop > 0 && area.scrollTop + area.clientHeight >= area.scrollHeight - 2;
+    const top = area === main ? main.getBoundingClientRect().top : 0;
+    const now = atEnd ? headings.length - 1 : headings.filter(heading => heading.getBoundingClientRect().top < top + 100).length - 1;
     if (now === shown) return;
     shown = now;
     for (const link of links) {
@@ -64,7 +129,7 @@ if (links.length > 0) {
     current.textContent = links[now]?.textContent ?? label;
   };
   let waiting = false;
-  window.addEventListener(
+  document.addEventListener(
     'scroll',
     () => {
       if (waiting) return;
@@ -74,7 +139,7 @@ if (links.length > 0) {
         mark();
       });
     },
-    { passive: true },
+    { passive: true, capture: true },
   );
   mark();
   bar.addEventListener('click', event => {

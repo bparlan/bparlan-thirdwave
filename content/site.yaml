@@ -219,10 +219,19 @@ building:
         # https://github.com/bparlan/grouppay is not publicly visible (404)
         - label: VIEW REPO
     - title: Blog
-      status: Seed
-      description: My WordPress archive, rebuilt as a fast and stable blog.
+      status: Live
+      description: "Everything I have written since {blog.since}, in Turkish and English: essays, fiction and poetry, technical notes. Rescued from WordPress and rebuilt as plain, fast pages that people and AI agents can both read."
+      # {blog.…} is counted from the files in content/blog at every build.
+      stats:
+        - { value: "{blog.posts}", label: posts }
+        - { value: "{blog.words}", label: words }
+        - { value: "{blog.span}", label: "years, {blog.years}" }
+        - { value: "{blog.comments}", label: reader comments }
       links:
-        - label: READ
+        - label: ENGLISH ({blog.english})
+          url: /blog
+        - label: TÜRKÇE ({blog.turkish})
+          url: /blog/turkce/
 
 # ---- Articles: long pages about one subject, with their own address. They are not in the menu, so link to them.
 # tab: the menu page the article belongs to. It gives the color and the "back" link.

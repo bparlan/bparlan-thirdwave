@@ -201,6 +201,16 @@ export const MainContent: React.FC<MainContentProps> = ({
                           {a.status && <span className="text-xs px-2 py-0.5 border font-bold uppercase shrink-0" style={{ borderColor: activeAccent.primary, color: activeAccent.accent }}>{a.status}</span>}
                       </div>
                       <p className="text-sm text-white"><RichText text={a.description} /></p>
+                      {a.stats && (
+                          <dl className="grid grid-cols-2 gap-px bg-neutral-700 border border-neutral-700">
+                              {a.stats.map(stat => (
+                                  <div key={stat.label} className="flex flex-col-reverse justify-end bg-neutral-950 p-3">
+                                      <dt className="text-xs text-neutral-300">{stat.label}</dt>
+                                      <dd className="text-xl font-extrabold tracking-tight" style={{ color: activeAccent.accent }}>{stat.value}</dd>
+                                  </div>
+                              ))}
+                          </dl>
+                      )}
                       {a.problem && <div className="text-xs text-neutral-200 italic">{building.problemLabel} {a.problem}</div>}
                       {a.architecture && <div className="text-xs text-neutral-200 italic">{building.architectureLabel} {a.architecture}</div>}
                       {a.notes && (

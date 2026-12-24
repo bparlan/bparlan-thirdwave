@@ -1,12 +1,15 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Play } from 'lucide-react';
 import { type Heading, listed, partsOf, type Post, postsIn, relatedTo, shownDate, type Tag, tagAddress, tagName, tagsOf, translationFor } from '../../content/blog';
 import { ConsentBox } from '../components/terminal/ConsentBanner';
+import { DEFAULT_COMFORT } from '../comfort';
 import { Footer } from '../components/terminal/Footer';
+import { Header } from '../components/terminal/Header';
+import { HEX_FIELD_CLASS } from '../components/terminal/hexField';
 import { NewsletterForm } from '../components/terminal/NewsletterForm';
 import { LeftSidebar } from '../components/terminal/panels/LeftSidebar';
 import { RichText } from '../components/terminal/RichText';
-import { getAccentForTab } from '../components/terminal/ThemeUtils';
+import { getAccentForTab, getTabIcon } from '../components/terminal/ThemeUtils';
 import { CONTENT } from '../data';
 import { hasTracking } from '../tracking';
 
@@ -48,26 +51,21 @@ const BackLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href,
   <a href={href} className="inline-flex items-center gap-2 text-sm hover:underline underline-offset-4" style={{ color: accent.accent }}><ArrowLeft className="w-4 h-4" /> {children}</a>
 );
 
+/** The same frame as TerminalDashboard. On phones the whole page scrolls, on desktop only the content. */
 const Shell: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div
     id="grand_terminal_screen"
-    className="relative min-h-dvh flex flex-col text-neutral-200 bg-black font-mono border-[5px]"
+    className="relative w-full min-h-dvh lg:h-dvh flex flex-col items-stretch justify-start text-neutral-200 bg-black font-mono border-[5px] isolate"
     style={{ borderColor: accent.primary, '--accent': accent.primary, '--accent-text': accent.accent, '--on-accent': '#000000' } as React.CSSProperties}
   >
-    <header className="lg:sticky lg:top-0 lg:z-20 border-b h-[calc(2.5rem+1px)] sm:h-[calc(3rem+1px)] flex items-stretch justify-between text-xs font-bold tracking-tight shrink-0 bg-[#0a0a0a]" style={{ borderColor: accent.primary, color: accent.accent }}>
-      <div className="flex items-center">
-        <button type="button" id="text_size" aria-label={site.comfort.textSize} title={site.comfort.textSize} className="comfort-switch w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center leading-none cursor-pointer">Aa</button>
-        <a href="/" className="ml-3 uppercase hover:underline underline-offset-4">{site.headerName}</a>
-      </div>
-      <span className="flex items-center px-4">{label}</span>
-    </header>
-    <div className="flex-1 flex flex-col lg:flex-row items-stretch">
-      <div className="lg:sticky lg:top-[calc(3rem+1px)] lg:h-[calc(100dvh-3rem-6px)] flex shrink-0">
-        <LeftSidebar activeTab="blog" hoveredTab={null} setHoveredTab={() => {}} />
-      </div>
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:pt-8 2xl:px-10">{children}</main>
+    <canvas id="background" data-color={accent.accent} aria-hidden="true" className={HEX_FIELD_CLASS} />
+    <Header activeAccent={accent} pageLabel={label} typewriterText={site.headerWords[0]} comfort={DEFAULT_COMFORT} setComfort={() => {}} />
+    <template id="play_icon"><Play className="w-5 h-5" /></template>
+    <div className="flex-1 flex flex-col lg:flex-row items-stretch justify-start lg:min-h-0">
+      <LeftSidebar activeTab="blog" hoveredTab={null} setHoveredTab={() => {}} />
+      <main className="relative flex-1 lg:overflow-y-auto p-4 sm:p-6 lg:pt-2 2xl:px-10 scrollbar-thin min-w-0">{children}</main>
     </div>
-    {hasTracking && <div id="consent" hidden className="sticky bottom-0 z-10"><ConsentBox accentColor={accent.primary} /></div>}
+    {hasTracking && <div id="consent" hidden className="sticky bottom-0 z-10 lg:static shrink-0"><ConsentBox accentColor={accent.primary} /></div>}
     <Footer activeAccent={accent} hoveredBottomLink={null} setHoveredBottomLink={() => {}} />
   </div>
 );
@@ -112,9 +110,12 @@ const ByYear: React.FC<{ posts: Post[] }> = ({ posts }) => (
 );
 
 const Heading: React.FC<{ title: string; language?: React.ReactNode; children?: React.ReactNode }> = ({ title, language, children }) => (
-  <header className="space-y-5 border-b border-neutral-800 pb-6">
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{title}</h1>
+  <header className="space-y-6">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b py-4 border-neutral-800">
+      <h1 className="text-xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-3 min-w-0">
+        {getTabIcon('blog', 'w-7 h-7 shrink-0', { color: accent.primary })}
+        <span className="min-w-0 break-words">{title}</span>
+      </h1>
       {language}
     </div>
     {children && <div className="text-base max-w-[75ch]">{children}</div>}
@@ -278,7 +279,7 @@ const IndexLinks: React.FC<{ headings: Heading[] }> = ({ headings }) => (
 
 /** Phones and laptops: a slim bar that stays on top, says where the reader is, and opens the list. */
 const IndexBar: React.FC<{ headings: Heading[]; label: string }> = ({ headings, label }) => (
-  <details id="index_bar" className="sticky top-0 lg:top-[calc(3rem+1px)] z-10 -mx-4 sm:mx-0 border-y sm:border border-neutral-700 bg-neutral-950 text-sm min-[1400px]:hidden">
+  <details id="index_bar" className="sticky top-0 z-10 -mx-4 sm:mx-0 border-y sm:border border-neutral-700 bg-neutral-950 text-sm min-[1400px]:hidden">
     <summary className="flex items-center gap-3 px-4 py-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
       <span data-index-place className="shrink-0 font-bold" style={{ color: accent.accent }}>{headings.length}</span>
       <span data-index-current className="min-w-0 flex-1 truncate font-bold text-white">{label}</span>
@@ -306,7 +307,7 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
   return (
     <Shell label={blog.label}>
       <div className={showsIndex ? 'min-[1400px]:grid min-[1400px]:grid-cols-[minmax(0,75ch)_17rem] min-[1400px]:gap-10' : ''}>
-      <article className="space-y-8 max-w-[75ch] min-w-0">
+      <article className="space-y-8 max-w-[75ch] min-w-0 pt-4">
         <BackLink href={post.lang === 'en' && !section.yearOnly ? blog.address : sectionAddress(section.id)}>{post.lang === 'en' ? (section.yearOnly ? section.nameEn : text.allPosts) : section.name}</BackLink>
         <header className="space-y-3 border-b border-neutral-800 pb-6">
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight break-words">{post.title}</h1>
@@ -359,7 +360,7 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
       </article>
       {showsIndex && (
         <aside className="hidden min-[1400px]:block">
-          <nav aria-label={text.index} className="sticky top-[calc(3rem+2rem)] max-h-[calc(100dvh-8rem)] overflow-y-auto border-l border-neutral-800 pl-4 text-xs space-y-3">
+          <nav aria-label={text.index} className="sticky top-4 max-h-[calc(100dvh-10rem)] overflow-y-auto border-l border-neutral-800 pl-4 text-xs space-y-3">
             <p className="font-bold text-white">{text.index}</p>
             <IndexLinks headings={headings} />
           </nav>
@@ -372,7 +373,7 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
 
 export const NotFoundPage: React.FC = () => (
   <Shell label="404">
-    <div className="space-y-6 max-w-[75ch]">
+    <div className="space-y-6 max-w-[75ch] pt-4">
       <h1 className="text-2xl sm:text-3xl font-bold text-white">{blog.notFound.title}</h1>
       <p className="text-base">{blog.notFound.text}</p>
       <p className="text-base" lang="tr">{blog.notFound.textTr}</p>

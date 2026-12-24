@@ -82,6 +82,7 @@ const bodies: Record<SitePage['tab'], (content: SiteContent) => string> = {
           `## ${project.title}`,
           project.status && `Status: ${project.status}`,
           project.description,
+          project.stats && list(project.stats.map(stat => `${stat.value} ${stat.label}`)),
           project.problem && `${building.problemLabel} ${project.problem}`,
           project.architecture && `${building.architectureLabel} ${project.architecture}`,
           project.notes && list(project.notes.map(note => `${note.date}: ${note.text}`)),

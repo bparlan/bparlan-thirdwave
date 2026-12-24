@@ -37,6 +37,7 @@ export const ComfortSwitches: React.FC<ComfortSwitchesProps> = ({ comfort, onCha
       {switches.map(({ label, change, face }) => (
         <button
           key={Object.keys(change)[0]}
+          data-switch={Object.keys(change)[0]}
           type="button"
           title={label}
           aria-label={label}

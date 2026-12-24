@@ -11,7 +11,7 @@ export const TAB_IDS = ['bio', 'active', 'journey', 'peacedrop', 'consult', 'par
 const URL_PATTERN = /^(https?:\/\/[^\s/]+\.[^\s]+|mailto:[^\s@]+@[^\s@]+)$/;
 
 // A page of this site, optionally with one project: /building#darkwire
-const INTERNAL_PATTERN = /^\/[a-z0-9-]*(#[a-z0-9-]+)?$/;
+const INTERNAL_PATTERN = /^\/[a-z0-9/-]*(#[a-z0-9-]+)?$/;
 
 // YAML reads an unquoted 2026 as a number; accept it as text.
 const text = z.preprocess(
@@ -225,6 +225,8 @@ const shape = z.strictObject({
         title: text,
         status: text.optional(),
         description: richText,
+        /** Large numbers. {blog.posts} and the other {blog.…} words are counted at build time. */
+        stats: z.array(z.strictObject({ value: text, label: text })).optional(),
         problem: text.optional(),
         architecture: text.optional(),
         notes: z.array(z.strictObject({ date: text, text: richText })).optional(),
@@ -366,8 +368,8 @@ const shape = z.strictObject({
 
 // Every link inside the site must lead to a page, and to a project if it names one.
 export const contentSchema = shape.superRefine((content, context) => {
-  const addresses = new Set([...pagesOf(content).map(page => page.address), content.blog.address]);
-  if (addresses.size < content.menu.length + content.articles.length + 1) {
+  const addresses = new Set([...pagesOf(content).map(page => page.address), content.blog.address, content.blog.turkish.address]);
+  if (addresses.size < content.menu.length + content.articles.length + 2) {
     context.addIssue({ code: 'custom', path: ['articles'], message: 'use an address that another page already has' });
   }
   const building = content.menu.find(item => item.tab === 'active')?.address;

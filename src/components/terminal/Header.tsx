@@ -24,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({ activeAccent, pageLabel, typewri
       <div className="flex items-center gap-2 min-w-0">
         <ComfortSwitches comfort={comfort} onChange={setComfort} />
         <span className="ml-1 sm:ml-2 font-mono text-[14px] sm:text-xs tracking-tight uppercase truncate">
-          <span style={{ color: activeAccent.accent }}>{CONTENT.site.headerName}</span> <span className="text-neutral-600">//</span> <span aria-hidden="true" className="text-white font-extrabold">{typewriterText}</span><span aria-hidden="true" className="text-white animate-blink-sharp select-none ml-0.5">█</span>
+          <span style={{ color: activeAccent.accent }}>{CONTENT.site.headerName}</span> <span className="text-neutral-600">//</span> <span id="header_word" aria-hidden="true" className="text-white font-extrabold">{typewriterText}</span><span aria-hidden="true" className="text-white animate-blink-sharp select-none ml-0.5">█</span>
         </span>
       </div>
 

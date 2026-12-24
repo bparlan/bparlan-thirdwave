@@ -17,6 +17,8 @@ The YAML parser and validator run only at build time and are not sent to the bro
 `tracking` holds the Google tag ID and the Mailchimp site script. `src/tracking.ts` loads them only after the visitor accepts the banner (`ConsentBanner.tsx`). The privacy page has a button to change the choice.
 
 ## Projects
+`stats` shows large numbers. `{blog.posts}`, `{blog.words}`, `{blog.years}` and similar words are counted from the blog at every build, so they never get old. The list is in `content/plugin.ts`.
+
 Only `title` and `description` are required. `status`, `problem`, `architecture`, `notes` and `links` are optional, and a link without a `url` is shown as "(soon)".
 
 ## Pages and Search

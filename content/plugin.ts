@@ -4,7 +4,7 @@ import { createServer, type Plugin, type ViteDevServer } from 'vite';
 import type { BlogPage } from '../src/blog/render';
 import { pagesOf } from '../src/pages';
 import { agentFilesFor } from './agents';
-import { blogTextsFor, loadPosts, redirectsFor, rssFor } from './blog';
+import { blogTextsFor, listed, loadPosts, redirectsFor, rssFor } from './blog';
 import { parseContent, type SiteContent } from './schema';
 import { blogHeadFor, headFor, robotsFor, sitemapFor } from './seo';
 
@@ -25,7 +25,30 @@ const checkedContent = (source: string) => {
   if (missing.length > 0) {
     throw new Error(`Missing files in public/:\n  ${missing.join('\n  ')}\nFor YouTube preview images, run: npm run video-images`);
   }
-  return content;
+  return withBlogNumbers(content);
+};
+
+/** Fills in {blog.posts} and the like, so the numbers on the page never get old. */
+const withBlogNumbers = (content: SiteContent): SiteContent => {
+  const posts = listed(loadPosts(content));
+  const years = posts.map(post => post.date.slice(0, 4)).sort();
+  const words = posts.reduce((sum, post) => sum + post.markdown.split(/\s+/).length, 0);
+  const numbers: Record<string, string> = {
+    posts: String(posts.length),
+    english: String(posts.filter(post => post.lang === 'en').length),
+    turkish: String(posts.filter(post => post.lang === 'tr').length),
+    words: `${(Math.floor(words / 1000) * 1000).toLocaleString('en')}+`,
+    comments: String(posts.reduce((sum, post) => sum + post.comments.length, 0)),
+    since: years[0],
+    years: `${years[0]} to ${years.at(-1)}`,
+    span: String(Number(years.at(-1)) - Number(years[0])),
+  };
+  return JSON.parse(
+    JSON.stringify(content).replace(/\{blog\.(\w+)\}/g, (match, name: string) => {
+      if (!numbers[name]) throw new Error(`content/site.yaml: ${match} is unknown. Use one of: ${Object.keys(numbers).join(', ')}`);
+      return numbers[name];
+    }),
+  );
 };
 
 const readContent = () => checkedContent(readFileSync(CONTENT_FILE, 'utf8'));
