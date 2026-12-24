@@ -15,7 +15,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ activeAccent, pageLabel, typewriterText, comfort, setComfort }) => {
   return (
     <header
-      className="border-b h-[calc(2.5rem+1px)] sm:h-[calc(3rem+1px)] flex items-stretch justify-between text-xs font-mono font-bold tracking-tight uppercase shrink-0 rounded-none bg-[#0a0a0a]"
+      className="top-bar border-b h-[calc(2.5rem+1px)] sm:h-[calc(3rem+1px)] flex items-stretch justify-between text-xs font-mono font-bold tracking-tight uppercase shrink-0 rounded-none bg-neutral-950"
       style={{
         borderColor: activeAccent.primary,
         color: activeAccent.primary

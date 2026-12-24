@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ExternalLink, ArrowRight, Search, Check, Copy, Mail } from 'lucide-react';
+import { ExternalLink, ArrowDown, ArrowRight, Search, Check, Copy, Mail } from 'lucide-react';
 import { ThemeAccent } from './Types';
 import { getCategoryColor, getWalletAccent } from './ThemeUtils';
 import { EventList } from './MediaCards';
@@ -15,7 +15,7 @@ import { ArticlePage } from './ArticlePage';
 import type { Article } from '../../pages';
 import { toAnchor } from '../../anchor';
 
-const { about, building, consult, partners, research, links, privacy } = CONTENT;
+const { site, about, building, consult, partners, research, links, privacy } = CONTENT;
 const { newsletter } = about;
 const { tracking } = CONTENT;
 
@@ -57,12 +57,16 @@ export const MainContent: React.FC<MainContentProps> = ({
   // An article takes the place of the menu page it belongs to.
   const activeTab = article ? null : tab;
   const mainRef = useRef<HTMLElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
 
   // Runs once the new page is on screen: go to the linked project, or back to the top.
   const showTarget = () => {
     const target = anchor && document.getElementById(anchor);
     if (target) target.scrollIntoView({ block: 'center' });
-    else [mainRef.current, document.getElementById('grand_terminal_screen')].forEach(area => area && (area.scrollTop = 0));
+    else {
+      mainRef.current!.scrollTop = 0;
+      window.scrollTo(0, 0);
+    }
   };
 
   return (
@@ -73,17 +77,24 @@ export const MainContent: React.FC<MainContentProps> = ({
 
         {activeTab === 'bio' && (
           <div id="viewport_bio" className="flex-1 flex flex-col justify-between gap-6 lg:gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-neutral-800 pb-3 sm:pb-0 [&>:first-child]:border-b-0">
+            <div className="hidden lg:flex flex-wrap items-center justify-between gap-x-4 border-b border-neutral-800 pb-3 sm:pb-0 [&>:first-child]:border-b-0">
               <PageHeading as="div" tab={tab} text={about.heading} accent={activeAccent} />
               <div className="text-xs font-bold" style={{ color: activeAccent.accent }}>{about.handleLabel} {about.handle.toUpperCase()}</div>
             </div>
 
-            <div className="flex items-center justify-between gap-8">
-              <div className="min-w-0 space-y-3 2xl:[@media(min-height:1000px)]:space-y-6">
-                <div>
-                  <h1 className="text-3xl font-extrabold text-white uppercase tracking-tight">{about.name}</h1>
+            {/* Desktop: name and details beside the globe. Phones: name, globe and an arrow fill the first screen, the details follow. */}
+            <div className="flex flex-col gap-6 lg:grid xl:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-8 lg:gap-y-3 2xl:[@media(min-height:1000px)]:gap-y-6">
+              <div className="start-screen flex flex-col justify-between gap-3 lg:contents">
+                <div className="self-end w-full">
+                  <h1 className="text-[clamp(2.25rem,11.5vw,3.25rem)] leading-tight font-extrabold text-white tracking-tight">{about.name}</h1>
                   <div className="text-lg font-bold mt-1 text-white">{">"} {about.headline}</div>
                 </div>
+                <div className="xl:col-start-2 xl:row-start-1 xl:row-span-2 self-center"><AsciiScene scene="globe" color={activeAccent.accent} moving={moving} phone /></div>
+                <button type="button" onClick={() => detailsRef.current!.scrollIntoView({ behavior: moving ? 'smooth' : 'auto' })} aria-label={site.readMore} className="scroll-hint lg:hidden self-center px-4 py-1 cursor-pointer" style={{ color: activeAccent.accent }}>
+                  <ArrowDown className="w-7 h-7" />
+                </button>
+              </div>
+              <div ref={detailsRef} className="min-w-0 space-y-3 scroll-mt-16 xl:col-start-1 xl:row-start-2 2xl:[@media(min-height:1000px)]:space-y-6">
                 <p className="text-sm uppercase text-neutral-200 border border-neutral-700 px-4 py-2 bg-neutral-950">{about.highlight}</p>
                 {[
                   { title: about.rolesTitle, items: about.roles },
@@ -102,7 +113,6 @@ export const MainContent: React.FC<MainContentProps> = ({
                   </section>
                 ))}
               </div>
-              <AsciiScene scene="globe" color={activeAccent.accent} moving={moving} />
             </div>
 
             <p className="text-base lg:leading-[1.6] text-neutral-200"><RichText text={about.bio} /></p>
@@ -110,7 +120,7 @@ export const MainContent: React.FC<MainContentProps> = ({
             {/* Attached to the bottom edge of the panel, and visible there while the rest scrolls. */}
             <section
               className="-mx-4 -mb-4 sm:-mx-6 sm:-mb-6 2xl:-mx-10 px-4 sm:px-6 2xl:px-10 py-4 lg:py-3 2xl:[@media(min-height:1000px)]:py-6 border-t-2 flex flex-col xl:flex-row xl:items-center justify-between gap-4 xl:gap-8 lg:[@media(min-height:700px)]:sticky lg:[@media(min-height:700px)]:-bottom-6"
-              style={{ borderColor: activeAccent.primary, backgroundColor: `color-mix(in srgb, ${activeAccent.primary} 16%, #000000)` }}
+              style={{ borderColor: activeAccent.primary, backgroundColor: `color-mix(in srgb, ${activeAccent.primary} var(--tint), var(--color-black))` }}
             >
               <div>
                 <h2 className="text-xl font-extrabold text-white flex items-center gap-3">
@@ -242,8 +252,8 @@ export const MainContent: React.FC<MainContentProps> = ({
               {/* One below the other on every screen, so that each option stands on its own. */}
               <ol className="space-y-8 sm:space-y-10 max-w-5xl">
                 {consult.services.map((service, i) => (
-                  <li key={service.title} className="frame border-2 bg-neutral-950" style={{ borderColor: `color-mix(in srgb, ${activeAccent.primary} 45%, #000000)` }}>
-                    <div className="flex items-stretch" style={{ backgroundColor: `color-mix(in srgb, ${activeAccent.primary} 16%, #000000)` }}>
+                  <li key={service.title} className="frame border-2 bg-neutral-950" style={{ borderColor: `color-mix(in srgb, ${activeAccent.primary} 45%, var(--color-black))` }}>
+                    <div className="flex items-stretch" style={{ backgroundColor: `color-mix(in srgb, ${activeAccent.primary} var(--tint), var(--color-black))` }}>
                       <span aria-hidden="true" className="flex items-center justify-center w-14 sm:w-20 shrink-0 text-3xl font-extrabold text-black" style={{ backgroundColor: activeAccent.primary }}>{i + 1}</span>
                       <h2 className="min-w-0 px-4 sm:px-6 py-4 text-xl sm:text-2xl font-extrabold text-white tracking-tight">{service.title}</h2>
                     </div>
@@ -261,7 +271,7 @@ export const MainContent: React.FC<MainContentProps> = ({
               <h2 className="text-xl font-extrabold text-white uppercase tracking-tight pt-6 border-t border-neutral-800">{consult.walletsTitle}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-8">
                 {consult.wallets.map(({ symbol, name, note, address }) => {
-                  const { primary: color, accent } = getWalletAccent(symbol);
+                  const { primary: color, accent, on } = getWalletAccent(symbol);
                   const shortAddress = address.length > 20 ? `${address.slice(0, 4)}...${address.slice(-4)}` : address;
 
                   return (
@@ -278,7 +288,7 @@ export const MainContent: React.FC<MainContentProps> = ({
                                   copyAddressToClipboard(address, symbol);
                               }}
                               className="accent-button"
-                              style={{ '--accent': color, '--accent-text': accent, '--on-accent': '#000000' } as React.CSSProperties}
+                              style={{ '--accent': color, '--accent-text': accent, '--on-accent': on } as React.CSSProperties}
                           >
                             {copiedSymbol === symbol ? <><Check className="w-5 h-5" /> {consult.copiedMessage}</> : <><Copy className="w-5 h-5" /> {consult.copyButton}</>}
                           </button>

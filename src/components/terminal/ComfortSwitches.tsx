@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pause, Play } from 'lucide-react';
+import { Moon, Pause, Play, Sun } from 'lucide-react';
 import type { Comfort } from '../../comfort';
 import { CONTENT } from '../../data';
 
@@ -10,10 +10,11 @@ interface ComfortSwitchesProps {
   onChange: (comfort: Comfort) => void;
 }
 
-/** Three small boxes in the top bar: text size, motion and background. */
+/** Three small boxes in the top bar: text size, motion, and light or dark. */
 export const ComfortSwitches: React.FC<ComfortSwitchesProps> = ({ comfort, onChange }) => {
   const next = (level: number) => (level + 1) % 3;
   const MotionIcon = comfort.motion ? Pause : Play;
+  const ThemeIcon = comfort.light ? Moon : Sun;
   const switches = [
     {
       label: `${text.textSize}: ${text.textSizes[comfort.text]}`,
@@ -26,9 +27,9 @@ export const ComfortSwitches: React.FC<ComfortSwitchesProps> = ({ comfort, onCha
       face: <MotionIcon className="w-5 h-5" />,
     },
     {
-      label: `${text.background}: ${text.backgrounds[comfort.background]}`,
-      change: { background: next(comfort.background) },
-      face: <span className="text-xl">{['·', '░', '▓'][comfort.background]}</span>,
+      label: `${text.colors}: ${comfort.light ? text.colorsLight : text.colorsDark}`,
+      change: { light: !comfort.light },
+      face: <ThemeIcon className="w-5 h-5" />,
     },
   ];
 

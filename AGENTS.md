@@ -19,7 +19,7 @@ This is a React 19 application built with Vite, TypeScript, and Tailwind CSS. Th
   - `blog/` - Blog pages, finished at build time without React in the browser
   - `data.ts` - Exports the content as `CONTENT` for components
   - `components/terminal/AsciiArt.tsx` - The hex background and one ASCII animation (`Scene`) per page
-  - `comfort.ts` - A visitor's text size, motion and background choice
+  - `comfort.ts` - A visitor's text size, motion, and light or dark choice
   - `index.css` - Global styles, fonts, all text sizes and the `accent-button` style
   - `main.tsx` - Application entry point
   - `App.tsx` - Root application component

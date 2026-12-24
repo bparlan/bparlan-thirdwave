@@ -163,9 +163,11 @@ const shape = z.strictObject({
       motion: text,
       motionOn: text,
       motionOff: text,
-      background: text,
-      backgrounds: z.array(text).length(3, 'needs exactly 3 words'),
+      colors: text,
+      colorsDark: text,
+      colorsLight: text,
     }),
+    readMore: text,
   }),
   menu: z
     .array(

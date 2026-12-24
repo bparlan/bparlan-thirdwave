@@ -1,5 +1,6 @@
 import '../index.css';
-import { applyTextSize, type Comfort, readComfort, saveComfort } from '../comfort';
+import { watchBars } from '../bars';
+import { applyTextSize, applyTheme, type Comfort, readComfort, saveComfort } from '../comfort';
 import { drawHexField, followMouse, runFrames } from '../components/terminal/hexField';
 import { CONTENT } from '../data';
 import { loadTracking, readConsent, saveConsent } from '../tracking';
@@ -11,18 +12,21 @@ const canvas = document.getElementById('background') as HTMLCanvasElement;
 const switchFor = (name: string) => document.querySelector<HTMLButtonElement>(`[data-switch="${name}"]`)!;
 const pauseIcon = switchFor('motion').innerHTML;
 const playIcon = document.getElementById('play_icon')!.innerHTML;
+const sunIcon = switchFor('light').innerHTML;
+const moonIcon = document.getElementById('moon_icon')!.innerHTML;
 
 let comfort = readComfort();
 let stopBackground = () => {};
 followMouse();
+watchBars(screen);
 
 const showComfort = () => {
-  const { text, motion, background } = comfort;
+  const { text, motion, light } = comfort;
   applyTextSize(text);
+  applyTheme(light);
   screen.toggleAttribute('data-still', !motion);
   stopBackground();
-  canvas.hidden = background === 0;
-  stopBackground = background > 0 ? runFrames(time => drawHexField(canvas, canvas.dataset.color!, background, time), 12, motion, 1) : () => {};
+  stopBackground = runFrames(time => drawHexField(canvas, time), 12, motion, 1);
 
   const name = (button: HTMLButtonElement, label: string) => {
     button.title = label;
@@ -30,10 +34,10 @@ const showComfort = () => {
   };
   (switchFor('text').firstElementChild as HTMLElement).style.fontSize = `${0.875 + text * 0.2}rem`;
   switchFor('motion').innerHTML = motion ? pauseIcon : playIcon;
-  switchFor('background').firstElementChild!.textContent = ['·', '░', '▓'][background];
+  switchFor('light').innerHTML = light ? moonIcon : sunIcon;
   name(switchFor('text'), `${words.textSize}: ${words.textSizes[text]}`);
   name(switchFor('motion'), `${words.motion}: ${motion ? words.motionOn : words.motionOff}`);
-  name(switchFor('background'), `${words.background}: ${words.backgrounds[background]}`);
+  name(switchFor('light'), `${words.colors}: ${light ? words.colorsLight : words.colorsDark}`);
 };
 const change = (part: Partial<Comfort>) => {
   comfort = { ...comfort, ...part };
@@ -42,7 +46,7 @@ const change = (part: Partial<Comfort>) => {
 };
 switchFor('text').addEventListener('click', () => change({ text: (comfort.text + 1) % 3 }));
 switchFor('motion').addEventListener('click', () => change({ motion: !comfort.motion }));
-switchFor('background').addEventListener('click', () => change({ background: (comfort.background + 1) % 3 }));
+switchFor('light').addEventListener('click', () => change({ light: !comfort.light }));
 showComfort();
 
 // The word that types itself in the top bar.
@@ -117,7 +121,7 @@ if (links.length > 0) {
     // Phones scroll the page, desktops only the content.
     const area = main.scrollHeight > main.clientHeight + 2 ? main : document.documentElement;
     const atEnd = area.scrollTop > 0 && area.scrollTop + area.clientHeight >= area.scrollHeight - 2;
-    const top = area === main ? main.getBoundingClientRect().top : 0;
+    const top = area === main ? main.getBoundingClientRect().top : 40;
     const now = atEnd ? headings.length - 1 : headings.filter(heading => heading.getBoundingClientRect().top < top + 100).length - 1;
     if (now === shown) return;
     shown = now;

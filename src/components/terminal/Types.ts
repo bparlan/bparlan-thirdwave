@@ -1,14 +1,8 @@
 export interface ThemeAccent {
+  /** The page's color: lines, icons, filled areas. */
   primary: string;
-  glow: string;
-  bgBg: string;
+  /** A version of it that is easy to read as text. */
   accent: string;
-  nodeName: string;
-  isDarkText: boolean;
-}
-
-export interface WalletAccent {
-  primary: string;
-  glow: string;
-  accent: string;
+  /** Letters on top of the page's color. */
+  on: string;
 }

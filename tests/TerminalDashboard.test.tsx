@@ -16,6 +16,7 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
   localStorage.clear();
   document.documentElement.style.fontSize = '';
+  delete document.documentElement.dataset.theme;
 });
 
 const openTab = async (tab: string) => {
@@ -106,6 +107,8 @@ describe('TerminalDashboard', () => {
     for (const { address } of pagesOf(CONTENT)) {
       window.history.replaceState(null, '', address);
       const { container, unmount } = render(<TerminalDashboard initialPath={address} />);
+      // The drawings are full of asterisks.
+      container.querySelectorAll('[aria-hidden] > pre').forEach(drawing => (drawing.textContent = ''));
       expect(container.querySelector('main')!.textContent, address).not.toMatch(/\]\(|\*\*/);
       unmount();
     }
@@ -118,17 +121,16 @@ describe('TerminalDashboard', () => {
     expect(document.querySelector('canvas')).toBeInTheDocument();
     press(comfort.textSize);
     press(comfort.motion);
-    press(comfort.background);
-    press(comfort.background);
+    press(comfort.colors);
+    expect(document.documentElement.dataset.theme).toBe('light');
     expect(document.documentElement.style.fontSize).toBe('112.5%');
     expect(document.querySelector('[data-still]')).toBeInTheDocument();
-    expect(document.querySelector('canvas')).not.toBeInTheDocument();
 
     first.unmount();
     render(<TerminalDashboard initialPath="/" />);
     expect(screen.getByRole('button', { name: `${comfort.textSize}: ${comfort.textSizes[1]}` })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: `${comfort.motion}: ${comfort.motionOff}` })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: `${comfort.background}: ${comfort.backgrounds[0]}` })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: `${comfort.colors}: ${comfort.colorsLight}` })).toBeInTheDocument();
   });
 
   test('search filters the links', async () => {

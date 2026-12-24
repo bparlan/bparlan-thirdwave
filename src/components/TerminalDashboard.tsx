@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { getAccentForTab } from './terminal/ThemeUtils';
 import { Header } from './terminal/Header';
 import { LeftSidebar } from './terminal/panels/LeftSidebar';
@@ -7,8 +7,9 @@ import { Footer } from './terminal/Footer';
 import { HexField } from './terminal/AsciiArt';
 import { ConsentBanner } from './terminal/ConsentBanner';
 import { CONTENT } from '../data';
-import { applyTextSize, type Comfort, DEFAULT_COMFORT, readComfort, saveComfort } from '../comfort';
+import { applyTextSize, applyTheme, type Comfort, DEFAULT_COMFORT, readComfort, saveComfort } from '../comfort';
 import { pagesOf } from '../pages';
+import { watchBars } from '../bars';
 
 const { headerWords } = CONTENT.site;
 const pages = pagesOf(CONTENT);
@@ -34,10 +35,14 @@ export default function TerminalDashboard({ initialPath }: TerminalDashboardProp
   const [hoveredBottomLink, setHoveredBottomLink] = useState<string | null>(null);
   const [hoveredCopySymbol, setHoveredCopySymbol] = useState<string | null>(null);
 
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => watchBars(pageRef.current!), []);
+
   // The saved choice exists only in the browser, not in the prerendered page.
   const [comfort, setComfort] = useState<Comfort>(DEFAULT_COMFORT);
   useEffect(() => setComfort(readComfort()), []);
   useEffect(() => applyTextSize(comfort.text), [comfort.text]);
+  useEffect(() => applyTheme(comfort.light), [comfort.light]);
   const changeComfort = (choice: Comfort) => {
     saveComfort(choice);
     setComfort(choice);
@@ -98,12 +103,6 @@ export default function TerminalDashboard({ initialPath }: TerminalDashboardProp
 
   const activeAccent = getAccentForTab(activeTab);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.style.setProperty('--color-primary-color', activeAccent.primary);
-    root.style.setProperty('--color-glow-color', activeAccent.glow);
-  }, [activeAccent]);
-
   const copyAddressToClipboard = async (address: string, symbol: string) => {
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -135,15 +134,15 @@ export default function TerminalDashboard({ initialPath }: TerminalDashboardProp
       id="grand_terminal_screen"
       data-still={comfort.motion ? undefined : ''}
       onClick={handleLinkClick}
-      className="relative w-full h-dvh flex flex-col items-stretch justify-start text-neutral-200 bg-black font-mono overflow-y-auto border-[5px] isolate"
+      ref={pageRef}
+      className="relative w-full min-h-svh lg:h-dvh flex flex-col items-stretch justify-start text-neutral-200 bg-black font-mono app-frame isolate"
       style={{
-        borderColor: activeAccent.primary,
         '--accent': activeAccent.primary,
         '--accent-text': activeAccent.accent,
-        '--on-accent': activeAccent.isDarkText ? '#000000' : '#ffffff',
+        '--on-accent': activeAccent.on,
       } as React.CSSProperties}
     >
-      {comfort.background > 0 && <HexField color={activeAccent.accent} strength={comfort.background} moving={comfort.motion} />}
+      <HexField color={activeAccent.accent} light={comfort.light} moving={comfort.motion} />
       <Header activeAccent={activeAccent} pageLabel={page.label} typewriterText={typewriterText} comfort={comfort} setComfort={changeComfort} />
       {/* Desktop scrolls only the content; phones scroll the whole page, to leave room for reading. */}
       <div className="flex-1 flex flex-col lg:flex-row items-stretch justify-start lg:min-h-0">
@@ -167,12 +166,11 @@ export default function TerminalDashboard({ initialPath }: TerminalDashboardProp
           copyAddressToClipboard={copyAddressToClipboard}
         />
       </div>
-      <ConsentBanner accentColor={activeAccent.primary} />
-      <Footer
-          activeAccent={activeAccent}
-          hoveredBottomLink={hoveredBottomLink}
-          setHoveredBottomLink={setHoveredBottomLink}
-        />
+      <div className="bottom-bar">
+        <ConsentBanner accentColor={activeAccent.primary} />
+        <Footer activeAccent={activeAccent} hoveredBottomLink={hoveredBottomLink} setHoveredBottomLink={setHoveredBottomLink} />
+      </div>
+      <div aria-hidden="true" className="phone-frame" />
     </div>
   );
 }

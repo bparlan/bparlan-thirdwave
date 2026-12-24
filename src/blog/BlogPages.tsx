@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Moon, Play } from 'lucide-react';
 import { type Heading, listed, partsOf, type Post, postsIn, relatedTo, shownDate, type Tag, tagAddress, tagName, tagsOf, translationFor } from '../../content/blog';
 import { ConsentBox } from '../components/terminal/ConsentBanner';
 import { DEFAULT_COMFORT } from '../comfort';
@@ -55,18 +55,22 @@ const BackLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href,
 const Shell: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div
     id="grand_terminal_screen"
-    className="relative w-full min-h-dvh lg:h-dvh flex flex-col items-stretch justify-start text-neutral-200 bg-black font-mono border-[5px] isolate"
-    style={{ borderColor: accent.primary, '--accent': accent.primary, '--accent-text': accent.accent, '--on-accent': '#000000' } as React.CSSProperties}
+    className="relative w-full min-h-svh lg:h-dvh flex flex-col items-stretch justify-start text-neutral-200 bg-black font-mono app-frame isolate"
+    style={{ '--accent': accent.primary, '--accent-text': accent.accent, '--on-accent': accent.on } as React.CSSProperties}
   >
-    <canvas id="background" data-color={accent.accent} aria-hidden="true" className={HEX_FIELD_CLASS} />
+    <canvas id="background" aria-hidden="true" className={HEX_FIELD_CLASS} style={{ color: accent.accent }} />
     <Header activeAccent={accent} pageLabel={label} typewriterText={site.headerWords[0]} comfort={DEFAULT_COMFORT} setComfort={() => {}} />
     <template id="play_icon"><Play className="w-5 h-5" /></template>
+    <template id="moon_icon"><Moon className="w-5 h-5" /></template>
     <div className="flex-1 flex flex-col lg:flex-row items-stretch justify-start lg:min-h-0">
       <LeftSidebar activeTab="blog" hoveredTab={null} setHoveredTab={() => {}} />
       <main className="relative flex-1 lg:overflow-y-auto p-4 sm:p-6 lg:pt-2 2xl:px-10 scrollbar-thin min-w-0">{children}</main>
     </div>
-    {hasTracking && <div id="consent" hidden className="sticky bottom-0 z-10 lg:static shrink-0"><ConsentBox accentColor={accent.primary} /></div>}
-    <Footer activeAccent={accent} hoveredBottomLink={null} setHoveredBottomLink={() => {}} />
+    <div className="bottom-bar">
+      {hasTracking && <div id="consent" hidden><ConsentBox accentColor={accent.primary} /></div>}
+      <Footer activeAccent={accent} hoveredBottomLink={null} setHoveredBottomLink={() => {}} />
+    </div>
+    <div aria-hidden="true" className="phone-frame" />
   </div>
 );
 
@@ -279,7 +283,7 @@ const IndexLinks: React.FC<{ headings: Heading[] }> = ({ headings }) => (
 
 /** Phones and laptops: a slim bar that stays on top, says where the reader is, and opens the list. */
 const IndexBar: React.FC<{ headings: Heading[]; label: string }> = ({ headings, label }) => (
-  <details id="index_bar" className="sticky top-0 z-10 -mx-4 sm:mx-0 border-y sm:border border-neutral-700 bg-neutral-950 text-sm min-[1400px]:hidden">
+  <details id="index_bar" className="index-bar sticky z-10 -mx-4 sm:mx-0 border-y sm:border border-neutral-700 bg-neutral-950 text-sm min-[1400px]:hidden">
     <summary className="flex items-center gap-3 px-4 py-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
       <span data-index-place className="shrink-0 font-bold" style={{ color: accent.accent }}>{headings.length}</span>
       <span data-index-current className="min-w-0 flex-1 truncate font-bold text-white">{label}</span>

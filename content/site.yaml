@@ -34,8 +34,11 @@ site:
     motion: Motion
     motionOn: "on"
     motionOff: paused
-    background: Background
-    backgrounds: ["off", soft, strong]
+    colors: Colors
+    colorsDark: dark
+    colorsLight: light
+  # The arrow under the globe on phones, read aloud by screen readers.
+  readMore: Read more about me
 
 # ---- The pages, in menu order. The menu is designed for 9 (3 x 3 on phones). Deleting an entry removes that page.
 # address: what follows bparlan.com. Avoid changing it once people have shared it.
@@ -109,7 +112,7 @@ about:
   otherNames:
     - Baris Parlan
     - bparlan
-  headline: Technology Consultant, Storyteller, Developer
+  headline: Consultant, Storyteller, Developer
   highlight: 30+ years in I.T. Fluent in terminals, media art and decentralized protocols.
   # Subjects you want to be found for. Used by search engines and AI assistants, not shown.
   topics: [technology consulting, digital storytelling, AI coding agents, blockchain and DAOs, digital sovereignty, open-source software, VJing and live visuals, projection mapping, remix theory]
@@ -397,7 +400,7 @@ journey:
           date: "December 2018"
           length: "7:02"
           uploaded: "2020-06-11"
-          text: "Seven nervous minutes on stage. I did not go there to win. I went to learn how to pitch, and got good advice."
+          text: "Seven nervous minutes on stage, alone. I was not there to win, or to ask for capital. I was looking for like-minded people who care about the problems I kept meeting along the road. I am proud that I stood there for that."
           credits:
             - "Event: TechCamp Cyprus, 7 to 9 December 2018"
     - title: On stage and in galleries

@@ -37,7 +37,7 @@ export const followMouse = () => {
   return () => window.removeEventListener('pointermove', follow);
 };
 
-export const drawHexField = (canvas: HTMLCanvasElement, color: string, strength: number, time: number) => {
+export const drawHexField = (canvas: HTMLCanvasElement, time: number) => {
   const context = canvas.getContext('2d');
   if (!context) return;
 
@@ -50,7 +50,8 @@ export const drawHexField = (canvas: HTMLCanvasElement, color: string, strength:
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, width, height);
   context.font = '12px "JetBrains Mono Variable", monospace';
-  context.fillStyle = color;
+  // The canvas carries the page's color, so it follows the light and dark mode.
+  context.fillStyle = getComputedStyle(canvas).color;
 
   for (let row = 0; row * CELL < height + CELL; row++) {
     for (let column = 0; column * CELL < width; column++) {
@@ -58,7 +59,7 @@ export const drawHexField = (canvas: HTMLCanvasElement, color: string, strength:
       const x = column * CELL;
       const y = row * CELL + wave * 8;
       const near = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / REACH);
-      const alpha = Math.max(0, wave) ** 2 * 0.36 * strength + near * 0.4;
+      const alpha = Math.max(0, wave) ** 2 * 0.36 + near * 0.4;
       if (alpha < 0.02) continue;
       const seed = (column * 73 + row * 151) % 97;
       context.globalAlpha = alpha;

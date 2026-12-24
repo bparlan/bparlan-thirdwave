@@ -33,9 +33,9 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
           // The 1px gaps between the items are the lines. The icon always carries the page's color; the box is only tinted, never filled bright.
           const highlighted = isSelected || isHovered;
-          const buttonBg = isSelected ? `color-mix(in srgb, ${tabAccent.primary} 22%, #000000)` : '#000000';
-          const labelColor = highlighted ? '#ffffff' : '#d4d4d4';
-          const descColor = highlighted ? '#e5e5e5' : '#a3a3a3';
+          const buttonBg = isSelected ? `color-mix(in srgb, ${tabAccent.primary} calc(var(--tint) + 6%), var(--color-black))` : 'var(--color-black)';
+          const labelColor = highlighted ? 'var(--color-white)' : 'var(--color-neutral-200)';
+          const descColor = highlighted ? 'var(--color-neutral-100)' : 'var(--color-neutral-400)';
 
           return (
             <a

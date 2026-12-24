@@ -18,14 +18,14 @@ interface StoryPageProps {
 export const StoryPage: React.FC<StoryPageProps> = ({ tab, story, accent, moving }) => (
   <div id={`viewport_${tab}`} className="space-y-10">
     <PageHeading tab={tab} text={story.heading} accent={accent} />
-    <div className="flex items-center justify-between gap-8">
+    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
       <div className={`min-w-0 max-w-3xl ${story.logo ? 'space-y-6' : 'space-y-3'}`}>
         <h2 className="wrap-anywhere text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          {story.logo ? <img src={story.logo.image} alt={story.title} width={story.logo.width} height={story.logo.height} className="w-full max-w-2xl h-auto" /> : story.title}
+          {story.logo ? <img src={story.logo.image} alt={story.title} width={story.logo.width} height={story.logo.height} className="white-logo w-full max-w-2xl h-auto" /> : story.title}
         </h2>
         <p className="text-base text-neutral-200 leading-relaxed"><RichText text={story.intro} /></p>
       </div>
-      <AsciiScene scene={tab === 'journey' ? 'remix' : 'drop'} color={accent.accent} moving={moving} />
+      <AsciiScene scene={tab === 'journey' ? 'remix' : 'drop'} color={accent.accent} moving={moving} phone />
     </div>
     {story.sections.map(({ title, text, events, videos, visuals, links }) => {
       // One video stands beside the text. Without a text, it stands beside its own title.

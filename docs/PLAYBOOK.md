@@ -119,7 +119,7 @@ To add a new kind of field, add it to `content/schema.ts` and render it in the c
 #### Styling Changes
 1. For global styles, edit `src/index.css`.
 2. For component-specific styles, modify the Tailwind classes directly in the component's JSX.
-3. To change the theme accent color, update the `getAccentForTab` function to return a different color variable.
+3. All colors are at the top of `src/index.css`, once for dark and once for light. Each page has three: `--consult` (lines and icons), `--consult-text` (text) and `--consult-on` (letters on top of it). Change both modes, then run `npm test`: it checks that everything stays readable. Never write a color in a component.
 4. Define new CSS variables in `src/index.css` if needed.
 
 #### Animation Adjustments

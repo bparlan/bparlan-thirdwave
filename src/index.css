@@ -20,15 +20,116 @@
   --text-2xl--line-height: 1.3;
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 1.25;
-
-  --color-matrix-green: #00ff66;
-  --color-matrix-glow: rgba(0, 255, 102, 0.15);
 }
 
 @layer base {
+  /* All colors of the site. The dark set is the normal one; light is chosen with the switch in the top bar.
+     Black and white are softened, because full contrast tires the eyes. Each page has its color, a version
+     for text, and the letters that go on top of it. tests/colors.test.ts checks that all of them are readable. */
+  :root {
+    color-scheme: dark;
+    --color-black: #101113;
+    --color-white: #eceae5;
+    --color-neutral-100: #e2dfd9;
+    --color-neutral-200: #d3d0c9;
+    --color-neutral-300: #bdbab3;
+    --color-neutral-400: #9b9891;
+    --color-neutral-500: #7d7b75;
+    --color-neutral-600: #5d5e61;
+    --color-neutral-700: #3a3c40;
+    --color-neutral-800: #2a2c2f;
+    --color-neutral-900: #1f2023;
+    --color-neutral-950: #17181b;
+    --tint: 16%;
+    --tint-strong: 45%;
+    --vivid: 100%;
+    --bio: #BD0000;
+    --bio-text: #FF6B6B;
+    --bio-on: #ffffff;
+    --active: #AC00FF;
+    --active-text: #D380FF;
+    --active-on: #ffffff;
+    --journey: #FF7A00;
+    --journey-text: #FFA95C;
+    --journey-on: #000000;
+    --peacedrop: #FF00B9;
+    --peacedrop-text: #FF75DE;
+    --peacedrop-on: #000000;
+    --consult: #00E5E0;
+    --consult-text: #80FFFC;
+    --consult-on: #000000;
+    --partners: #243AFF;
+    --partners-text: #8B98FF;
+    --partners-on: #ffffff;
+    --research: #00D900;
+    --research-text: #75FF75;
+    --research-on: #000000;
+    --blog: #00B39B;
+    --blog-text: #5FE0CF;
+    --blog-on: #000000;
+    --links: #F2DA00;
+    --links-text: #FFF27A;
+    --links-on: #000000;
+    --privacy: #7a7a7a;
+    --privacy-text: #a8a8a8;
+    --privacy-on: #000000;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --color-black: #f4f0e6;
+    --color-white: #1d1b18;
+    --color-neutral-100: #26241f;
+    --color-neutral-200: #2f2c27;
+    --color-neutral-300: #4a463f;
+    --color-neutral-400: #5f5a51;
+    --color-neutral-500: #857f73;
+    --color-neutral-600: #a8a192;
+    --color-neutral-700: #cfc8b8;
+    --color-neutral-800: #dcd5c6;
+    --color-neutral-900: #e8e2d5;
+    --color-neutral-950: #fbf8f1;
+    --tint: 12%;
+    --tint-strong: 20%;
+    --vivid: 55%;
+    --bio: #B00000;
+    --bio-text: #A30000;
+    --bio-on: #ffffff;
+    --active: #8A00CC;
+    --active-text: #7600B0;
+    --active-on: #ffffff;
+    --journey: #A84600;
+    --journey-text: #8F3B00;
+    --journey-on: #ffffff;
+    --peacedrop: #B80084;
+    --peacedrop-text: #9C0070;
+    --peacedrop-on: #ffffff;
+    --consult: #00706F;
+    --consult-text: #006060;
+    --consult-on: #ffffff;
+    --partners: #2A3BE0;
+    --partners-text: #1F2FC4;
+    --partners-on: #ffffff;
+    --research: #006E0E;
+    --research-text: #005F0C;
+    --research-on: #ffffff;
+    --blog: #00705F;
+    --blog-text: #006052;
+    --blog-on: #ffffff;
+    --links: #756000;
+    --links-text: #655300;
+    --links-on: #ffffff;
+    --privacy: #666259;
+    --privacy-text: #5A564E;
+    --privacy-on: #ffffff;
+  }
+  html {
+    background-color: var(--color-black);
+    /* No empty space beyond the ends of a page. */
+    overscroll-behavior-y: none;
+  }
   body {
-    background-color: #000000;
-    color: #f5f5f5;
+    background-color: var(--color-black);
+    color: var(--color-white);
     font-family: var(--font-mono);
     overflow-x: hidden;
   }
@@ -73,7 +174,7 @@
   .language-button {
     @apply inline-flex items-center justify-between gap-4 border-2 pr-5 text-lg font-bold text-white;
     border-color: var(--accent);
-    background-color: color-mix(in srgb, var(--accent) 28%, #000000);
+    background-color: color-mix(in srgb, var(--accent) calc(var(--tint) + 8%), var(--color-black));
     transition: background-color 0.2s, color 0.2s;
   }
   .language-code {
@@ -82,10 +183,104 @@
     color: var(--on-accent);
   }
 
+  /* The frame around everything: thin and calm on desktop, so that the text is the brightest thing. */
+  .app-frame {
+    border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--color-black));
+  }
+  @media (width < 64rem) {
+    .app-frame {
+      border: 5px solid var(--accent);
+    }
+  }
+
+  /* White logos turn dark on the light background. */
+  :root[data-theme="light"] .white-logo {
+    filter: invert(1);
+  }
+
+  /* The drawings on phones. On the start page, the size leaves room for the name above and the arrow below. */
+  .phone-art {
+    font-size: clamp(9px, 2.6vw, 12px);
+  }
+  .start-screen .phone-art {
+    font-size: clamp(6px, calc((100svh - 30.5rem) / 26), 12px);
+  }
+  @media (width < 64rem) {
+    .start-screen {
+      min-height: min(calc(100svh - 21.75rem), 36rem);
+    }
+  }
+  @media (width >= 80rem) {
+    .phone-art,
+    .start-screen .phone-art {
+      font-size: 11px;
+    }
+  }
+  @media (width >= 96rem) {
+    .phone-art,
+    .start-screen .phone-art {
+      font-size: 13px;
+    }
+  }
+  .scroll-hint svg {
+    animation: scroll-hint 1.8s ease-in-out infinite;
+  }
+
+  /* Phones: the page itself scrolls, the two bars stay on screen, and the frame is drawn around the screen. */
+  .phone-frame {
+    display: none;
+  }
+  @media (width < 64rem) {
+    .top-bar,
+    .bottom-bar {
+      position: sticky;
+      z-index: 20;
+      transition: translate 0.25s ease-out;
+    }
+    .top-bar {
+      top: 5px;
+    }
+    .bottom-bar {
+      bottom: 5px;
+    }
+    .phone-frame {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      border: 5px solid var(--accent);
+      pointer-events: none;
+    }
+    /* A question waiting for an answer, or a link chosen with the keyboard, keeps its bar on screen. */
+    [data-bars] .top-bar:not(:focus-within) {
+      translate: 0 calc(-100% - 5px);
+    }
+    [data-bars] .bottom-bar:not(:focus-within):not(:has(> section, > #consent:not([hidden]))) {
+      translate: 0 calc(100% + 5px);
+    }
+    .index-bar {
+      top: calc(2.5rem + 6px);
+      transition: top 0.25s ease-out;
+    }
+    [data-bars] .index-bar {
+      top: 5px;
+    }
+  }
+  @media (width >= 40rem) and (width < 64rem) {
+    .index-bar {
+      top: calc(3rem + 6px);
+    }
+  }
+  @media (width >= 64rem) {
+    .index-bar {
+      top: 0;
+    }
+  }
+
   /* The square boxes in the top bar. The line on the right is drawn inside, so they stay exactly square. */
   .comfort-switch {
-    color: #ffffff;
-    background-color: #000000;
+    color: var(--color-white);
+    background-color: var(--color-black);
     box-shadow: inset -1px 0 0 var(--accent);
     transition: background-color 0.2s, color 0.2s;
   }
@@ -108,8 +303,8 @@
   /* A link inside a sentence: the page's color behind it, and a dotted line that turns solid under the mouse. */
   .text-link {
     padding: 0.05em 0.3em;
-    color: #ffffff;
-    background-color: color-mix(in srgb, var(--accent) 45%, #000000);
+    color: var(--color-white);
+    background-color: color-mix(in srgb, var(--accent) var(--tint-strong), var(--color-black));
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
     overflow-wrap: anywhere;
@@ -150,7 +345,7 @@
       color: var(--on-accent);
     }
     .credits .text-link:hover {
-      color: #ffffff;
+      color: var(--color-white);
       background: none;
     }
     .comfort-switch:hover,
@@ -240,18 +435,17 @@
 }
 
 .scrollbar-thin::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.4);
+  background: transparent;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: var(--color-glow-color, rgba(0, 255, 102, 0.3));
-  border: 1px solid var(--color-primary-color, #00ff66);
+  background: var(--accent);
   border-radius: 3px;
 }
 
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-primary-color, #00ff66) rgba(0, 0, 0, 0.4);
+  scrollbar-color: var(--accent) transparent;
 }
 
 /* A new page brightens in. It starts readable, because browsers can hold an animation at its first frame. */
@@ -261,6 +455,10 @@
 
 .page-in {
   animation: page-in 0.2s ease-out;
+}
+
+@keyframes scroll-hint {
+  50% { translate: 0 5px; }
 }
 
 @keyframes blink-sharp {

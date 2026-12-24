@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { drawHexField, followMouse, HEX_FIELD_CLASS, runFrames } from './hexField';
 
 const TAU = Math.PI * 2;
@@ -9,12 +9,12 @@ const useFrames = (draw: (seconds: number) => void, fps: number, moving: boolean
 };
 
 /** Faint waves of hex digits behind the page, brighter around the mouse. */
-export const HexField: React.FC<{ color: string; strength: number; moving: boolean }> = ({ color, strength, moving }) => {
+export const HexField: React.FC<{ color: string; light: boolean; moving: boolean }> = ({ color, light, moving }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => followMouse(), []);
-  useFrames(time => canvasRef.current && drawHexField(canvasRef.current, color, strength, time), 12, moving, 1, color + strength);
+  useFrames(time => canvasRef.current && drawHexField(canvasRef.current, time), 12, moving, 1, color + light);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className={HEX_FIELD_CLASS} />;
+  return <canvas ref={canvasRef} aria-hidden="true" className={HEX_FIELD_CLASS} style={{ color }} />;
 };
 
 const COLUMNS = 46;
@@ -291,21 +291,30 @@ export const drawScene = (scene: SceneName, time: number) => {
   return layers.map(rows => rows.map(line => line.join('')).join('\n'));
 };
 
-/** An animation drawn with text characters. Shown on wide screens only. */
-export const AsciiScene: React.FC<{ scene: SceneName; color: string; moving: boolean }> = ({ scene, color, moving }) => {
+/** An animation drawn with text characters. Shown on wide screens, and with "phone" on phones too. It rests while out of sight. */
+export const AsciiScene: React.FC<{ scene: SceneName; color: string; moving: boolean; phone?: boolean }> = ({ scene, color, moving, phone }) => {
   const baseRef = useRef<HTMLPreElement>(null);
   const markRef = useRef<HTMLPreElement>(null);
+  // The first picture is part of the page, so it is there before the code has loaded.
+  const [first] = useState(() => drawScene(scene, 0));
+  const inSight = useRef(true);
+  useEffect(() => {
+    if (!window.IntersectionObserver) return;
+    const watcher = new IntersectionObserver(([entry]) => (inSight.current = entry.isIntersecting));
+    watcher.observe(baseRef.current!);
+    return () => watcher.disconnect();
+  }, []);
 
   useFrames(time => {
-    if (!baseRef.current || !markRef.current || baseRef.current.offsetParent === null) return;
+    if (!baseRef.current || !markRef.current || baseRef.current.offsetParent === null || (moving && !inSight.current)) return;
     [baseRef.current.textContent, markRef.current.textContent] = drawScene(scene, time);
     baseRef.current.style.filter = `hue-rotate(${hueOf(scene, time)}deg)`;
   }, 16, moving, 5, scene);
 
   return (
-    <div aria-hidden="true" className="hidden xl:block relative shrink-0 select-none overflow-hidden text-[11px] 2xl:text-[13px] leading-none" style={{ width: `${COLUMNS}ch`, height: `${ROWS}em` }}>
-      <pre ref={baseRef} style={{ color }} />
-      <pre ref={markRef} className="absolute inset-0 text-white font-bold" />
+    <div aria-hidden="true" className={`${phone ? 'phone-art mx-auto xl:mx-0 lg:hidden xl:block' : 'hidden xl:block text-[11px] 2xl:text-[13px]'} relative shrink-0 select-none overflow-hidden leading-none`} style={{ width: `${COLUMNS}ch`, height: `${ROWS}em` }}>
+      <pre ref={baseRef} style={{ color }}>{first[0]}</pre>
+      <pre ref={markRef} className="absolute inset-0 text-white font-bold">{first[1]}</pre>
     </div>
   );
 };
