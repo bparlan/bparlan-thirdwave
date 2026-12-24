@@ -102,6 +102,9 @@ Optional fields:
 #### Checking Links
 Run `npm run check-links` once a month. It lists dead links, moved links, and addresses that may have been sold. It changes nothing. For a dead link, use a copy from `web.archive.org`; for an unsafe one, keep the words and remove the link.
 
+#### Telling Search Engines
+After publishing, run `npm run indexnow`, or only the new pages: `npm run indexnow -- /2027/01/15/my-new-post/`. It tells Bing, Yandex and others at once. Google reads the sitemap by itself; for something important, use "Request indexing" in Search Console.
+
 Never rename an old post. If you must, add its earlier address to `oldNames` in the post, and it keeps working.
 
 #### Old Addresses

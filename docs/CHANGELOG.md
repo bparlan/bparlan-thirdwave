@@ -67,4 +67,5 @@ All notable changes to this project will be documented in this file.
 - Gave phones a start screen with the name, the globe and an arrow, and the drawings on peaceDrop and digiTale
 - Copying a wallet address also works in browsers that refuse the newer way, and the full address is shown
 - Grouped the projects on the building page, and gave the footer two rows on phones
+- Added `npm run indexnow`, `rel="me"` links to the profiles, and redirects for the last old addresses in Google's report
 - Updated Vite and closed the development server to the network, because of a critical flaw in Vite

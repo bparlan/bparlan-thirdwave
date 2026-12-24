@@ -10,6 +10,8 @@ const escapeHtml = (value: string) =>
 // Groups whose links are personal profiles, as opposed to communities or link lists.
 const PROFILE_CATEGORIES = ['Social', 'Media', 'Writing', 'Formality'];
 
+const profilesOf = ({ links }: Pick<SiteContent, 'links'>) => links.items.filter(link => PROFILE_CATEGORIES.includes(link.category)).map(link => link.url);
+
 const personData = ({ site, about, links }: SiteContent, page: SitePage) => ({
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -24,7 +26,7 @@ const personData = ({ site, about, links }: SiteContent, page: SitePage) => ({
     jobTitle: about.roles,
     knowsAbout: about.topics,
     homeLocation: { '@type': 'Country', name: 'Cyprus' },
-    sameAs: links.items.filter(link => PROFILE_CATEGORIES.includes(link.category)).map(link => link.url),
+    sameAs: profilesOf({ links }),
   },
 });
 
@@ -95,6 +97,8 @@ export const headFor = (content: SiteContent, page: SitePage) => {
     '<meta property="og:image:height" content="630" />',
     '<meta name="twitter:card" content="summary_large_image" />',
     !page.draft && `<link rel="alternate" type="text/markdown" href="${site.url}${textAddress(page)}" />`,
+    // Tells Mastodon and others that these profiles and this site belong to the same person.
+    ...(page.address === '/' ? profilesOf(content).map(link => `<link rel="me" href="${escapeHtml(link)}" />`) : []),
     page.address === '/' && dataTag(personData(content, page)),
     page.tab === 'consult' && !page.article && dataTag(servicesData(content)),
     (page.tab === 'journey' || page.tab === 'peacedrop') && !page.article && dataTag(videosData(content, content[page.tab])),
