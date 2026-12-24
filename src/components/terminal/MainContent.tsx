@@ -84,10 +84,10 @@ export const MainContent: React.FC<MainContentProps> = ({
 
             {/* Desktop: name and details beside the globe. Phones: name, globe and an arrow fill the first screen, the details follow. */}
             <div className="flex flex-col gap-6 lg:grid xl:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-8 lg:gap-y-3 2xl:[@media(min-height:1000px)]:gap-y-6">
-              <div className="start-screen flex flex-col justify-between gap-3 lg:contents">
+              <div className="start-screen flex flex-col justify-between gap-2 lg:contents">
                 <div className="self-end w-full">
                   <h1 className="text-[clamp(2.25rem,11.5vw,3.25rem)] leading-tight font-extrabold text-white tracking-tight">{about.name}</h1>
-                  <div className="text-lg font-bold mt-1 text-white">{">"} {about.headline}</div>
+                  <div className="text-lg leading-tight lg:leading-[1.4] font-bold mt-1 text-white">{">"} {about.headline}</div>
                 </div>
                 <div className="xl:col-start-2 xl:row-start-1 xl:row-span-2 self-center"><AsciiScene scene="globe" color={activeAccent.accent} moving={moving} phone /></div>
                 <button type="button" onClick={() => detailsRef.current!.scrollIntoView({ behavior: moving ? 'smooth' : 'auto' })} aria-label={site.readMore} className="scroll-hint lg:hidden self-center px-4 py-1 cursor-pointer" style={{ color: activeAccent.accent }}>
@@ -203,11 +203,17 @@ export const MainContent: React.FC<MainContentProps> = ({
           <div id="viewport_active" className="space-y-10">
             <PageHeading tab={tab} text={building.heading} accent={activeAccent} />
             <p className="text-base text-neutral-200"><RichText text={building.intro} /></p>
+            {building.groups.map(group => (
+            <section key={group.id} className="space-y-6">
+              <div className="space-y-1 border-b border-neutral-800 pb-3">
+                <h2 className="text-2xl font-extrabold tracking-tight text-white">{group.title}</h2>
+                <p className="text-sm text-neutral-300">{group.text}</p>
+              </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-8">
-              {building.projects.map(a => (
-                  <div key={a.title} id={toAnchor(a.title)} className="frame p-6 2xl:p-8 border border-neutral-800 bg-neutral-950 space-y-3 flex flex-col justify-between" style={anchor === toAnchor(a.title) ? { borderColor: activeAccent.primary } : undefined}>
+              {building.projects.filter(project => project.group === group.id).map(a => (
+                  <div key={a.title} id={toAnchor(a.title)} className="frame p-6 2xl:p-8 border border-neutral-800 bg-neutral-950 space-y-3 flex flex-col" style={anchor === toAnchor(a.title) ? { borderColor: activeAccent.primary } : undefined}>
                       <div className="flex items-start justify-between gap-3">
-                          <h2 className="min-w-0 wrap-anywhere text-lg font-bold text-white">{a.title}</h2>
+                          <h3 className="min-w-0 wrap-anywhere text-lg font-bold text-white">{a.title}</h3>
                           {a.status && <span className="text-xs px-2 py-0.5 border font-bold uppercase shrink-0" style={{ borderColor: activeAccent.primary, color: activeAccent.accent }}>{a.status}</span>}
                       </div>
                       <p className="text-sm text-white"><RichText text={a.description} /></p>
@@ -233,10 +239,12 @@ export const MainContent: React.FC<MainContentProps> = ({
                               ))}
                           </ul>
                       )}
-                      {a.links && <LinkButtons links={a.links} subject={a.title} />}
+                      {a.links && <div className="mt-auto pt-2"><LinkButtons links={a.links} subject={a.title} /></div>}
                   </div>
               ))}
             </div>
+            </section>
+            ))}
           </div>
         )}
 
@@ -272,13 +280,13 @@ export const MainContent: React.FC<MainContentProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-8">
                 {consult.wallets.map(({ symbol, name, note, address }) => {
                   const { primary: color, accent, on } = getWalletAccent(symbol);
-                  const shortAddress = address.length > 20 ? `${address.slice(0, 4)}...${address.slice(-4)}` : address;
 
                   return (
                     <div key={symbol} className="frame p-6 2xl:p-8 border border-neutral-800 bg-neutral-950 flex flex-col gap-4 rounded-none text-center">
                       <div className="text-base font-bold uppercase" style={{ color }}>{name}</div>
                       <div className="text-xs text-neutral-300">{note}</div>
-                      <code className="text-xl font-bold py-4">{shortAddress}</code>
+                      {/* In full, so that it can be compared after pasting, or selected by hand. */}
+                      <code className="grow flex items-center justify-center text-xs font-bold py-3 break-all text-balance select-all">{address}</code>
                       <div className="mt-2 flex justify-center z-10 relative">
                           <button 
                               type="button"

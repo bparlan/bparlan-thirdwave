@@ -222,9 +222,11 @@ const shape = z.strictObject({
     problemLabel: text,
     architectureLabel: text,
     soonLabel: text,
+    groups: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9-]+$/, 'must use only a-z, 0-9 and -'), title: text, text })),
     projects: z.array(
       z.strictObject({
         title: text,
+        group: text,
         status: text.optional(),
         description: richText,
         /** Large numbers. {blog.posts} and the other {blog.…} words are counted at build time. */
@@ -374,6 +376,12 @@ export const contentSchema = shape.superRefine((content, context) => {
   if (addresses.size < content.menu.length + content.articles.length + 2) {
     context.addIssue({ code: 'custom', path: ['articles'], message: 'use an address that another page already has' });
   }
+  const groups = new Set(content.building.groups.map(group => group.id));
+  content.building.projects.forEach((project, i) => {
+    if (!groups.has(project.group)) {
+      context.addIssue({ code: 'custom', path: ['building', 'projects', i, 'group'], message: `must be one of: ${[...groups].join(', ')}` });
+    }
+  });
   const building = content.menu.find(item => item.tab === 'active')?.address;
   const anchors = new Set(content.building.projects.map(project => toAnchor(project.title)));
 

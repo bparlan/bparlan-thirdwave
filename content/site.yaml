@@ -139,9 +139,10 @@ about:
     mailchimpUrl: https://bparlan.us12.list-manage.com/subscribe/post?u=9f653da2d1f7c31839acc34ca&id=0d3882bc97
     fallbackUrl: https://paragraph.com/@parlantech/subscribe
 
-# ---- ~/building page. Only "title" and "description" are required for a project. To add one, copy this:
+# ---- ~/building page. Only "title", "group" and "description" are required for a project. To add one, copy this:
 #
 #    - title: My project
+#      group: tools
 #      status: Growing
 #      description: One or two sentences.
 #      problem: What it solves.
@@ -161,8 +162,20 @@ building:
   problemLabel: "Problem:"
   architectureLabel: "Architecture:"
   soonLabel: (soon)
+  # The parts of the page, in order. Every project names one of them in "group".
+  groups:
+    - id: tools
+      title: Tools
+      text: Software I write and use. Most of it is open source.
+    - id: communities
+      title: Communities
+      text: Ideas for groups of people who share money and decisions.
+    - id: art
+      title: Art and stories
+      text: Performances, films, music and writing.
   projects:
     - title: metacontext
+      group: tools
       status: Active
       description: A framework for building software with AI coding agents, made for solo developers. Checks decide when work is done, not the AI.
       problem: AI agents lose track of context and approve their own unverified work.
@@ -173,6 +186,7 @@ building:
         - label: VIEW REPO
           url: https://github.com/bparlan/metacontext
     - title: Darkwire
+      group: tools
       status: Active
       description: A quiet, local-first publishing tool. It turns one idea into drafts for each platform and posts only what I approve. Formerly Autonomedia.
       problem: Staying present on every network takes constant effort, and automation tools post things nobody checked.
@@ -181,13 +195,15 @@ building:
         - label: VIEW REPO
           url: https://github.com/bparlan/darkwire
     - title: Rebalancer
+      group: tools
       status: Active
       description: An autonomous bot that keeps a crypto portfolio balanced on the Base chain.
       links:
         - label: VIEW REPO
           url: https://github.com/bparlan/rebalancer
     - title: BariaDAO
-      status: Concept
+      group: communities
+      status: Community + project
       description: Collective intelligence without a center. A concept for a wallet where communities manage shared money and decisions.
       problem: Communities have no simple place to manage money and decisions together without giving up ownership.
       architecture: Non-custodial Web3 login, treasury and vault dashboards, proposals and voting.
@@ -197,6 +213,7 @@ building:
         - label: VIEW REPO
           url: https://github.com/bparlan/baria
     - title: Ledra's Lament
+      group: art
       status: Art
       description: "My visuals for an interdisciplinary performance by [Kris Muhammed Adem](https://www.instagram.com/imkrisadem/), projected onto an amphitheater at the [Bank of Cyprus Cultural Foundation](https://boccf.org/en-gb/homepage/exhibitions-actions/previous-events/interdisciplinary-performance-ledras-lament-director-kris-muhammed-adem/) in Nicosia on 10 September 2026."
       architecture: An AI image pipeline that draws every scene to fit the outline of an amphitheater.
@@ -204,24 +221,28 @@ building:
         - label: VIEW REPO
           url: https://github.com/bparlan/LedrasLament
     - title: digitaleJourney
+      group: art
       status: Art
       description: Video essays read by a machine, an early pitch for AI-made video, and the art that grew out of my dropped Ph.D.
       links:
         - label: OPEN
           url: /digitale-journey
     - title: peaceDrop
+      group: art
       status: Art
       description: "My DJ and VJ identity: live sets, remixes, dance films and a gathering in Famagusta."
       links:
         - label: OPEN
           url: /peacedrop
     - title: GroupPay
+      group: communities
       status: Seed
       description: A simple way for groups to pay shared expenses together.
       links:
         # https://github.com/bparlan/grouppay is not publicly visible (404)
         - label: VIEW REPO
     - title: Blog
+      group: art
       status: Live
       description: "Everything I have written since {blog.since}, in Turkish and English: essays, fiction and poetry, technical notes. Rescued from WordPress and rebuilt as plain, fast pages that people and AI agents can both read."
       # {blog.…} is counted from the files in content/blog at every build.

@@ -10,6 +10,7 @@ import { CONTENT } from '../data';
 import { applyTextSize, applyTheme, type Comfort, DEFAULT_COMFORT, readComfort, saveComfort } from '../comfort';
 import { pagesOf } from '../pages';
 import { watchBars } from '../bars';
+import { copyText } from '../copy';
 
 const { headerWords } = CONTENT.site;
 const pages = pagesOf(CONTENT);
@@ -104,24 +105,9 @@ export default function TerminalDashboard({ initialPath }: TerminalDashboardProp
   const activeAccent = getAccentForTab(activeTab);
 
   const copyAddressToClipboard = async (address: string, symbol: string) => {
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        await navigator.clipboard.writeText(address);
-        setCopiedSymbol(symbol);
-        setTimeout(() => setCopiedSymbol(null), 2000);
-      } else {
-        const textArea = document.createElement("textarea");
-        textArea.value = address;
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
-        setCopiedSymbol(symbol);
-        setTimeout(() => setCopiedSymbol(null), 2000);
-      }
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
+    if (!(await copyText(address))) return;
+    setCopiedSymbol(symbol);
+    setTimeout(() => setCopiedSymbol(null), 2000);
   };
 
   const filteredLinks = CONTENT.links.items.filter(l => {

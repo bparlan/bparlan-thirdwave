@@ -203,11 +203,11 @@
     font-size: clamp(9px, 2.6vw, 12px);
   }
   .start-screen .phone-art {
-    font-size: clamp(6px, calc((100svh - 30.5rem) / 26), 12px);
+    font-size: clamp(6px, calc((100svh - 31.5rem) / 26), 12px);
   }
   @media (width < 64rem) {
     .start-screen {
-      min-height: min(calc(100svh - 21.75rem), 36rem);
+      min-height: min(calc(100svh - 21.5rem), 36rem);
     }
   }
   @media (width >= 80rem) {

@@ -80,6 +80,7 @@ const bodies: Record<SitePage['tab'], (content: SiteContent) => string> = {
       ...building.projects.map(project =>
         join([
           `## ${project.title}`,
+          `Group: ${building.groups.find(group => group.id === project.group)!.title}`,
           project.status && `Status: ${project.status}`,
           project.description,
           project.stats && list(project.stats.map(stat => `${stat.value} ${stat.label}`)),

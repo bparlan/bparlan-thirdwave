@@ -30,9 +30,13 @@ describe('content/site.yaml', () => {
     expect(() => parseContent(edit('  headerName:', '  headrName:'))).toThrow('unknown field (headrName)');
   });
 
-  test('a project needs only a title and a description', () => {
-    const added = parseContent(edit('  projects:\n', '  projects:\n    - title: New\n      description: Idea\n'));
-    expect(added.building.projects[0]).toEqual({ title: 'New', description: 'Idea' });
+  test('a project needs only a title, a group and a description', () => {
+    const added = parseContent(edit('  projects:\n', '  projects:\n    - title: New\n      group: tools\n      description: Idea\n'));
+    expect(added.building.projects[0]).toEqual({ title: 'New', group: 'tools', description: 'Idea' });
+  });
+
+  test('reports a project in a group that does not exist', () => {
+    expect(() => parseContent(edit('      group: communities\n      status: Seed\n', '      group: comunities\n      status: Seed\n'))).toThrow('must be one of: tools, communities, art');
   });
 
   test('reports a link to a page or project that does not exist', () => {

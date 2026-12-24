@@ -65,4 +65,6 @@ All notable changes to this project will be documented in this file.
 - On phones the page itself scrolls, the header and footer make room while reading and return on the way up, and the footer fits on one line
 - Softened the dark colors, thinned the desktop frame, and added a light mode in place of the background switch; all colors are in one list in `src/index.css`, checked by `tests/colors.test.ts`
 - Gave phones a start screen with the name, the globe and an arrow, and the drawings on peaceDrop and digiTale
+- Copying a wallet address also works in browsers that refuse the newer way, and the full address is shown
+- Grouped the projects on the building page, and gave the footer two rows on phones
 - Updated Vite and closed the development server to the network, because of a critical flaw in Vite

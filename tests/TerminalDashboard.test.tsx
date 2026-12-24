@@ -60,6 +60,22 @@ describe('TerminalDashboard', () => {
     vi.unstubAllGlobals();
   });
 
+  test('copying falls back to the older way when the browser refuses the newer one', async () => {
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) } });
+    let selected = '';
+    document.execCommand = vi.fn(() => {
+      selected = (document.querySelector('textarea') as HTMLTextAreaElement).value;
+      return true;
+    });
+    render(<TerminalDashboard initialPath={window.location.pathname} />);
+    await openTab('consult');
+    fireEvent.click(screen.getAllByRole('button', { name: CONTENT.consult.copyButton })[0]);
+    await vi.waitFor(() => expect(screen.getByText(CONTENT.consult.copiedMessage)).toBeInTheDocument());
+    expect(selected).toBe(CONTENT.consult.wallets[0].address);
+    expect(document.querySelector('textarea')).not.toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+
   test('a page opens directly from its address', () => {
     window.history.replaceState(null, '', '/links');
     render(<TerminalDashboard initialPath={window.location.pathname} />);
