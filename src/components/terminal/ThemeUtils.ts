@@ -1,5 +1,5 @@
 import { ThemeAccent, WalletAccent } from './Types';
-import { Terminal, Globe, BookOpen, Layers, Zap, Folder, Shield } from 'lucide-react';
+import { Terminal, Globe, BookOpen, Layers, Zap, Folder, Shield, Compass, Disc3 } from 'lucide-react';
 import React from 'react';
 
 export const getAccentForTab = (tab: string): ThemeAccent => {
@@ -15,12 +15,12 @@ export const getAccentForTab = (tab: string): ThemeAccent => {
       };
     case 'links':
       return {
-        primary: '#243AFF',
-        glow: 'rgba(36, 58, 255, 0.15)',
+        primary: '#FFE600',
+        glow: 'rgba(255, 230, 0, 0.15)',
         bgBg: '#000000',
-        accent: '#7D8BFF',
-        nodeName: 'CYBER_BLUE',
-        isDarkText: false
+        accent: '#FFF27A',
+        nodeName: 'YELLOW_DROP',
+        isDarkText: true
       };
     case 'research':
       return {
@@ -42,15 +42,6 @@ export const getAccentForTab = (tab: string): ThemeAccent => {
       };
     case 'consult':
       return {
-        primary: '#FF00B9',
-        glow: 'rgba(255, 0, 185, 0.15)',
-        bgBg: '#000000',
-        accent: '#FF75DE',
-        nodeName: 'MAGENTA_LEDGER',
-        isDarkText: false
-      };
-    case 'partners':
-      return {
         primary: '#00FFF9',
         glow: 'rgba(0, 255, 249, 0.15)',
         bgBg: '#000000',
@@ -58,10 +49,37 @@ export const getAccentForTab = (tab: string): ThemeAccent => {
         nodeName: 'CYAN_ALLIANCE',
         isDarkText: true
       };
+    case 'partners':
+      return {
+        primary: '#243AFF',
+        glow: 'rgba(36, 58, 255, 0.15)',
+        bgBg: '#000000',
+        accent: '#7D8BFF',
+        nodeName: 'CYBER_BLUE',
+        isDarkText: false
+      };
+    case 'journey':
+      return {
+        primary: '#FF7A00',
+        glow: 'rgba(255, 122, 0, 0.15)',
+        bgBg: '#000000',
+        accent: '#FFA95C',
+        nodeName: 'ORANGE_JOURNEY',
+        isDarkText: true
+      };
+    case 'peacedrop':
+      return {
+        primary: '#FF00B9',
+        glow: 'rgba(255, 0, 185, 0.15)',
+        bgBg: '#000000',
+        accent: '#FF75DE',
+        nodeName: 'MAGENTA_LEDGER',
+        isDarkText: true
+      };
     case 'privacy':
       return {
-        primary: '#525252',
-        glow: 'rgba(82, 82, 82, 0.15)',
+        primary: '#7a7a7a',
+        glow: 'rgba(122, 122, 122, 0.15)',
         bgBg: '#000000',
         accent: '#a3a3a3',
         nodeName: 'NEUTRAL_PROTOCOL',
@@ -85,6 +103,8 @@ export const getWalletAccent = (symbol: string): WalletAccent => {
       return { primary: '#f97316', glow: 'rgba(249, 115, 22, 0.15)', accent: '#fb923c' };
     case 'ETH':
       return { primary: '#3b82f6', glow: 'rgba(59, 130, 246, 0.15)', accent: '#60a5fa' };
+    case 'NEAR':
+      return { primary: '#00ec97', glow: 'rgba(0, 236, 151, 0.15)', accent: '#5ff5c0' };
     case 'SOL':
       return { primary: '#a855f7', glow: 'rgba(168, 85, 247, 0.15)', accent: '#c084fc' };
     default:
@@ -95,8 +115,9 @@ export const getWalletAccent = (symbol: string): WalletAccent => {
 export const getCategoryColor = (category: string): string => {
   switch (category.toLowerCase()) {
     case 'social': return '#3b82f6';
+    case 'media': return '#ef4444';
     case 'writing': return '#f59e0b';
-    case 'formality': return '#737373';
+    case 'formality': return '#a3a3a3';
     case 'community': return '#ec4899';
     case 'aggregator': return '#10b981';
     default: return '#06b6d4';
@@ -111,6 +132,8 @@ export const getTabIcon = (id: string, className: string, style: React.CSSProper
     case 'active': return React.createElement(Folder, { className, style });
     case 'consult': return React.createElement(Layers, { className, style });
     case 'partners': return React.createElement(Zap, { className, style });
+    case 'journey': return React.createElement(Compass, { className, style });
+    case 'peacedrop': return React.createElement(Disc3, { className, style });
     case 'privacy': return React.createElement(Shield, { className, style });
     default: return React.createElement(Folder, { className, style });
   }

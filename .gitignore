@@ -9,3 +9,9 @@ coverage/
 .pi_context/
 .venv/
 *.dmg
+
+# Large originals. Small web versions are in public/media
+docs/visuals/
+
+# Unpublished drafts
+newpost/

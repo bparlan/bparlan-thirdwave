@@ -8,13 +8,13 @@
 
 3. **Immutable State Updates**: Always use functional state updates (`setFoo(prev => ...)`). Never mutate state directly or rely on referential equality for derived state.
 
-4. **Single Source of Truth**: All content data resides in `src/data.ts`. Never hardcode content in components; update `src/data.ts` and types in `src/types.ts` when content changes.
+4. **Single Source of Truth**: All content resides in `content/site.yaml`. Never hardcode content in components; update `content/schema.ts` when a content field changes.
 
 ## Styling Guidelines
 
 1. **Tailwind-First**: Use Tailwind utility classes before custom CSS. Only add custom CSS in `src/index.css` for global styles or CSS variables.
 
-2. **No Inline Styles**: Avoid inline `style={...}` props. Use Tailwind classes or CSS-in-JS via Framer Motion's `style` prop for dynamic values.
+2. **No Inline Styles**: Avoid inline `style={...}` props. Use Tailwind classes; use `style` only for values that change at runtime, such as page colors.
 
 3. **Responsive Design**: Always use responsive prefixes (`md:`, `lg:`) for layout changes. Never hardcode fixed widths/heights.
 
@@ -52,7 +52,7 @@
 
 ## Animation Guidelines
 
-1. **Framer Motion**: Use `motion` components for layout animations. Avoid raw CSS animations for component-level transitions.
+1. **CSS first**: Use CSS transitions and the classes in `src/index.css`. There is no animation library.
 
 2. **Performance**: Use `layoutId` sparingly. Prefer `AnimatePresence` for conditional rendering instead of manual enter/exit classes.
 

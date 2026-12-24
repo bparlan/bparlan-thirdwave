@@ -26,15 +26,9 @@ Thirdwave Dashboard is a single-page application (SPA) built with React 19, Vite
 - **No External State Management**: State is localized to components; no Redux, Context API, or external stores are used.
 
 ### Data Layer
-- **Centralized Data**: All content data is defined in `src/data.ts` and exported as constants:
-  - `SOCIAL_LINKS`: Array of social profile objects
-  - `ACTIVE_ENGAGEMENTS`: Array of ongoing work/projects
-  - `WEB3_RESEARCH`: Web3 research content
-  - `WALLETS`: Cryptocurrency wallet addresses
-  - `COLLABORATION_PARTNERS`: Collaboration partner entities
-  - `BIO_SUMMARY`: Biographical summary data
-- **Type Definitions**: Interface definitions for data objects are in `src/types.ts`.
-- **Data Flow**: Components import data constants directly from `src/data.ts` and render them using TypeScript interfaces for type safety.
+- **Content File**: All content is in `content/site.yaml`.
+- **Validation and Types**: `content/schema.ts` checks the file at build time and provides the `SiteContent` type.
+- **Data Flow**: `content/plugin.ts` loads the file, `src/data.ts` exports it as `CONTENT`, and components render it.
 
 ### Styling and Theming
 - **Tailwind CSS**: Utility-first CSS framework (v4) for responsive design.
@@ -43,10 +37,8 @@ Thirdwave Dashboard is a single-page application (SPA) built with React 19, Vite
 - **Theme Utility**: `src/components/terminal/ThemeUtils.ts` provides `getAccentForTab` function to map tabs to accent colors.
 
 ### Animations
-- **Framer Motion**: Used for:
-  - Typewriter effect in `Header.tsx`
-  - Layout animations and transitions
-  - Hover effects and interactive feedback
+- **CSS**: hover effects, transitions and the page fade
+- **`AsciiArt.tsx`**: the hex background and one drawn scene per page
 
 ### Icons
 - **Lucide React**: Consistent icon set used throughout the application.
@@ -113,59 +105,8 @@ Defines project metadata, dependencies, and npm scripts:
 - `lint`: Run TypeScript type check (`tsc --noEmit`)
 - `clean`: Remove build artifacts
 
-## Data Models (from src/types.ts)
-
-```typescript
-export interface SocialLink {
-  key: string
-  label: string
-  url: string
-  category: string
-}
-
-export interface ActiveEngagement {
-  key: string
-  label: string
-  url?: string
-  category: string
-  problem?: string
-  architecture?: string
-  repository?: string
-}
-
-export interface EducationalOffer {
-  key: string
-  label: string
-  description: string
-  link?: string
-}
-
-export interface Web3ResearchItem {
-  key: string
-  label: string
-  url: string
-  category: string
-}
-
-export interface TimelineEvent {
-  key: string
-  label: string
-  date: string
-  description: string
-}
-
-export interface WalletAddress {
-  symbol: string
-  address: string
-}
-
-export interface CollaborationPartner {
-  key: string
-  label: string
-  url: string
-  category: string
-}
-```
+## Data Models
+Defined in `content/schema.ts`; see `docs/DATA.md`.
 
 ## Component Contracts
 
@@ -187,7 +128,7 @@ export interface CollaborationPartner {
 
 ### MainContent.tsx
 **Props**: `activeTab`: string  
-**Renders**: Tab-specific content based on `activeTab` prop using data from `src/data.ts`
+**Renders**: Tab-specific content based on `activeTab` prop using `CONTENT` from `src/data.ts`
 
 ### LeftSidebar.tsx
 **Props**: `activeTab`: string, `onTabChange`: (tab: string) => void, `hoverStates`: Record<string, boolean>, `setHoverStates`: Dispatch<SetStateAction<Record<string, boolean>>>  
@@ -210,6 +151,6 @@ export interface CollaborationPartner {
 
 ## Extension Points
 - **New Tabs**: Add tab identifier to `TerminalDashboard` state, update `getAccentForTab`, add case in `MainContent` switch
-- **Data Updates**: Modify arrays in `src/data.ts`; ensure TypeScript types in `src/types.ts` remain accurate
+- **Data Updates**: Edit `content/site.yaml`; update `content/schema.ts` when a field changes
 - **Styling Changes**: Adjust Tailwind classes or CSS variables in `src/index.css` or individual components
 - **Animation Tweaks**: Modify Framer Motion props in relevant components

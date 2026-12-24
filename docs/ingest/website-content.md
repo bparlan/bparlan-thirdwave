@@ -1,3 +1,5 @@
+> Ideas and planned sections only. This file is not connected to the site; live content is in `content/site.yaml`.
+
 website content;
 
 name

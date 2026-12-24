@@ -1,34 +1,27 @@
 import React from 'react';
 import { ThemeAccent } from './Types';
+import { CONTENT } from '../../data';
 
 interface FooterProps {
   activeAccent: ThemeAccent;
   hoveredBottomLink: string | null;
   setHoveredBottomLink: (link: string | null) => void;
-  onPrivacyClick?: () => void;
 }
 
-const BOTTOM_LINKS = [
-  { key: 'baria', label: 'BariaDAO', href: 'https://baria.bparlan.com' },
-  { key: 'blog', label: 'BLOG', href: 'https://wp.bparlan.com' },
-  { key: 'n8n', label: 'n8n', href: 'https://n8n.bparlan.com' },
-  { key: 'meet', label: 'MEET', href: 'https://meet.bparlan.com' },
-  { key: 'start', label: 'START', href: 'https://start.bparlan.com' },
-  { key: 'privacy', label: 'PRIVACY', isInternal: true },
-];
+const { footer } = CONTENT;
 
-export const Footer: React.FC<FooterProps> = ({ activeAccent, hoveredBottomLink, setHoveredBottomLink, onPrivacyClick }) => {
+export const Footer: React.FC<FooterProps> = ({ activeAccent, hoveredBottomLink, setHoveredBottomLink }) => {
   return (
     <footer
-      className="border-t px-4 py-3 text-[10px] sm:text-[11px] font-mono font-bold tracking-tight flex flex-col sm:flex-row justify-between items-center bg-black gap-2 select-none shrink-0 rounded-none transition-colors duration-200"
+      className="border-t px-4 py-3 text-xs font-mono font-bold tracking-tight flex flex-col sm:flex-row justify-between items-center bg-black gap-2 select-none shrink-0 rounded-none transition-colors duration-200"
       style={{ borderColor: activeAccent.primary, color: activeAccent.primary }}
     >
-      <div className="flex flex-wrap items-center gap-x-1 gap-y-1">
-        {BOTTOM_LINKS.map((link, idx, arr) => {
-          const isHovered = hoveredBottomLink === link.key;
+      <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
+        {footer.links.map((link, idx, arr) => {
+          const isHovered = hoveredBottomLink === link.label;
           const commonProps = {
             className: "px-2 py-0.5 transition-all duration-200 no-underline select-all rounded-none uppercase",
-            onMouseEnter: () => setHoveredBottomLink(link.key),
+            onMouseEnter: () => setHoveredBottomLink(link.label),
             onMouseLeave: () => setHoveredBottomLink(null),
             style: {
               backgroundColor: isHovered ? activeAccent.primary : 'transparent',
@@ -38,38 +31,36 @@ export const Footer: React.FC<FooterProps> = ({ activeAccent, hoveredBottomLink,
             }
           };
           return (
-            <React.Fragment key={link.key}>
-              {link.isInternal ? (
-                <button
-                  {...commonProps}
-                  onClick={() => onPrivacyClick?.()}
-                >
+            <React.Fragment key={link.label}>
+              {link.tab ? (
+                <a href={CONTENT.menu.find(item => item.tab === link.tab)!.address} {...commonProps}>
                   {link.label}
-                </button>
+                </a>
               ) : (
                 <a
-                  href={link.href}
+                  href={link.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                   {...commonProps}
                 >
                   {link.label}
+                  {link.description && <span className="sr-only">: {link.description}</span>}
                 </a>
               )}
               {idx < arr.length - 1 && (
-                <span className="text-neutral-600 select-none px-1">//</span>
+                <span className="text-neutral-600 select-none hidden sm:inline px-1">//</span>
               )}
             </React.Fragment>
           );
         })}
       </div>
-      <div className="text-[10px] uppercase font-bold tracking-tight text-neutral-400">
-        BARIŞ PARLAN | 2026 |{' '}
+      <div className="text-xs uppercase font-bold tracking-tight text-neutral-300">
+        {footer.copyright} |{' '}
         <a
-          href="https://uptime.bparlan.com/status/server"
+          href={footer.statusLink.url}
           target="_blank"
-          rel="noopener noreferrer"
-          className="px-2 py-0.5 transition-all duration-200 no-underline rounded-none select-all"
+          rel="noopener"
+          className="px-2 py-0.5 transition-all duration-200 underline decoration-dotted underline-offset-4 hover:decoration-solid rounded-none select-all"
           onMouseEnter={() => setHoveredBottomLink('uptime')}
           onMouseLeave={() => setHoveredBottomLink(null)}
           style={{
@@ -79,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ activeAccent, hoveredBottomLink,
               : '#ffffff'
           }}
         >
-          UPTIME
+          {footer.statusLink.label}
         </a>
       </div>
     </footer>

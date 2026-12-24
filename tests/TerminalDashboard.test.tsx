@@ -1,23 +1,144 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import TerminalDashboard from '../src/components/TerminalDashboard';
+import { NewsletterForm } from '../src/components/terminal/NewsletterForm';
+import { drawScene, SCENE_NAMES } from '../src/components/terminal/AsciiArt';
+import { CONTENT } from '../src/data';
+import { pagesOf } from '../src/pages';
 
-describe('TerminalDashboard Navigation', () => {
-  test('CONSULT menu item should exist and be selectable', () => {
-    render(<TerminalDashboard />);
-    
-    // Check if the old item 'Buy_Me_Time' is gone (should be replaced)
-    const oldMenuItem = screen.queryByText(/~\/buy_me_time/i);
-    expect(oldMenuItem).not.toBeInTheDocument();
-    
-    // Check if new menu item exists
-    const newMenuItem = screen.getByText(/~\/consult/i);
-    expect(newMenuItem).toBeInTheDocument();
-    
-    // Attempt to select CONSULT
-    fireEvent.click(newMenuItem);
-    
-    // Verify state transition (the workspace label updates to the active tab)
-    const activeWorkspace = screen.getByText(/~\/CONSULT/i);
-    expect(activeWorkspace).toBeInTheDocument();
+// jsdom has no layout or canvas, so it does not implement scrolling or drawing.
+Element.prototype.scrollIntoView = vi.fn();
+HTMLCanvasElement.prototype.getContext = vi.fn();
+
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, '', '/');
+  localStorage.clear();
+  document.documentElement.style.fontSize = '';
+});
+
+const openTab = async (tab: string) => {
+  const { label } = CONTENT.menu.find(item => item.tab === tab)!;
+  fireEvent.click(screen.getByRole('link', { name: new RegExp(label) }));
+  await vi.waitFor(() => expect(document.getElementById(`viewport_${tab}`)).toBeInTheDocument());
+};
+
+describe('TerminalDashboard', () => {
+  test('every menu item opens its page', async () => {
+    render(<TerminalDashboard initialPath={window.location.pathname} />);
+    for (const { tab } of CONTENT.menu) await openTab(tab);
   });
+
+  test('copying a wallet copies the address from the content file', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    render(<TerminalDashboard initialPath={window.location.pathname} />);
+    await openTab('consult');
+    screen.getAllByRole('button', { name: CONTENT.consult.copyButton }).forEach(button => fireEvent.click(button));
+    expect(writeText.mock.calls.map(([address]) => address)).toEqual(CONTENT.consult.wallets.map(w => w.address));
+    vi.unstubAllGlobals();
+  });
+
+  test('a page opens directly from its address', () => {
+    window.history.replaceState(null, '', '/links');
+    render(<TerminalDashboard initialPath={window.location.pathname} />);
+    expect(document.querySelectorAll('#viewport_links a')).toHaveLength(CONTENT.links.items.length);
+  });
+
+  test('tracking loads only after the visitor accepts', () => {
+    const { accept, decline } = CONTENT.tracking.consent;
+    const trackers = () => document.head.querySelectorAll('script[src*="chimpstatic"], script[src*="googletagmanager"]');
+
+    const first = render(<TerminalDashboard initialPath={window.location.pathname} />);
+    fireEvent.click(screen.getByRole('button', { name: decline }));
+    expect(screen.queryByRole('button', { name: accept })).not.toBeInTheDocument();
+    first.unmount();
+    render(<TerminalDashboard initialPath={window.location.pathname} />);
+    expect(screen.queryByRole('button', { name: accept })).not.toBeInTheDocument();
+    expect(trackers()).toHaveLength(0);
+    cleanup();
+
+    localStorage.clear();
+    render(<TerminalDashboard initialPath={window.location.pathname} />);
+    expect(trackers()).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: accept }));
+    expect(trackers().length).toBeGreaterThan(0);
+  });
+
+  test('the bio links open their page and project', async () => {
+    render(<TerminalDashboard initialPath="/" />);
+    fireEvent.click(screen.getByRole('link', { name: 'AI' }));
+    await vi.waitFor(() => expect(document.getElementById('metacontext')).toBeInTheDocument());
+    expect(window.location.pathname + window.location.hash).toBe('/building#metacontext');
+  });
+
+  test('an article opens from its project and leads back', async () => {
+    window.history.replaceState(null, '', '/building');
+    render(<TerminalDashboard initialPath="/building" />);
+    fireEvent.click(screen.getByRole('link', { name: 'HOW IT WORKS: metacontext' }));
+    await vi.waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'metacontext' })).toBeInTheDocument());
+    expect(window.location.pathname).toBe('/metacontext');
+    fireEvent.click(document.querySelector('article a[href="/building"]')!);
+    await vi.waitFor(() => expect(document.getElementById('viewport_active')).toBeInTheDocument());
+  });
+
+  test('no page shows raw link or bold markup', () => {
+    for (const { address } of pagesOf(CONTENT)) {
+      window.history.replaceState(null, '', address);
+      const { container, unmount } = render(<TerminalDashboard initialPath={address} />);
+      expect(container.querySelector('main')!.textContent, address).not.toMatch(/\]\(|\*\*/);
+      unmount();
+    }
+  });
+
+  test('the comfort switches work and are remembered', () => {
+    const { comfort } = CONTENT.site;
+    const first = render(<TerminalDashboard initialPath="/" />);
+    const press = (name: string) => fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${name}:`) }));
+    expect(document.querySelector('canvas')).toBeInTheDocument();
+    press(comfort.textSize);
+    press(comfort.motion);
+    press(comfort.background);
+    press(comfort.background);
+    expect(document.documentElement.style.fontSize).toBe('112.5%');
+    expect(document.querySelector('[data-still]')).toBeInTheDocument();
+    expect(document.querySelector('canvas')).not.toBeInTheDocument();
+
+    first.unmount();
+    render(<TerminalDashboard initialPath="/" />);
+    expect(screen.getByRole('button', { name: `${comfort.textSize}: ${comfort.textSizes[1]}` })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: `${comfort.motion}: ${comfort.motionOff}` })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: `${comfort.background}: ${comfort.backgrounds[0]}` })).toBeInTheDocument();
+  });
+
+  test('search filters the links', async () => {
+    render(<TerminalDashboard initialPath={window.location.pathname} />);
+    await openTab('links');
+    const search = screen.getByLabelText(CONTENT.links.searchPlaceholder);
+    fireEvent.change(search, { target: { value: 'mastodon' } });
+    expect(document.querySelectorAll('#viewport_links a')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Mastodon' })).toBeInTheDocument();
+    fireEvent.change(search, { target: { value: 'zzzz' } });
+    expect(screen.getByText(CONTENT.links.noResults)).toBeInTheDocument();
+  });
+});
+
+test.each(SCENE_NAMES)('the %s animation draws a picture at every moment', scene => {
+  for (let time = 0; time < 100; time += 0.7) {
+    const [picture, marks] = drawScene(scene, time);
+    expect(picture.replace(/\s/g, '').length).toBeGreaterThan(40);
+    expect(picture.split('\n').map(line => line.length)).toEqual(marks.split('\n').map(line => line.length));
+    expect(picture + marks).not.toMatch(/undefined|NaN/);
+  }
+});
+
+test('the newsletter form submits an email to Mailchimp', () => {
+  const action = 'https://example.us1.list-manage.com/subscribe/post?u=abc&id=123';
+  const { container } = render(
+    <NewsletterForm action={action} placeholder="Email" button="Subscribe" />,
+  );
+  expect(container.querySelector('form')).toHaveAttribute('action', action);
+  expect(screen.getByLabelText('Email')).toHaveAttribute('name', 'EMAIL');
+  expect(container.querySelector('input[name="b_abc_123"]')).toBeInTheDocument();
 });

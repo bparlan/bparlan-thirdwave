@@ -36,8 +36,8 @@
 ### Testing
 Tests are located in `tests/` and use React Testing Library with Vitest.
 - Test files use `.test.tsx` extension
-- Run tests with: `npx vitest` (Vitest is not installed; install with `npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event`)
-- Current test: `tests/TerminalDashboard.test.tsx` verifies tab navigation behavior
+- Run tests with: `npm test`
+- `tests/content.test.ts` checks the content rules; `tests/TerminalDashboard.test.tsx` checks navigation, wallet copying, link search and the newsletter form
 
 ### Deployment
 
@@ -53,22 +53,21 @@ To deploy manually:
 
 ### Common Tasks
 
-#### Adding a New Tab
-1. Add a new tab identifier in `src/components/TerminalDashboard.tsx`:
-   - Add to the `tabs` array (if exists) or directly in state initialization.
-   - Update `getAccentForTab` function in `ThemeUtils.ts` or within `TerminalDashboard.tsx`.
-   - Update `getTabIcon` function to return an appropriate icon for the new tab.
-   - Add a case in the `MainContent` switch statement to render the tab's content.
-2. Add navigation item in `LeftSidebar.tsx`:
-   - Add a new `<li>` element with the tab's label and icon.
-   - Ensure the `onTabChange` handler is called when clicked.
-3. Update data in `src/data.ts` if the tab requires new content.
-4. Ensure TypeScript types in `src/types.ts` cover any new data structures.
+#### Adding a New Page
+1. Add its id to `TAB_IDS` and its fields to `content/schema.ts`.
+2. Add its `menu` entry and content to `content/site.yaml`.
+3. Render it in `MainContent.tsx` (`StoryPage.tsx` suits pages that tell a story).
+4. Give it a color and icon in `ThemeUtils.ts`.
+
+The menu is designed for 9 pages: 3 x 3 on phones, and filling the full height on desktop.
 
 #### Updating Content
-1. Edit the relevant array in `src/data.ts` (e.g., `SOCIAL_LINKS`, `ACTIVE_ENGAGEMENTS`).
-2. If adding new data types, update `src/types.ts` with the appropriate interface.
-3. Ensure components that use the data import the correct types.
+1. Edit `content/site.yaml`.
+2. Preview with `npm run dev`; the page updates when you save.
+3. Run `npm run build` to check it. Mistakes are listed with their line number.
+4. Commit and push to `main`; Coolify rebuilds the site.
+
+To add a new kind of field, add it to `content/schema.ts` and render it in the component.
 
 #### Styling Changes
 1. For global styles, edit `src/index.css`.
@@ -77,9 +76,9 @@ To deploy manually:
 4. Define new CSS variables in `src/index.css` if needed.
 
 #### Animation Adjustments
-1. Edit Framer Motion props in the relevant component (e.g., `Header.tsx` for typewriter effect).
-2. Adjust animation duration, delay, or type as needed.
-3. Refer to [Framer Motion documentation](https://www.framer.com/motion/) for available props.
+1. Hover effects, transitions and the page fade are in `src/index.css`.
+2. The hex background and the ASCII scenes are in `src/components/terminal/AsciiArt.tsx`.
+3. The typing effect in the top bar is in `src/components/TerminalDashboard.tsx`.
 
 #### Dependency Management
 1. To add a new dependency:
@@ -106,7 +105,7 @@ If `npm run dev` fails because port 3003 is in use:
 #### TypeScript Errors
 Run `npm run lint` to see TypeScript errors. Common issues:
 - Missing type definitions: install `@types/<package>` if needed.
-- Incorrect data shapes: ensure data in `src/data.ts` matches interfaces in `src/types.ts`.
+- Incorrect data shapes: ensure `content/schema.ts` matches how components use `CONTENT`.
 
 #### Build Failures
 Check the error output from `npm run build`. Common causes:

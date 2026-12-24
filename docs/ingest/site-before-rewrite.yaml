@@ -1,0 +1,919 @@
+# ALL CONTENT OF BPARLAN.COM
+#
+# This is the only file to edit for words, links and addresses.
+#   Preview:  npm run dev    (http://localhost:3003, updates when you save)
+#   Check:    npm run build  (names the line if something is wrong)
+#   Publish:  commit and push to main; Coolify rebuilds the site
+#
+# - Keep the indentation (spaces, not tabs).
+# - Put quotes around text containing ": " or " #", or starting with a symbol.
+# - "about.bio", "consult.intro" project and story texts accept **bold** and [label](https://link).
+#   Links inside this site look like [label](/peacedrop), or [label](/building#darkwire) for one project.
+
+# ---- The top bar. headerWords rotate in the typing effect.
+site:
+  url: https://bparlan.com
+  headerName: BPARLAN.COM
+  headerWords:
+    - ARTIST
+    - RESEARCHER
+    - EDUCATOR
+    - CONSULTANT
+    - DEVELOPER
+    - DESIGNER
+    - VJ
+    - DJ
+    - NERD
+    - STORYTELLER
+  workspaceLabel: "WORKSPACE:"
+  playLabel: Play
+  # The three boxes in the top left corner. The words appear when hovering, and are read aloud by screen readers.
+  comfort:
+    textSize: Text size
+    textSizes: [normal, big, bigger]
+    motion: Motion
+    motionOn: "on"
+    motionOff: paused
+    background: Background
+    backgrounds: ["off", soft, strong]
+  # true tells AI companies they may train on this site's text, false that they may not (in robots.txt).
+  aiTraining: true
+
+# ---- The pages, in menu order. The menu is designed for 9 (3 x 3 on phones). Deleting an entry removes that page.
+# address: what follows bparlan.com. Avoid changing it once people have shared it.
+# searchTitle and searchDescription: what Google and shared links show. Aim for under 60 and 155 characters.
+# draft: true asks search engines to skip a page that has little content yet. Remove the line when it is ready.
+menu:
+  - tab: bio
+    address: /
+    label: ~/about_me
+    description: Identity
+    searchTitle: Barış Parlan | Technology Consultant in Cyprus
+    searchDescription: Barış Parlan is a technology consultant, digital storyteller and developer in Cyprus working with AI, blockchain and open-source tools. Also a VJ and DJ.
+  - tab: active
+    address: /building
+    label: ~/building
+    description: My Focus
+    searchTitle: Projects | Barış Parlan
+    searchDescription: "Projects by Barış Parlan: metacontext for AI coding agents, Darkwire for social publishing, the Rebalancer bot, BariaDAO and more."
+  - tab: journey
+    address: /digitale-journey
+    label: ~/digiTale
+    description: My Story
+    searchTitle: digitaleJourney | Barış Parlan
+    searchDescription: "digitaleJourney by Barış Parlan: video essays read by a machine, a 2018 pitch for AI-made video, and the art that grew out of a dropped Ph.D."
+  - tab: peacedrop
+    address: /peacedrop
+    label: ~/peaceDrop
+    description: DJ & VJ
+    searchTitle: peaceDrop, DJ and VJ | Barış Parlan
+    searchDescription: "peaceDrop is the DJ and VJ identity of Barış Parlan: live visuals for DJs such as MARNIK, video remixes, dance films and a gathering in Famagusta."
+  - tab: consult
+    address: /consult
+    label: ~/consult
+    description: Let Me Help
+    searchTitle: Technology Consulting | Barış Parlan
+    searchDescription: One-on-one technology consulting with Barış Parlan. Start with a 60–90 minute status analysis, then build custom, sovereign digital infrastructure.
+  - tab: partners
+    address: /collabs
+    label: ~/collabs
+    description: Alliances
+    searchTitle: Collaborations | Barış Parlan
+    searchDescription: "Organizations Barış Parlan works with as a technology consultant and mentor: ReHub, Crux, ConnectionCyprus and tagmac.dev."
+  - tab: research
+    address: /research
+    label: ~/research
+    description: Publications
+    searchTitle: Web3 and DeFi Research | Barış Parlan
+    searchDescription: Research by Barış Parlan on DeFi risk, DEX usage, DAO treasuries, tokenomics and NFT marketplaces.
+  - tab: links
+    address: /links
+    label: ~/links
+    description: Node Links
+    searchTitle: All Links and Profiles | Barış Parlan
+    searchDescription: Every official profile of Barış Parlan (bparlan) in one place, from GitHub and LinkedIn to Instagram, YouTube, SoundCloud and Substack.
+  - tab: privacy
+    address: /privacy
+    label: ~/privacy
+    description: Policy
+    searchTitle: Privacy Policy | Barış Parlan
+    searchDescription: What bparlan.com collects, how it is used and how to have it deleted.
+
+# ---- ~/about_me page
+about:
+  heading: ~/about_me
+  handleLabel: "// KEY_ID:"
+  handle: "@bparlan"
+  name: Barış Parlan
+  # Other spellings people search for. Used by search engines, not shown.
+  otherNames:
+    - Baris Parlan
+    - bparlan
+  headline: Technology Consultant, Storyteller, Developer
+  highlight: BRINGING 30+ YEARS OF I.T. EXPERIENCE, FLUENT IN THE DIALECTS OF TERMINALS, MEDIA ART, AND DECENTRALIZED PROTOCOLS.
+  bio: "Born critical, born curious: Barış Parlan. Grew up with his first computer, learned to speak in code before he learned to speak to people. Then he refused to plug into systems without questioning them - resigned from banks, from academia, from fixed identity. Now he works at the intersection of [blockchain](/building#bariadao), [AI](/building#metacontext), and open-source tools as a [VJ, DJ](/peacedrop), and [digital storyteller](/digitale-journey). Producing globally, building connections, liberating tools."
+  rolesTitle: Roles
+  roles:
+    - Technology Consultant
+    - Digital Storyteller
+    - Developer
+    - Designer & Artist
+    - VJ & DJ
+    - Educator
+  locationsTitle: Locations
+  locations:
+    - Cyprus 🇨🇾
+    - Istanbul 🇹🇷
+    - Bangkok 🇹🇭
+  newsletter:
+    title: ParlanTech Newsletter
+    text: Independent writing on technology, economics and society. No ads, and no more than two or three emails a month.
+    button: SUBSCRIBE
+    emailPlaceholder: Your email address
+    # The form's action link from Mailchimp. Remove this line to show a plain button to fallbackUrl instead.
+    mailchimpUrl: https://bparlan.us12.list-manage.com/subscribe/post?u=9f653da2d1f7c31839acc34ca&id=0d3882bc97
+    fallbackUrl: https://paragraph.com/@parlantech/subscribe
+
+# ---- ~/building page. Only "title" and "description" are required for a project. To add one, copy this:
+#
+#    - title: My project
+#      status: Growing
+#      description: One or two sentences.
+#      problem: What it solves.
+#      architecture: How it works.
+#      notes:
+#        - date: Dec 2026
+#          text: What changed, with **bold** or a [link](https://example.com).
+#      links:
+#        - label: VISIT
+#          url: https://example.com
+#        - label: STORY
+#
+# A link without a "url" is shown greyed out with "(soon)".
+building:
+  heading: ~/building
+  intro: What I am building now, what is still an idea, and what is only a seed. Most of my code is [open source](/open-source).
+  problemLabel: "Problem:"
+  architectureLabel: "Architecture:"
+  soonLabel: (soon)
+  projects:
+    - title: metacontext
+      status: Active
+      description: A framework for building software with AI coding agents, made for solo developers. Checks decide when work is done, not the AI.
+      problem: AI agents lose track of context and approve their own unverified work.
+      architecture: Each piece of work gets a frozen spec, a fresh agent, and a list of files it may change. No background services.
+      links:
+        - label: READ MORE
+          url: /metacontext
+        - label: VIEW REPO
+          url: https://github.com/bparlan/metacontext
+    - title: Darkwire
+      status: Active
+      description: A quiet, local-first publishing tool. It turns one idea into drafts for each platform and posts only what I approve. Formerly Autonomedia.
+      problem: Staying present on every network takes constant effort, and automation tools post things nobody checked.
+      architecture: Runs on your own machine with one SQLite file. It uses official platform APIs first, and keeps proof of every post.
+      links:
+        - label: VIEW REPO
+          url: https://github.com/bparlan/darkwire
+    - title: Rebalancer
+      status: Active
+      description: An autonomous bot that keeps a crypto portfolio balanced on the Base chain.
+      links:
+        - label: VIEW REPO
+          url: https://github.com/bparlan/rebalancer
+    - title: BariaDAO
+      status: Concept
+      description: Decentralised collective intelligence. A wallet and DAO interface concept for shared treasuries, vaults and governance.
+      problem: Communities have no simple place to manage money and decisions together without giving up ownership.
+      architecture: Non-custodial Web3 login, treasury and vault dashboards, proposals and voting.
+      links:
+        - label: OPEN
+          url: https://baria.bparlan.com
+        - label: VIEW REPO
+          url: https://github.com/bparlan/baria
+    - title: Ledra's Lament
+      status: Art
+      description: A projection mapping art project with a Cypro-Phoenician story, directed by Kris Adem Muhammed and funded by Bank of Cyprus.
+      architecture: An AI image pipeline that draws every scene to fit the outline of an amphitheater.
+      links:
+        - label: VIEW REPO
+          url: https://github.com/bparlan/LedrasLament
+    - title: digitaleJourney
+      status: Art
+      description: Video essays read by a machine, an early pitch for AI-made video, and the art that grew out of my dropped Ph.D.
+      links:
+        - label: OPEN
+          url: /digitale-journey
+    - title: peaceDrop
+      status: Art
+      description: "My DJ and VJ identity: live sets, remixes, dance films and a gathering in Famagusta."
+      links:
+        - label: OPEN
+          url: /peacedrop
+    - title: GroupPay
+      status: Seed
+      description: Collaborative payment infrastructure for shared expenses.
+      links:
+        # https://github.com/bparlan/grouppay is not publicly visible (404)
+        - label: VIEW REPO
+    - title: Blog
+      status: Seed
+      description: My WordPress archive, rebuilt as a fast and stable blog.
+      links:
+        - label: READ
+
+# ---- Articles: long pages about one subject, with their own address. They are not in the menu, so link to them.
+# tab: the menu page the article belongs to. It gives the color and the "back" link.
+# updated: change this date when you change the text.
+# A section needs a title and at least one of: text, list, code. "draft: true" works as in the menu.
+articles:
+  - address: /metacontext
+    tab: active
+    title: metacontext
+    updated: "2026-12-23"
+    searchTitle: metacontext, a Framework for AI Coding Agents
+    searchDescription: metacontext is an engineering framework by Barış Parlan for solo developers who build with AI coding agents. Checks decide when work is done, not the AI.
+    summary: "**metacontext is an engineering framework for solo developers who build software with AI coding agents.** Created by Barış Parlan, it uses frozen specs, fresh agents and automatic checks, so finished work is proven instead of claimed."
+    sections:
+      - title: What problem does it solve?
+        text: "AI coding agents rarely fail because they can't reason. They usually fail for three other reasons:"
+        list:
+          - "**An unstable environment.** Tools and versions differ between runs, so the same task gives different results."
+          - "**Context rot.** In a long session, old and wrong information piles up and the agent loses track."
+          - "**Unverified claims.** The agent says the work is done, and its own tests are too weak to disagree."
+      - title: The five principles
+        list:
+          - "**Nothing runs in the background.** No servers, containers or databases to look after. Every tool starts, does its job and exits."
+          - "**Checks decide, not the model.** An agent never approves its own work. A command passes or fails."
+          - "**Plans, work and state are kept apart.** The spec, the list of work and the running state live in separate files, so progress survives a lost chat."
+          - "**Every piece of work gets a fresh agent.** It sees only what it needs, and it is discarded when the work passes."
+          - "**Less code and fewer words.** Reuse first, then the standard library, then the smallest code that works."
+      - title: How does a piece of work move through it?
+        text: "Work is split into **increments**. An increment covers one concern, and it names the files it may change and the command that proves it works."
+        list:
+          - "**Design.** The spec is challenged in review rounds until two rounds in a row find nothing, with a limit of five. Then it is frozen."
+          - "**Build.** A fresh agent writes a failing test first, then the smallest code that makes it pass."
+          - "**Check.** Tests, static checks and a scope check must all pass. Any changed file outside the agreed list fails the work."
+          - "**Record.** One commit per increment. A ledger notes what was planned, what was checked and what was shipped."
+      - title: "Example: stopping scope creep"
+        text: "This increment allows changes to two files. If the agent also edits a settings file, the scope check stops with an error, even if every test passes. Nothing is committed until that is resolved."
+        code: |
+          {
+            "id": "INC-07",
+            "title": "Search ignores accents",
+            "status": "PENDING",
+            "acceptance": "Searching 'baris' finds 'Barış'",
+            "allowlist": ["src/search.py", "tests/test_search.py"],
+            "test_command": "just test-file tests/test_search.py"
+          }
+      - title: What did real use teach me?
+        text: "I ran 19 increments with it on a Python project, then corrected the framework to match what happened:"
+        list:
+          - "**The cheapest checks mattered most.** Type checking, linting and a few targeted tests caught real problems that written reviews missed."
+          - "**A code graph was not needed.** Comparing changed files with the allowed list does the same job more reliably."
+          - "**Vague prompts caused scope creep,** not the way agents were isolated."
+          - "**State files should only record.** If a rule matters, a failing command has to enforce it."
+      - title: What is it not?
+        text: "metacontext is not an AI model, an app or a hosted service. It is a set of agent skills, commands and checks. I use it with the Oh My Pi (OMP) coding agent, but the patterns work with any language. It is still in development: some parts, such as locking work to one agent at a time, are designed but not built."
+      - title: How do I try it?
+        text: "You need git, [mise](https://mise.jdx.dev) and Oh My Pi. Setup adds skills to your Oh My Pi folder and merges its default settings, so read the scripts first."
+        code: |
+          git clone https://github.com/bparlan/metacontext.git
+          cd metacontext
+          mise install
+          just setup
+    links:
+      - label: VIEW REPO
+        url: https://github.com/bparlan/metacontext
+      - label: WORK WITH ME
+        url: /consult
+
+  - address: /open-source
+    tab: active
+    title: Open source
+    updated: "2026-12-23"
+    searchTitle: Open Source Projects | Barış Parlan
+    searchDescription: "Open-source projects by Barış Parlan under AGPLv3: metacontext, Darkwire, Rebalancer, theteam and more. Use them, change them, and keep them open."
+    summary: "**My code is open, and I want it to stay open.** You can read it, run it, change it and build a business on it. If you improve it for others, share your improvements too."
+    sections:
+      - title: Why open source?
+        list:
+          - "**You can check it.** Tools that touch your money, your accounts or your voice should not ask for blind trust."
+          - "**You can leave.** You can run the code yourself, so no company, including mine, can lock you in."
+          - "**You can learn from it.** I learned from other people's code. This is how I pass it on."
+          - "**It can outlive me.** If I stop, anyone can continue."
+      - title: The projects
+        text: "These are under the GNU Affero General Public License v3 (AGPLv3):"
+        list:
+          - "**[metacontext](https://github.com/bparlan/metacontext)**: a framework for building software with AI coding agents. [Read more](/metacontext)"
+          - "**[Darkwire](https://github.com/bparlan/darkwire)**: a local-first publishing tool that posts only what you approve."
+          - "**[theteam](https://github.com/bparlan/team)**: a panel of AI reviewers that reads your real working session, with a runner for scheduled project tasks."
+          - "**[Rebalancer](https://github.com/bparlan/rebalancer)**: a bot that keeps a crypto portfolio balanced on the Base chain."
+          - "**[seeder-402](https://github.com/bparlan/seeder-402)**: an experiment, paused for now. A service that AI agents can pay to keep peer-to-peer data online."
+          - "**[BariaDAO](https://github.com/bparlan/baria)**: a wallet and DAO interface concept for shared treasuries and governance."
+          - "**[Ledra's Lament](https://github.com/bparlan/LedrasLament)**: the image pipeline behind a projection mapping art project. The story and images are not included in the license."
+          - "**[Crypto Retirement Calculator](https://github.com/bparlan/crypto-retirement-calculator)**: retirement projections for regular crypto savings."
+      - title: What can you do with the code?
+        text: "In short, and without replacing [the license itself](https://www.gnu.org/licenses/agpl-3.0.html):"
+        list:
+          - "**You may** use it for anything, including paid work, and change and share it."
+          - "**In return,** if you share a changed version or let people use it over a network, offer them its source code under the same license."
+          - "**Using it privately** asks nothing of you."
+          - "**There is no warranty.** Test it before you rely on it, above all with money."
+      - title: How do I earn from open code?
+        text: "I sell the work around the code, not the code. That means hosting, setup, support and [consulting](/consult). No hidden paid version, and no private features."
+      - title: How can you take part?
+        list:
+          - "**Report a problem.** Open an issue in the project's repository and say what you expected and what happened."
+          - "**Send a change.** Start with a small pull request. Your contribution is shared under the project's license."
+          - "**Improve the words.** Clearer instructions and translations help as much as code."
+          - "**Tell someone.** Share a project with a person it could help."
+    links:
+      - label: GITHUB
+        url: https://github.com/bparlan
+      - label: WORK WITH ME
+        url: /consult
+
+# ---- Agent service (optional). Fill this in when an agent is running on your server, not before:
+# the site then publishes /.well-known/agent-card.json and lists the service in llms.txt.
+# Steps and marketplaces: docs/AGENT_ACCESS.md
+#
+# agent:
+#   name: Parlan Agent
+#   description: What it does, for whom, in one or two sentences.
+#   version: 1.0.0
+#   endpoint: https://agent.bparlan.com/a2a
+#   skills:
+#     - id: status-analysis
+#       name: Technology status analysis
+#       description: What it takes in and what it returns.
+#       tags: [consulting, audit]
+#       examples:
+#         - Review the tools my studio uses.
+
+# ---- ~/digiTale page. A section with no "text" and no "videos" is shown with "(soon)".
+# To add a video, copy an entry under "videos", then run: npm run video-images
+#   youtube:  the 11 characters after "watch?v=" in its address, in quotes
+#   date:     when it was made or shown. uploaded: the day it went on YouTube (for search engines)
+#   credits:  optional; name everyone who took part
+# "events" are shows, newest first. They need date, title and place; text and url are optional.
+# "visuals" are pictures in public/media. "loop" is an optional short silent video of the same picture.
+journey:
+  heading: ~/digiTale
+  title: digitaleJourney
+  intro: "A story about machines that speak, people who obey, and a Ph.D. I left unfinished. I studied remix and digital storytelling. Then I stopped writing about them and started making them."
+  sections:
+    - title: The machine that speaks
+      text: "In 2018 I gave a voice to a machine. It calls itself \"an advanced artificial consciousness, coded by a not much-advanced human.\" It watches people, and keeps log files about what it cannot understand."
+      videos:
+        - youtube: "N5plRbni9Z0"
+          title: "Factory Model Education"
+          date: "2018"
+          length: "6:19"
+          uploaded: "2018-08-12"
+          text: "Who benefits from this school system? The machine looks at how factories shaped the classroom, and why obeying is taught before thinking."
+        - youtube: "HzfWFu6UQs4"
+          title: "Holocene Extinction"
+          date: "2018"
+          length: "4:48"
+          uploaded: "2018-08-12"
+          text: "The planet is not dying. The machine explains the mass extinction that people cause, and why they watch it like a show."
+    - title: "The idea: digiTaler"
+      text: "On 9 December 2018, the last day of TechCamp Cyprus at the University of Nicosia, I pitched an app. You ask a question and choose a length. It finds credible sources, writes a script, reads it aloud and makes the video. I had built the first example by hand: Factory Model Education. Today, AI tools do much of this."
+      videos:
+        - youtube: "v9d08c3AhaE"
+          title: "digiTaler, the pitch"
+          date: "December 2018"
+          length: "7:02"
+          uploaded: "2020-06-11"
+          text: "Seven nervous minutes on stage. I did not go there to win. I went to learn how to pitch, and got good advice."
+          credits: "Event: TechCamp Cyprus, 7 to 9 December 2018"
+    - title: On stage and in galleries
+      text: "In 2019, digiTale Journey became a live performance: a story told by remixing sound and image in front of an audience."
+      events:
+        - date: 22 November 2019
+          title: digiTale Journey, with Fractal Kollective
+          place: Home for Cooperation, Nicosia
+          text: The third performance, inside the UN buffer zone.
+          url: https://gazeddakibris.com/gelecekten-haberler-5/
+        - date: Autumn 2019
+          title: digiTale Journey at Studio21cc
+          place: Cyprus
+          text: The second performance.
+        - date: October 2019
+          title: Buffer Fringe Performing Arts Festival VI
+          place: Nicosia
+          text: "The first performance, at a festival that asked artists to define the buffer zone."
+          url: https://www.home4cooperation.info/story-of-buffer-fringe/
+        - date: "2019"
+          title: "digiTale Journey: The War"
+          place: "Living Between, Future and Past. An exhibition by Visual Voices"
+          text: "A remix performance about how fear from the past is used to shape the future."
+          url: https://visual-voices.org/Exhibition-2019
+    - title: "The exhibition: Self as Actor"
+      text: "In 2019 the machine moved into a gallery. My video was part of [Self as Actor: Colonising Identity](https://www.neme.org/projects/state-machines/self-as-actor) at NeMe Arts Centre in Limassol, from 15 February to 15 March 2019."
+      videos:
+        - youtube: "HRevDp8zIoE"
+          title: "Self as Actor"
+          date: "2019"
+          length: "2:26"
+          uploaded: "2020-09-09"
+          text: "We act in front of algorithms, and they learn to direct us. A video about data, identity and who owns them, read by a computer voice running on my own machine."
+          credits: "Curators: Helene Black and Aysu Arsoy"
+    - title: The journey continues
+      text: "The original digitale Journey film is offline for now. It needs a new home first, and then a new edition as an NFT. This trailer was the first sign of it."
+      videos:
+        - youtube: "BpX1wGOErmo"
+          title: "digiTale Journey, the announcement"
+          date: "May 2022"
+          length: "0:18"
+          uploaded: "2022-05-30"
+          text: "Eighteen seconds to say that my dropped Ph.D. is coming back in another form."
+          credits: "Audio: Daniel Petras"
+    - title: What I think now
+      text: "I have produced so much, and always within limits: the limits of geography, and of what my identity means in the place where I live. My art has always been critical, and it always carried a message. With time, it feels as if all of it arrives at the same point."
+  linksTitle: My academic trail
+  links:
+    - label: ACADEMIA.EDU
+      url: https://emu.academia.edu/bparlan
+    - label: GOOGLE SCHOLAR
+      url: https://scholar.google.com/citations?user=xxwBnUoAAAAJ
+    - label: ORCID
+      url: https://orcid.org/0000-0001-8282-5820
+
+# ---- ~/peaceDrop page. Works like the digiTale page.
+peacedrop:
+  heading: ~/peaceDrop
+  title: peaceDrop
+  intro: "PsychedelicVJ shaping audio-reactive worlds and on-chain visions. Crypto-native art where code, color, and consciousness collapse into motion. Where sound learns to dream."
+  sections:
+    - title: The first drop
+      text: "peaceDrop is also a gathering. In February 2026, friends old and new met in Famagusta for music, open doors and an open sky. Everyone who came could claim a small digital memory of it, a POAP.\n\nNext, I want to mint new drops that support the artists who take part."
+      links:
+        - label: SEE THE POAP
+          url: https://opensea.io/item/base/0x22c1f6050e56d2876009903609a2cc3fef83b415/7564986
+        - label: ARTIST MINTS
+      visuals:
+        - image: /media/peacedrop-1.webp
+          loop: /media/peacedrop-loop.mp4
+          description: A peace sign made of flowing liquid in pink, purple and green, with small hearts
+        - image: /media/peacedrop-2.webp
+          description: Soap bubbles and small red hearts floating over bright, flowing colors
+    - title: Live sets
+      text: "Two hour-long sets, streamed live in 2020. The DJ plays, and the visuals grow around them from the sound."
+      videos:
+        - youtube: "ESfIGcilHWU"
+          title: "Transcendence with DJ Nowa"
+          date: "February 2020"
+          length: "1:02:25"
+          uploaded: "2020-09-09"
+          text: "An hour of music inside a moving, liquid world."
+          credits: "DJ: Tolga Şakar (Nowa). VJ: Barış Parlan. Made with NestDrop"
+        - youtube: "yxFXdJ5WrNg"
+          title: "Mayday Quarantine with DJ Oracle"
+          date: "May 2020"
+          length: "1:04:16"
+          uploaded: "2020-09-09"
+          text: "A May Day party for people locked in at home."
+          credits: "DJ: Cengiz Gökeri (Oracle). VJ: Barış Parlan. Made with NestDrop"
+    - title: Events
+      text: "I play visuals live for DJs, dancers and gatherings. If you know a dark place with light walls and an electricity socket, [write to me](mailto:bparlan@gmail.com). I would love to project on it."
+      events:
+        - date: 1 November 2024
+          title: Halloween with MARNIK
+          place: Bibliotheque, Lefkoşa (Nicosia)
+          text: "Live visuals for the Italian electronic duo [MARNIK](https://www.marnikofficial.com/), ranked 90th in the DJ Mag Top 100 that year."
+          url: https://www.instagram.com/p/DBTVqD0sP84/
+        - date: "2024"
+          title: Awareness, by Afternoon Project
+          place: Nicosia
+          text: Audio-reactive visuals as peaceDrop, among artists, workshops and DJs.
+          url: https://afternoonproject.net/awareness-artists/
+        - date: May 2024
+          title: Harmonical Gathering
+          place: Eco Camp Indigo, Cyprus
+          text: "Projection mapping by the fire, with UN1TY and Kadir Karapaşa."
+          url: https://www.instagram.com/bparlan/reel/C6mBpkjPuml/
+        - date: 24 June 2023
+          title: Connecting the Dots
+          place: İsmet V. Güney Exhibition Hall, Nicosia
+          text: "A performance with the whirling dervish Derviş Zeybek. My story was projected on his costume and the walls while he turned."
+          url: https://www.instagram.com/dervishzeybek/reel/CyLgYuOs-C0/
+        - date: August 2022
+          title: Organic Vibes
+          place: Hoi Polloi, Nicosia
+          url: https://www.instagram.com/bparlan/reel/Cg7h25Rtl-R/
+        - date: June 2022
+          title: Better Together
+          place: Hoi Polloi, Nicosia
+          text: Live visuals, with UN1TY.
+          url: https://www.instagram.com/p/CfCH8ILJFWx/
+    - title: Remixes
+      text: I take a song or a film that moves me, and give it another body.
+      videos:
+        - youtube: "VUDhPL_uxQk"
+          title: "Neylerim, digiTale remix"
+          date: "August 2021"
+          length: "5:57"
+          uploaded: "2021-08-14"
+          text: "Lines, tunnels and spirals for a song about letting go."
+          credits: "Music: Majnoon and Deniz Özçelik, jaseen remix. Visuals: Barış Parlan"
+        - youtube: "l4Kzm2FQhy8"
+          title: "BekirFlows"
+          date: "August 2021"
+          length: "2:40"
+          uploaded: "2021-08-09"
+          text: "A freestyle dance, slowed down and drawn again in light."
+          credits: "Dance: Bekir Şimşek. Film: Emre Gündal. Music: Snowprints by Valante. Remix: Barış Parlan"
+        - youtube: "d6YVK3TZxcE"
+          title: "Special Death"
+          date: "2020"
+          length: "1:40"
+          uploaded: "2020-09-09"
+          text: "One moving line follows a quiet voice."
+          credits: "Cover: Fetine Sel Tüzel. Original song: Mirah. Visuals: Barış Parlan"
+    - title: Stage and dance
+      videos:
+        - youtube: "4i1V2NIV2nE"
+          title: "Malakut"
+          date: "August 2018"
+          length: "1:04"
+          uploaded: "2018-08-20"
+          text: "Trailer for a dance and art performance in Famagusta, 17 and 18 August 2018."
+          credits: "Choreography: Kris M. Adem. Music: Anahata Voice. Post-production: Barış Parlan"
+        - youtube: "wIzrqWZPYD4"
+          title: "Mexicali"
+          date: "April 2016"
+          length: "3:46"
+          uploaded: "2016-04-20"
+          text: "A shadow dance that became a music clip, mixed with fractals."
+          credits: "Dance: Ayla Sercan. Music: Infected Mushroom. Film and editing: Barış Parlan"
+    - title: Typography
+      videos:
+        - youtube: "vsIQjMS0ofk"
+          title: "Your Mission"
+          date: "March 2010"
+          length: "1:14"
+          uploaded: "2010-03-01"
+          text: "My first kinetic typography, and still my most watched film here. Words that move to the voice of Terence McKenna."
+          credits: "Speech: Terence McKenna. Music: Rob Dougan. Animation: Barış Parlan"
+  linksTitle: Listen and watch
+  links:
+    - label: SOUNDCLOUD
+      url: https://soundcloud.com/bparlan
+    - label: AUDIUS
+      url: https://audius.co/bparlan
+    - label: LENS
+      url: https://hey.xyz/u/peacedrop
+    - label: INSTAGRAM
+      url: https://instagram.com/bparlan
+    - label: YOUTUBE
+      url: https://youtube.com/@bparlan
+    - label: VIMEO
+      url: https://vimeo.com/bparlan
+
+# ---- ~/consult page and wallet addresses
+consult:
+  heading: ~/consult
+  intro: "**Technology Adaptation & System Architecture** I do not teach vague theory; I help you adapt to technological change. We build custom, sovereign digital infrastructures."
+  bookingUrl: https://meet.bparlan.com
+  services:
+    - title: The Diagnostic (Technology Status Analysis)
+      duration: 60–90 Minute 1-on-1 Assessment
+      description: Mandatory starting point. We assess your digital footprint and deploy baseline digital defenses.
+      button: Book Status Analysis
+    - title: Custom Integration Sessions
+      duration: Flexible, Hands-On Pair Integration
+      description: Co-create a personalized roadmap focused on your specific technical needs. We build exactly what you need based on the research required for your stack.
+      button: By Invitation Only
+    - title: Ongoing Mentorship & Project Management
+      duration: Bi-Weekly/Monthly Engagements
+      description: Continuous strategic oversight for creators and organizations executing complex digital shifts.
+      button: Inquire During Diagnostic
+  walletsTitle: On-Chain Wallets
+  copyButton: COPY ADDRESS
+  copiedMessage: COPIED
+  wallets:
+    - symbol: ETH
+      name: Ethereum
+      note: ETH; EVM L1 & L2, bparlan.eth
+      address: "0xaD5d1F9e5B07ea8ABD262Ed16aAF21cfa9C8EB18"
+    - symbol: BTC
+      name: Bitcoin
+      note: BTC; Native Segwit
+      address: bc1qjlaewjvmdr527vtaa7mx6hjhhtpnar3anmkyfe
+    - symbol: SOL
+      name: Solana
+      note: SOL; bparlan.sol
+      address: Dm3n3eK8LrTZzxm5QCoHPRSoNZkvC8FzjnUKQkXqYTQG
+    - symbol: NEAR
+      name: Near
+      note: NEAR; Named Account
+      address: bparlan.near
+
+# ---- ~/collabs page. "url" is optional.
+partners:
+  heading: ~/collabs
+  button: VISIT
+  items:
+    - name: ReHub
+      role: Practice Space Network
+      description: Flexible practice space network for rehabilitation & wellness, connecting professionals with on-demand working environments globally. Technology consultant since inception.
+      url: https://rehubcy.com/
+    - name: Crux
+      role: Visual Communication Studio
+      description: Connecting brands with independent artists designing UI/UX, product design, brand identity, and custom web applications. Serving as Lead Tech Consultant.
+      url: https://www.cruxcy.com/
+    - name: ConnectionCyprus
+      role: Documentary Production
+      description: Documentary broadcast telling stories on Cypriot culture, heritage, and regional narratives. Designing deployment platform workflows.
+      url: https://www.youtube.com/@connectioncyprus
+    - name: tagmac.dev
+      role: Digital Workshop
+      description: A workshop in Nicosia that makes maps, 3D visualizations, apps and search engines for Cyprus, including a property price index. Shares some of its tools as open source.
+      url: https://tagmac.dev/
+
+# ---- ~/research page. "date" is optional.
+research:
+  heading: ~/research
+  button: READ PAPER
+  items:
+    - title: "Yo Protocol's Unseen Dangers: Why Code Audits Aren't Enough"
+      summary: A Deep Dive into Centralization Risks, MEV Vulnerabilities, and Critical Bug Bounty Gaps in DeFi's Yield Optimizer.
+      url: https://paragraph.com/@parlantech/yo-protocols-unseen-dangers-why-code-audits-arent-enough
+      date: Sep 2025
+    - title: Stargate Focused DEX Usage Comparison
+      summary: Comparative analysis analyzing slippages, routing paths, atomic pools, and gas efficiencies across multiple layer-zero-powered DEX swaps.
+      url: https://medium.com/@bparlan/stargate-focused-dex-usage-comparison-a885369a1974
+      date: Aug 2023
+    - title: "Merit Circle DAO: Asset Allocation and Yield Strategies"
+      summary: Proposals outlining low-slippage stablecoin yield strategies and gaming nft vaulting across layer-2 clusters.
+      url: https://research.bparlan.com/merit-submission
+      date: May 2023
+    - title: "Origin Protocol: Prime Tokenomics Upgrades"
+      summary: Governance-level audit of automatic staking thresholds, liquidity incentives, and gasless claim channels for prime holders.
+      url: https://research.bparlan.com/origin-submission
+      date: Jan 2023
+    - title: NFTKey Volume Dynamics & Platform Fees Analysis
+      summary: On-chain inspection of bulk bidding modules, secondary royalties structures, and community-led revenue models for multichain NFT aggregators.
+      url: https://x.com/bparlan/status/1598141873029537793
+      date: Dec 2022
+
+# ---- ~/links page, shareable as https://bparlan.com/links
+# category: Social, Media, Writing, Community, Formality or Aggregator. Groups appear in the order they are first used.
+# icon (optional): a brand name from https://simpleicons.org, in lowercase. Without one, the first letter is shown.
+# description (optional): appears when hovering, and is included in search.
+links:
+  heading: ~/links
+  searchPlaceholder: Search links (e.g., substack, soundcloud, linkedin, x)...
+  noResults: No links match your search.
+  items:
+    - name: Twitter / X
+      url: https://x.com/bparlan
+      icon: x
+      category: Social
+      description: Daily Web3 research insights & artistic experiment outputs.
+    - name: GitHub
+      url: https://github.com/bparlan
+      icon: github
+      category: Social
+      description: Code snippets, setup scripts, and experiment logs.
+    - name: Farcaster
+      url: https://farcaster.xyz/bparlan
+      icon: farcaster
+      category: Social
+      description: Decentralized social posts.
+    # Lens has no profile pages of its own; Hey is an app that shows them.
+    - name: Lens
+      url: https://hey.xyz/u/bparlan
+      icon: lens
+      category: Social
+      description: On-chain posts and discussions, shown on Hey.
+    - name: Zora Co
+      url: https://zora.co/@bparlan/
+      category: Social
+      description: Collectibles, visual artwork editions, and on-chain audio/video media.
+    - name: Bluesky
+      url: https://bsky.app/profile/bparlan.bsky.social
+      icon: bluesky
+      category: Social
+      description: Open-standard social network protocol feed.
+    - name: Mastodon
+      url: https://mastodon.social/@siyah
+      icon: mastodon
+      category: Social
+      description: Federated social space node representation.
+    - name: Instagram
+      url: https://instagram.com/bparlan
+      icon: instagram
+      category: Social
+    - name: Facebook
+      url: https://www.facebook.com/parlanart
+      icon: facebook
+      category: Social
+    - name: TikTok
+      url: https://tiktok.com/@bparlan
+      icon: tiktok
+      category: Social
+    - name: Reddit
+      url: https://reddit.com/user/bparlan
+      icon: reddit
+      category: Social
+    - name: Pinterest
+      url: https://pinterest.com/bparlan
+      icon: pinterest
+      category: Social
+    - name: YouTube
+      url: https://youtube.com/@bparlan
+      icon: youtube
+      category: Media
+    - name: Vimeo
+      url: https://vimeo.com/bparlan
+      icon: vimeo
+      category: Media
+    - name: Twitch
+      url: https://twitch.tv/bparlan
+      icon: twitch
+      category: Media
+    - name: SoundCloud
+      url: https://soundcloud.com/bparlan
+      icon: soundcloud
+      category: Media
+    - name: Lens (peaceDrop)
+      url: https://hey.xyz/u/peacedrop
+      icon: lens
+      category: Media
+      description: On-chain posts from my DJ and VJ identity, shown on Hey.
+    - name: Audius
+      url: https://audius.co/bparlan
+      category: Media
+    - name: Spotify
+      url: https://open.spotify.com/user/bparlan
+      icon: spotify
+      category: Media
+    - name: Behance
+      url: https://www.behance.net/bparland1c1
+      icon: behance
+      category: Media
+    - name: DeviantArt
+      url: https://deviantart.com/siyah
+      icon: deviantart
+      category: Media
+    - name: Substack
+      url: https://bparlan.substack.com
+      icon: substack
+      category: Writing
+      description: "Weekly critical science, tech & societal newsletters. Creative space for #BariaDAO."
+    - name: Paragraph Newsletter
+      url: https://paragraph.com/@parlantech
+      category: Writing
+      description: Sovereign web3 newsletter platform securing written coordination.
+    - name: Medium
+      url: https://medium.com/@bparlan
+      icon: medium
+      category: Writing
+      description: In-depth analytics, DEX comparisons, and technical essays.
+    - name: LinkedIn
+      url: https://linkedin.com/in/bparlan
+      category: Formality
+      description: Traditional corporate alignment, professional history, and network.
+    - name: Academia.edu
+      url: https://emu.academia.edu/bparlan
+      icon: academia
+      category: Formality
+      description: Thesis preprints, cultural essays, visual reviews, and archives.
+    - name: Google Scholar
+      url: https://scholar.google.com/citations?user=xxwBnUoAAAAJ
+      icon: googlescholar
+      category: Formality
+      description: Research citation footprints and indexing logs.
+    - name: ResearchGate
+      url: https://www.researchgate.net/profile/Baris-Parlan
+      icon: researchgate
+      category: Formality
+      description: Digital humanities network and shared scientific reviews.
+    - name: ORCID
+      url: https://orcid.org/0000-0001-8282-5820
+      icon: orcid
+      category: Formality
+    - name: Upwork
+      url: https://www.upwork.com/freelancers/~01d5ee8286099ecc41
+      icon: upwork
+      category: Formality
+    - name: BariaDAO Discord
+      url: https://discord.gg/BcEr4jmK8c
+      icon: discord
+      category: Community
+      description: Sovereign coordination network and BariaDAO server ecosystem.
+    - name: BariaDAO Telegram
+      url: https://t.me/bariadao
+      icon: telegram
+      category: Community
+      description: High-level macro market discussions and quick alerts group.
+    - name: Patreon
+      url: https://patreon.com/bparlan
+      icon: patreon
+      category: Community
+    - name: Stack Exchange
+      url: https://stackexchange.com/users/8459209/baris-parlan
+      icon: stackexchange
+      category: Community
+    - name: Quora
+      url: https://www.quora.com/profile/Baris-Parlan
+      icon: quora
+      category: Community
+    - name: Wikipedia
+      url: https://en.wikipedia.org/wiki/User:Parlan
+      icon: wikipedia
+      category: Community
+    - name: Goodreads
+      url: https://www.goodreads.com/user/show/64103508-baris-parlan
+      icon: goodreads
+      category: Community
+    - name: IMDb
+      url: https://www.imdb.com/user/ur22545700/
+      icon: imdb
+      category: Community
+    - name: Product Hunt
+      url: https://producthunt.com/@bparlan
+      icon: producthunt
+      category: Community
+    - name: Linktree Directory
+      url: https://linktr.ee/bparlan
+      icon: linktree
+      category: Aggregator
+      description: Legacy link mapping directory representing early routing setups.
+    - name: Luma Events
+      url: https://luma.com/user/bparlan
+      category: Aggregator
+      description: Hosted meetups, live workshops, crypto salons and calendar nodes.
+
+# ---- ~/privacy page. Each section has a "text" or a "list".
+privacy:
+  heading: ~/privacy_policy
+  updatedLabel: Last Updated
+  updated: December 2026
+  sections:
+    - title: What I Collect
+      list:
+        - "**Email address**, submitted voluntarily when you claim a peaceDrop token."
+        - "**Wallet address**, if you connect one instead of using email-based claim delivery."
+        - "**Standard technical data** (IP address, browser type) collected automatically by Crossmint, the platform used to process claims."
+        - "**Newsletter email address**, if you subscribe. It is stored in Mailchimp."
+        - "**Visit data and cookies** from Google Analytics and Mailchimp, only if you accept tracking on this site."
+    - title: How It's Used
+      list:
+        - To send you the newsletter, if you subscribed. Every email has an unsubscribe link.
+        - To deliver your claimed token.
+        - To contact you about this or future peaceDrop-related work, if you've opted in.
+        - "**I do not sell your data.** I do not share it beyond what's needed to operate the claim."
+    - title: Third-Party Processing
+      text: "Token claims are processed via [Crossmint (crossmint.com)](https://crossmint.com), which handles wallet creation and token delivery on my behalf. Their privacy policy governs their handling of your data: [crossmint.com/legal/privacy-policy](https://crossmint.com/legal/privacy-policy)"
+    - title: Newsletter and Tracking
+      text: "The newsletter runs on Mailchimp, an Intuit company. If you accept tracking, Mailchimp and Google Analytics record your visits. Their privacy policies: [intuit.com/privacy/statement](https://www.intuit.com/privacy/statement/) and [policies.google.com/privacy](https://policies.google.com/privacy)"
+    - title: Videos
+      text: "Videos on this site load from YouTube only after you press play. From then on, Google's privacy policy applies: [policies.google.com/privacy](https://policies.google.com/privacy)"
+    - title: Your Rights
+      text: You can request deletion of your email from my records at any time by contacting [bparlan@gmail.com](mailto:bparlan@gmail.com).
+  contactTitle: Contact
+  contact:
+    - label: Name
+      value: Barış Parlan
+    - label: Email
+      value: bparlan@gmail.com
+      url: mailto:bparlan@gmail.com
+    - label: Website
+      value: bparlan.com
+      url: https://bparlan.com
+
+# ---- Bottom bar. Each link has a "url" (opens a website) or a "tab" (opens a page here).
+footer:
+  links:
+    - label: BariaDAO
+      url: https://baria.bparlan.com
+    - label: n8n
+      url: https://n8n.bparlan.com
+    - label: MEET
+      url: https://meet.bparlan.com
+    - label: START
+      url: https://start.bparlan.com
+    - label: PRIVACY
+      tab: privacy
+  copyright: BARIŞ PARLAN | 2026
+  statusLink:
+    label: UPTIME
+    url: https://uptime.bparlan.com/status/server
+
+# ---- Visitor tracking. Nothing here loads until the visitor accepts the banner.
+tracking:
+  # Google Tag Manager (GTM-XXXXXXX) or Google Analytics (G-XXXXXXXXXX). Use only one.
+  # If you remove it, also remove Google from the "privacy" section above.
+  googleTagId: G-V3GBXMMGSS
+  mailchimpScript: https://chimpstatic.com/mcjs-connected/js/users/9f653da2d1f7c31839acc34ca/04e2259f697a0e18861a88108.js
+  consent:
+    title: Tracking choice
+    message: May I use cookies to see how this site and newsletter are used? The site works the same either way.
+    privacyLink: Privacy policy
+    accept: Accept
+    decline: Decline
+    change: Change tracking choice

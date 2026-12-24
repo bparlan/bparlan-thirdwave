@@ -5,14 +5,14 @@
 - **Build Tool:** Vite
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS (v4)
-- **Animation:** `motion` (Framer Motion)
+- **Animation:** CSS, and drawn text in `AsciiArt.tsx`
 - **Icons:** `lucide-react`
 
 ## Architecture
 - **Single Page Application (SPA):** The application is rendered via `src/main.tsx` into a root DOM element.
 - **Component Structure:** The UI is primarily driven by a single `TerminalDashboard` component which acts as the main shell.
 - **State Management:** Local React state (`useState`) handles interactivity (tabs, searches, hover states).
-- **Data Layer:** Content is strictly decoupled into `src/data.ts` and `src/types.ts`.
+- **Data Layer:** Content is strictly decoupled into `content/site.yaml`, checked by `content/schema.ts`.
 
 ## UI Patterns
 - **Theming:** Dynamic accent colors based on tab selection, using a `getAccentForTab` utility.
