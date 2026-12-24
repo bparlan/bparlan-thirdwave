@@ -87,6 +87,8 @@ export function prerenderPages(): Plugin {
           const folder = path.join(outDir, page.address);
           mkdirSync(folder, { recursive: true });
           writeFileSync(path.join(folder, 'index.html'), html);
+          // Servers that look for page.html first can then answer /page without a redirect to /page/.
+          if (page.address !== '/') writeFileSync(`${folder}.html`, html);
         }
       } finally {
         await server.close();

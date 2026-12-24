@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file.
 - Enlarged all text again, the privacy page most
 - Added a globe, a remix helix, a peace drop and a cube as ASCII animations, a hex background and hover effects, about 5 KB compressed and without new packages; still for visitors who prefer less motion
 - Filled the digiTale and peaceDrop pages with 13 credited videos and own visuals, and opened both to search engines. YouTube loads only after pressing play
+- Wrote each page as `page.html` too, so its address answers without a redirect
 - Added AstraCastra and Kenshō to collabs, talks and programmes to research, and three more events and a talk to the art pages
 - Removed the AI training line from `robots.txt`
 - Gave links inside text a dotted underline, solid on hover, and listed video credits one role per line
