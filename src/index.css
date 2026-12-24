@@ -57,6 +57,31 @@
     translate: 0 1px;
   }
 
+  /* The index of a post. The part being read is bold and has a line in the page's color. */
+  .index-link {
+    @apply block border-l-2 border-transparent py-1 pl-3 text-neutral-400 underline-offset-4 hover:text-white hover:underline;
+  }
+  .index-link[aria-current] {
+    @apply font-bold text-white;
+    border-color: var(--accent);
+  }
+  #index_bar[open] summary svg {
+    rotate: 180deg;
+  }
+
+  /* The large button between the English and the Turkish blog. */
+  .language-button {
+    @apply inline-flex items-center justify-between gap-4 border-2 pr-5 text-lg font-bold text-white;
+    border-color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 28%, #000000);
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .language-code {
+    @apply self-stretch flex items-center px-4 py-3;
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
   /* The square boxes in the top bar. The line on the right is drawn inside, so they stay exactly square. */
   .comfort-switch {
     color: #ffffff;
@@ -116,6 +141,10 @@
   }
 
   @media (hover: hover) {
+    .language-button:hover {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
     .accent-button:hover {
       background-size: 100% 100%;
       color: var(--on-accent);
@@ -140,6 +169,50 @@
       height: 40%;
       opacity: 1;
     }
+  }
+}
+
+/* The text of a blog post, made from Markdown. */
+@layer components {
+  .post-body :is(h2, h3, h4, h5, h6) {
+    scroll-margin-top: 5rem;
+  }
+  .post-body {
+    @apply space-y-5 text-base text-neutral-200;
+    overflow-wrap: anywhere;
+  }
+  .post-body :is(h2, h3, h4, h5, h6) {
+    @apply pt-3 text-lg font-bold text-white;
+  }
+  .post-body h2 {
+    @apply text-xl;
+  }
+  .post-body ul {
+    @apply list-disc space-y-2 pl-6 marker:text-neutral-500;
+  }
+  .post-body ol {
+    @apply list-decimal space-y-2 pl-8 marker:text-neutral-400;
+  }
+  .post-body blockquote {
+    @apply space-y-4 border-l-2 border-neutral-600 pl-4 italic;
+  }
+  .post-body img {
+    @apply h-auto max-w-full;
+  }
+  .post-body pre {
+    @apply overflow-x-auto border border-neutral-800 bg-neutral-950 p-4 text-sm;
+  }
+  .post-body :not(pre) > code {
+    @apply bg-neutral-900 px-1 text-sm;
+  }
+  .post-body table {
+    @apply block overflow-x-auto text-sm;
+  }
+  .post-body :is(th, td) {
+    @apply border border-neutral-700 px-3 py-1 text-left;
+  }
+  .post-body hr {
+    @apply border-neutral-800;
   }
 }
 

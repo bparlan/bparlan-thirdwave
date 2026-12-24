@@ -19,8 +19,10 @@ export const StoryPage: React.FC<StoryPageProps> = ({ tab, story, accent, moving
   <div id={`viewport_${tab}`} className="space-y-10">
     <PageHeading tab={tab} text={story.heading} accent={accent} />
     <div className="flex items-center justify-between gap-8">
-      <div className="min-w-0 space-y-3 max-w-3xl">
-        <h2 className="wrap-anywhere text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{story.title}</h2>
+      <div className={`min-w-0 max-w-3xl ${story.logo ? 'space-y-6' : 'space-y-3'}`}>
+        <h2 className="wrap-anywhere text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          {story.logo ? <img src={story.logo.image} alt={story.title} width={story.logo.width} height={story.logo.height} className="w-full max-w-2xl h-auto" /> : story.title}
+        </h2>
         <p className="text-base text-neutral-200 leading-relaxed"><RichText text={story.intro} /></p>
       </div>
       <AsciiScene scene={tab === 'journey' ? 'remix' : 'drop'} color={accent.accent} moving={moving} />

@@ -66,7 +66,7 @@ export const MainContent: React.FC<MainContentProps> = ({
   };
 
   return (
-    <main ref={mainRef} className="flex-1 lg:overflow-y-auto p-4 sm:p-6 lg:pt-2 2xl:px-10 flex flex-col justify-start scrollbar-thin min-w-0">
+    <main ref={mainRef} className="relative flex-1 lg:overflow-y-auto p-4 sm:p-6 lg:pt-2 2xl:px-10 flex flex-col justify-start scrollbar-thin min-w-0">
       <div key={article?.address ?? tab} className="page-in flex-1 flex flex-col w-full">
         <OnShow anchor={anchor} action={showTarget} />
         {article && <ArticlePage article={article} accent={activeAccent} moving={moving} />}
@@ -229,20 +229,24 @@ export const MainContent: React.FC<MainContentProps> = ({
             <section className="space-y-6">
               <div className="text-neutral-200 text-base max-w-[75ch]"><RichText text={consult.intro} boldClassName="font-bold" /></div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-8">
-                  {consult.services.map((tier, i) => (
-                      <div key={i} className="frame p-6 2xl:p-8 border border-neutral-800 bg-neutral-950 rounded-none flex flex-col justify-between">
-                          <div>
-                              <h2 className="text-lg font-bold text-white tracking-tight mb-2">{tier.title}</h2>
-                              <div className="text-xs font-bold uppercase mb-4" style={{ color: activeAccent.accent }}>{tier.duration}</div>
-                              <p className="text-sm text-neutral-300 mb-6">{tier.description}</p>
-                          </div>
-                          <a href={consult.bookingUrl} target="_blank" rel="noopener" aria-label={`${tier.button}: ${tier.title}`} className="accent-button">
-                              {tier.button} <ArrowRight className="w-4 h-4" />
-                          </a>
-                      </div>
-                  ))}
-              </div>
+              {/* One below the other on every screen, so that each option stands on its own. */}
+              <ol className="space-y-8 sm:space-y-10 max-w-5xl">
+                {consult.services.map((service, i) => (
+                  <li key={service.title} className="frame border-2 bg-neutral-950" style={{ borderColor: `color-mix(in srgb, ${activeAccent.primary} 45%, #000000)` }}>
+                    <div className="flex items-stretch" style={{ backgroundColor: `color-mix(in srgb, ${activeAccent.primary} 16%, #000000)` }}>
+                      <span aria-hidden="true" className="flex items-center justify-center w-14 sm:w-20 shrink-0 text-3xl font-extrabold text-black" style={{ backgroundColor: activeAccent.primary }}>{i + 1}</span>
+                      <h2 className="min-w-0 px-4 sm:px-6 py-4 text-xl sm:text-2xl font-extrabold text-white tracking-tight">{service.title}</h2>
+                    </div>
+                    <div className="p-5 sm:p-6 space-y-5">
+                      <p className="text-sm font-bold" style={{ color: activeAccent.accent }}>{service.duration}</p>
+                      <p className="text-base text-neutral-200 max-w-[70ch]">{service.description}</p>
+                      <a href={consult.bookingUrl} target="_blank" rel="noopener" aria-label={`${service.button}: ${service.title}`} className="accent-button w-full sm:w-auto">
+                        {service.button} <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ol>
 
               <h2 className="text-xl font-extrabold text-white uppercase tracking-tight pt-6 border-t border-neutral-800">{consult.walletsTitle}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-8">

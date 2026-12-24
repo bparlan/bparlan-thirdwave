@@ -1,5 +1,5 @@
 import { ThemeAccent, WalletAccent } from './Types';
-import { Terminal, Globe, BookOpen, Layers, Zap, Folder, Shield, Compass, Disc3 } from 'lucide-react';
+import { Terminal, Globe, BookOpen, Layers, Zap, Folder, Shield, Compass, Disc3, PenLine } from 'lucide-react';
 import React from 'react';
 
 export const getAccentForTab = (tab: string): ThemeAccent => {
@@ -76,6 +76,15 @@ export const getAccentForTab = (tab: string): ThemeAccent => {
         nodeName: 'MAGENTA_LEDGER',
         isDarkText: true
       };
+    case 'blog':
+      return {
+        primary: '#00B39B',
+        glow: 'rgba(0, 179, 155, 0.15)',
+        bgBg: '#000000',
+        accent: '#5FE0CF',
+        nodeName: 'TEAL_INK',
+        isDarkText: true
+      };
     case 'privacy':
       return {
         primary: '#7a7a7a',
@@ -134,6 +143,7 @@ export const getTabIcon = (id: string, className: string, style: React.CSSProper
     case 'partners': return React.createElement(Zap, { className, style });
     case 'journey': return React.createElement(Compass, { className, style });
     case 'peacedrop': return React.createElement(Disc3, { className, style });
+    case 'blog': return React.createElement(PenLine, { className, style });
     case 'privacy': return React.createElement(Shield, { className, style });
     default: return React.createElement(Folder, { className, style });
   }

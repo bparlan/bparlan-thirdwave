@@ -1,5 +1,7 @@
 import { type Article, pagesOf, type SitePage } from '../src/pages';
 import { textAddress } from './agents';
+import type { BlogPage } from '../src/blog/render';
+import { type Post, postTextAddress, shownDate } from './blog';
 import type { SiteContent } from './schema';
 
 const escapeHtml = (value: string) =>
@@ -101,12 +103,62 @@ export const headFor = (content: SiteContent, page: SitePage) => {
   return tags.filter(Boolean).join('\n    ');
 };
 
-export const sitemapFor = (content: SiteContent) =>
+const postData = ({ site, about }: SiteContent, post: Post, { quoted, yearOnly }: Pick<BlogPage, 'quoted' | 'yearOnly'>) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  url: site.url + post.address,
+  // A wrong date is worse than none.
+  ...(yearOnly ? { datePublished: post.date.slice(0, 4) } : { datePublished: shownDate(post), dateModified: post.updated ?? post.date }),
+  ...(post.section === 'literature' && { genre: 'Fiction and poetry' }),
+  inLanguage: post.lang,
+  ...(post.image && { image: site.url + post.image }),
+  commentCount: post.comments.length,
+  // For texts by other writers, I am the publisher and not the author.
+  [quoted ? 'publisher' : 'author']: { '@type': 'Person', '@id': `${site.url}/#person`, name: about.name, url: `${site.url}/` },
+});
+
+/** The <head> tags of a blog page. */
+export const blogHeadFor = ({ site, about, blog }: SiteContent, page: BlogPage) => {
+  const url = site.url + page.address;
+  const title = escapeHtml(page.title);
+  const description = escapeHtml(page.description);
+  if (page.hidden) return `<title>${title}</title>\n    <meta name="robots" content="noindex" />`;
+  return [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    page.translation && `<link rel="alternate" hreflang="${page.lang}" href="${url}" />`,
+    page.translation && `<link rel="alternate" hreflang="${page.translation.lang}" href="${site.url}${page.translation.address}" />`,
+    page.noindex && '<meta name="robots" content="noindex, follow" />',
+    `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(blog.searchTitle)}" href="${site.url}/rss.xml" />`,
+    page.post && !page.noindex && `<link rel="alternate" type="text/markdown" href="${site.url}${postTextAddress(page.post)}" />`,
+    `<meta property="og:type" content="${page.post ? 'article' : 'website'}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(about.name)}" />`,
+    `<meta property="og:locale" content="${page.lang === 'tr' ? 'tr_TR' : 'en_GB'}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${escapeHtml(site.url + (page.post?.image ?? '/share.jpg'))}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    page.post && !page.yearOnly && `<meta property="article:published_time" content="${shownDate(page.post)}" />`,
+    page.post && !page.noindex && dataTag(postData({ site, about } as SiteContent, page.post, page)),
+  ]
+    .filter(Boolean)
+    .join('\n    ');
+};
+
+export const sitemapFor = (content: SiteContent, blogPages: Pick<BlogPage, 'address' | 'post' | 'hidden' | 'noindex'>[] = []) =>
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pagesOf(content)
   .filter(page => !page.draft)
   .map(page => `  <url><loc>${content.site.url}${page.address}</loc>${page.article ? `<lastmod>${page.article.updated}</lastmod>` : ''}</url>`)
+  .join('\n')}
+${blogPages
+  .filter(page => !page.hidden && !page.noindex)
+  .map(page => `  <url><loc>${content.site.url}${page.address}</loc>${page.post ? `<lastmod>${page.post.updated ?? page.post.date}</lastmod>` : ''}</url>`)
   .join('\n')}
 </urlset>
 `;

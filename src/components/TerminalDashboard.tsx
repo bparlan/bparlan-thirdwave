@@ -87,7 +87,9 @@ export default function TerminalDashboard({ initialPath }: TerminalDashboardProp
   const handleLinkClick = (event: React.MouseEvent) => {
     const href = (event.target as Element).closest('a')?.getAttribute('href');
     const opensNewTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-    if (!href?.startsWith('/') || opensNewTab) return;
+    // The blog and other addresses load as normal pages.
+    const isPage = pages.some(item => item.address === href?.split('#')[0]);
+    if (!href || !isPage || opensNewTab) return;
     event.preventDefault();
     window.history.pushState(null, '', href);
     setAddress(href);
@@ -133,7 +135,7 @@ export default function TerminalDashboard({ initialPath }: TerminalDashboardProp
       id="grand_terminal_screen"
       data-still={comfort.motion ? undefined : ''}
       onClick={handleLinkClick}
-      className="w-full h-dvh flex flex-col items-stretch justify-start text-neutral-200 bg-black font-mono overflow-y-auto border-[5px] isolate"
+      className="relative w-full h-dvh flex flex-col items-stretch justify-start text-neutral-200 bg-black font-mono overflow-y-auto border-[5px] isolate"
       style={{
         borderColor: activeAccent.primary,
         '--accent': activeAccent.primary,

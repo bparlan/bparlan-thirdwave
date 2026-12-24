@@ -19,7 +19,8 @@ afterEach(() => {
 });
 
 const openTab = async (tab: string) => {
-  const { label } = CONTENT.menu.find(item => item.tab === tab)!;
+  // Privacy is in the footer, not in the menu.
+  const label = tab === 'privacy' ? '^PRIVACY$' : CONTENT.menu.find(item => item.tab === tab)!.label;
   fireEvent.click(screen.getByRole('link', { name: new RegExp(label) }));
   await vi.waitFor(() => expect(document.getElementById(`viewport_${tab}`)).toBeInTheDocument());
 };
@@ -28,6 +29,24 @@ describe('TerminalDashboard', () => {
   test('every menu item opens its page', async () => {
     render(<TerminalDashboard initialPath={window.location.pathname} />);
     for (const { tab } of CONTENT.menu) await openTab(tab);
+  });
+
+  test('the menu keeps nine items and links to the blog', () => {
+    render(<TerminalDashboard initialPath="/" />);
+    const items = [...screen.getByRole('navigation').querySelectorAll('a')].map(link => link.getAttribute('href'));
+    expect(items).toHaveLength(9);
+    expect(items).toContain(CONTENT.blog.address);
+  });
+
+  test('a link to the blog is left to the browser', () => {
+    render(<TerminalDashboard initialPath="/" />);
+    const link = screen.getByRole('link', { name: new RegExp(CONTENT.blog.label) });
+    link.addEventListener('click', event => {
+      setTimeout(() => event.preventDefault());
+    });
+    fireEvent.click(link);
+    expect(document.getElementById('viewport_bio')).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
   });
 
   test('copying a wallet copies the address from the content file', async () => {

@@ -7,6 +7,11 @@ import {prerenderPages, siteContent} from './content/plugin';
 export default defineConfig(() => {
   return {
     plugins: [siteContent(), prerenderPages(), react(), tailwindcss()],
+    build: {
+      rollupOptions: {
+        input: { main: 'index.html', blog: 'blog.html' },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

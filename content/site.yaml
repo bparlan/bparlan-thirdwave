@@ -452,22 +452,30 @@ journey:
   linksTitle: My academic trail
   links:
     - label: ACADEMIA.EDU
+      icon: academia
       url: https://emu.academia.edu/bparlan
     - label: GOOGLE SCHOLAR
+      icon: googlescholar
       url: https://scholar.google.com/citations?user=xxwBnUoAAAAJ
     - label: ORCID
+      icon: orcid
       url: https://orcid.org/0000-0001-8282-5820
 
 # ---- ~/peaceDrop page. Works like the digiTale page.
 peacedrop:
   heading: ~/peaceDrop
   title: peaceDrop
+  logo:
+    image: /media/peacedrop-logo.png
+    width: 1400
+    height: 340
   intro: "peaceDrop is my DJ and VJ identity. I shape audio-reactive worlds and on-chain visions: psychedelic art where code, color and consciousness collapse into motion. Where sound learns to dream."
   sections:
     - title: The first drop
       text: "It is also a gathering. In February 2026, friends old and new met in Famagusta for music, open doors and an open sky. Everyone who came could claim a small digital memory of it, a POAP.\n\nNext, I want to mint new drops that support the artists who join."
       links:
         - label: SEE THE POAP
+          icon: opensea
           url: https://opensea.io/item/base/0x22c1f6050e56d2876009903609a2cc3fef83b415/7564986
         - label: ARTIST MINTS
       visuals:
@@ -620,16 +628,22 @@ peacedrop:
   linksTitle: Listen and watch
   links:
     - label: SOUNDCLOUD
+      icon: soundcloud
       url: https://soundcloud.com/bparlan
     - label: AUDIUS
+      icon: music
       url: https://audius.co/bparlan
     - label: LENS
+      icon: lens
       url: https://hey.xyz/u/peacedrop
     - label: INSTAGRAM
+      icon: instagram
       url: https://instagram.com/bparlan
     - label: YOUTUBE
+      icon: youtube
       url: https://youtube.com/@bparlan
     - label: VIMEO
+      icon: vimeo
       url: https://vimeo.com/bparlan
 
 # ---- ~/consult page and wallet addresses
@@ -972,6 +986,8 @@ privacy:
       text: "The newsletter runs on Mailchimp, an Intuit company. If you accept tracking, Mailchimp and Google Analytics record your visits. Their privacy policies: [intuit.com/privacy/statement](https://www.intuit.com/privacy/statement/) and [policies.google.com/privacy](https://policies.google.com/privacy)"
     - title: Videos
       text: "Videos on this site load from YouTube only after you press play. From then on, Google's privacy policy applies: [policies.google.com/privacy](https://policies.google.com/privacy)"
+    - title: Blog Comments
+      text: "Old blog posts show the comments people left on them, with the name they gave. Email addresses are not published. If you want yours removed, write to me."
     - title: Your Rights
       text: You can request deletion of your email from my records at any time by contacting [bparlan@gmail.com](mailto:bparlan@gmail.com).
   contactTitle: Contact
@@ -984,6 +1000,198 @@ privacy:
     - label: Website
       value: bparlan.com
       url: https://bparlan.com
+
+# ---- The blog. The posts are files in content/blog, one per post. See docs/PLAYBOOK.md.
+blog:
+  address: /blog
+  label: ~/blog
+  description: Writings
+  searchTitle: Blog | Barış Parlan
+  searchDescription: "Writings by Barış Parlan since 2004, mostly in Turkish: poems and stories, society and politics, blockchain, Linux and technology."
+  intro: "Essays on technology, art and society. New writing is mostly in English. Below it is the archive of what I wrote in Turkish since 2004."
+  # The Turkish home of the blog, and the list of every post.
+  turkish:
+    address: /blog/turkce/
+    label: ~/blog/türkçe
+    button: Türkçe yazılar
+    searchTitle: Türkçe Yazılar | Barış Parlan
+    searchDescription: "Barış Parlan'ın 2004'ten bugüne Türkçe yazıları: denemeler, kurgu ve şiir, teknoloji notları ve portfolyo."
+    intro: "2004'ten bugüne Türkçe yazdıklarım. Bazıları eski, bugün başka türlü söylerdim; ama buraya gelişimin bir parçası."
+  archiveAddress: /blog/arsiv/
+  # Every post belongs to one section. Its page is /blog/ and the id. In a post, write: section: essays
+  sections:
+    - id: essays
+      name: Denemeler
+      nameEn: Essays
+      description: Toplum, teknoloji, blokzincir ve gelecek üzerine düşünceler, haberler ve sohbetler.
+      descriptionEn: Thoughts on society, technology, blockchain and the future.
+    - id: literature
+      name: Kurgu & Şiir
+      nameEn: Fiction and Poetry
+      description: Şiirler, öyküler ve kurgusal anlatılar. Anlatan ses her zaman ben değilim.
+      descriptionEn: Poems, stories and fictional voices in Turkish.
+      note:
+        tr: Bu edebi bir metindir. Anlatıcı yazarın kendisi değildir.
+        en: This is a literary text. The narrator is not the author.
+    - id: notes
+      name: Teknik Notlar
+      nameEn: Technical Notes
+      description: Linux, yazılım ve donanım üzerine eski notlar, incelemeler ve rehberler.
+      descriptionEn: Older notes, reviews and guides on Linux, software and hardware.
+    - id: library
+      name: Tapınak
+      nameEn: Library
+      description: Kutsal saydığım yazılar, yazarlar. Metinler yazarlarına aittir.
+      descriptionEn: Turkish texts by writers I hold sacred, shared with credit to them.
+      yearOnly: true
+      quoted: true
+    - id: portfolio
+      name: Portfolyo
+      nameEn: Portfolio Archive
+      description: 2008-2020 arasında yaptığım web siteleri, videolar ve tasarımlar.
+      descriptionEn: Websites, videos and designs I made between 2008 and 2020.
+      yearOnly: true
+  labels:
+    tr:
+      allPosts: Tüm yazılar
+      morePosts: Diğer yazılar
+      previous: Önceki
+      next: Sonraki
+      series: Dizi
+      part: "{parts} yazının {part}. bölümü"
+      sharedBy: Paylaşan
+      related: Bunlar da ilgini çekebilir
+      otherLanguage: Read this in English
+      translated: "Bu yazıyı ilk olarak {year} yılında İngilizce yazdım."
+      newsletterTitle: Yeni yazılarım e-postana gelsin
+      newsletterText: Ayda en fazla iki ya da üç e-posta, çoğu İngilizce. Reklam yok.
+      newsletterButton: Abone ol
+      emailPlaceholder: E-posta adresin
+      watch: Videoyu izle
+      outdated: "Bu yazıyı {year} yılında yazdım. İçindeki bilgiler, fiyatlar ve bağlantılar eskimiş olabilir."
+      index: İçindekiler
+      tags: Etiketler
+      comments: Yorumlar
+      reply: E-posta ile yanıtla
+      replySubject: Yazın hakkında
+      categories: Kategoriler
+      allTags: Etiketler
+      archive: Tüm arşiv
+      latest: Son yazılar
+      sections: Bölümler
+      search: Başlıklarda ara
+      noResults: Bu kelimeyle bir yazı bulamadım.
+      categoryDescription: "Barış Parlan'ın {name} yazıları."
+    en:
+      allPosts: All posts
+      morePosts: More posts
+      previous: Previous
+      next: Next
+      series: Series
+      part: "part {part} of {parts}"
+      sharedBy: Shared by
+      related: You may also like
+      otherLanguage: Türkçesini oku
+      translated: "I first wrote this in Turkish in {year}."
+      newsletterTitle: Get my new writing by email
+      newsletterText: Two or three emails a month at most. No ads.
+      newsletterButton: Subscribe
+      emailPlaceholder: Your email address
+      inEnglish: In English
+      button: Read in English
+      turkishArchive: The Turkish archive
+      posts: posts
+      watch: Watch the video
+      outdated: "I wrote this in {year}. Facts, prices and links in it may be out of date."
+      index: Contents
+      tags: Tags
+      comments: Comments
+      reply: Reply by email
+      replySubject: About your post
+  # Shown for any address that does not exist.
+  notFound:
+    title: This page is not here
+    text: It may have moved when I rebuilt this site. The blog has all my old posts.
+    textTr: Siteyi yenilerken taşınmış olabilir. Eski yazılarımın tamamı blogda.
+  # The id is also the address: /category/blog/bilisim/. Do not change old ones.
+  categories:
+    - id: yazilarim
+      name: Yazılarım
+    - id: birey-toplum-yasam
+      name: Toplum & Yaşam
+    - id: tapinak
+      name: Tapınak
+      description: Kutsal saydığım yazılar, yazarlar...
+    - id: blog
+      name: Blog
+    - id: blog/blokzincir
+      name: Blokzincir
+    - id: blog/teknolog
+      name: İnceleme & Tanıtım
+    - id: blog/bilgimerkezi
+      name: Rehber
+    - id: blog/bilisim
+      name: Bilişim
+    - id: blog/bilisim/unix
+      name: Unix | Linux
+    - id: blog/bilisim/windows-notlarim
+      name: Windows | PC
+    - id: blog/bilisim/osx
+      name: OSX
+    - id: blog/bilisim/genel
+      name: Genel | Yazılım
+    - id: blog/bilisim/oyunlar
+      name: Oyunlar
+    - id: blog/bilisim/fikirkutusu
+      name: Fikir Kutusu
+    - id: blog/yillik
+      name: Yıllık
+    - id: akademi
+      name: Akademi
+    - id: english
+      name: English
+    - id: video-2
+      name: Video
+    - id: portfolyo
+      name: Portfolyo
+    - id: portfolyo/website-tasarim
+      name: Web Site Tasarım
+    - id: portfolyo/video
+      name: Portfolyo | Video
+    - id: portfolyo/grafiktasarim
+      name: Grafik Tasarım
+    - id: portfolyo/art
+      name: Art
+  # Posts that belong together. In a post, write: series: the-id
+  series:
+    - id: cumlede-dort-eylem
+      name: Cümlede Dört Eylem
+    - id: gelecekten-haberler
+      name: Gelecekten Haberler
+    - id: zincirgezen
+      name: "ZincirGezen | Canlı Yayınlar"
+    - id: yillik
+      name: Yıllık
+      description: Her yılın başında, biten yıla dair yazdıklarım. Başlıktaki sayı anlatılan yıldır.
+    - id: asik-olamayan-erkekler
+      name: Aşık Olamayan Erkekler Başkanlığı
+  # Posts in these categories say in which year they were written, because facts and prices age.
+  agingCategories: [blog/blokzincir, blog/teknolog, blog/bilgimerkezi, blog/bilisim]
+  # Old WordPress pages: the last part of the old address, and where it leads now.
+  redirects:
+    - { from: hakkimda, to: / }
+    - { from: iletisim, to: /consult }
+    - { from: teknoloji-danismani, to: /consult }
+    - { from: calendar, to: /consult }
+    - { from: destek, to: /consult }
+    - { from: eposta-uyelik, to: / }
+    - { from: modern-masallar, to: /blog }
+    - { from: gizlilik-politikasi, to: /privacy }
+    - { from: privacy-policy-2, to: /privacy }
+    - { from: rss, to: /rss.xml }
+    - { from: feed, to: /rss.xml }
+    - { from: sitemap_index.xml, to: /sitemap.xml }
+    - { from: tag/csgo, to: /2016/06/08/csgo-behavioral-psychology/ }
 
 # ---- Bottom bar. Each link has a "url" (opens a website) or a "tab" (opens a page here).
 footer:

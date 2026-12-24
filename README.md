@@ -55,4 +55,4 @@ This project deploys automatically via Coolify when pushing to the `main` branch
 
 ## License
 
-Copyright (C) 2026 Barış Parlan. The code is licensed under the [GNU Affero General Public License v3.0](LICENSE). The texts in `content/site.yaml` and the images are not covered by it.
+Copyright (C) 2026 Barış Parlan. The code is licensed under the [GNU Affero General Public License v3.0](LICENSE). The texts in `content/site.yaml`, the blog posts in `content/blog` and the images are not covered by it.

@@ -134,6 +134,7 @@ export const agentFilesFor = (content: SiteContent): Record<string, string> => {
       `Newsletter: ${about.newsletter.fallbackUrl}`,
     ]),
     `## Pages\n\n${list(pages.map(page => `[${page.searchTitle}](${site.url}${textAddress(page)}): ${page.searchDescription}`))}`,
+    `## Blog\n\n- [${content.blog.searchTitle}](${site.url}${content.blog.address}.md.txt): ${content.blog.searchDescription}\n- [RSS feed](${site.url}/rss.xml)`,
     agent &&
       `## Agent service (A2A)\n\n${agent.name}: ${agent.description}\n\n${list([
         `[Agent card](${site.url}/.well-known/agent-card.json)`,

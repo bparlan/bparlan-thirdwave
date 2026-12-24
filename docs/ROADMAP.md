@@ -8,10 +8,9 @@ The site is a digital garden: small entries that grow over time. An idea starts 
 ## Planned
 
 ### Blog
-Rebuild the old WordPress blog as a fast, stable static blog, in the style of Ghost or Gatsby.
-- Source: the saved WordPress database (not in this repository)
-- `wp.bparlan.com` is retired; its links were removed from the site
-- Open: keep old post addresses working with redirects
+Done: all 257 WordPress posts (2004 to 2021) are Markdown files in `content/blog`, at their old addresses.
+- Next: look for the 56 missing pictures, review the 90 old drafts, translate the best posts
+- `wp.bparlan.com` still appears in Google; it could redirect here
 
 ### peaceDrop
 The page is live with videos, visuals and the 2026 POAP.

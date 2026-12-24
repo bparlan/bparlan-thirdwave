@@ -3,6 +3,10 @@ import { ChevronRight } from 'lucide-react';
 import { getAccentForTab, getTabIcon } from '../ThemeUtils';
 import { CONTENT } from '../../../data';
 
+const { menu, blog } = CONTENT;
+// The blog has its own pages, and privacy is linked in the footer: nine items fill the 3x3 menu on phones.
+const items = menu.filter(item => item.tab !== 'privacy').flatMap(item => (item.tab === 'links' ? [{ ...blog, tab: 'blog' }, item] : [item]));
+
 interface LeftSidebarProps {
   activeTab: string;
   hoveredTab: string | null;
@@ -22,7 +26,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
       }}
     >
       <nav className="grid grid-cols-3 lg:flex lg:flex-col lg:flex-1 lg:min-h-0 gap-px w-full bg-neutral-700">
-        {CONTENT.menu.map(({ tab, address, label, description }) => {
+        {items.map(({ tab, address, label, description }) => {
           const tabAccent = getAccentForTab(tab);
           const isSelected = activeTab === tab;
           const isHovered = hoveredTab === tab;

@@ -48,3 +48,16 @@ All notable changes to this project will be documented in this file.
 - Fixed PLAYBOOK.md testing and environment variable sections
 - Created milestones directory structure (active: none, archived: M1)
 - Initial commit
+- Brought back the blog: 257 posts from WordPress with 263 comments, categories, title search, RSS feed and text copies, at their old addresses; privacy moved from the menu to the footer
+- Added a "not found" page and redirects for every earlier address of a post
+- Added series (Cümlede Dört Eylem, Gelecekten Haberler, ZincirGezen and two more), clickable tags at their old addresses, and the original order for posts of the same day
+- Posts by other writers now say "shared by"
+- Cleaned 176 outside links in the blog and added `npm run check-links`
+- Gave the blog an English and a Turkish home, five sections, related posts, a signup box, feeds per language and links between translations
+- Pages answer with Markdown when an agent asks for it
+- Added English versions of five essays
+- Added an index to posts with three headings or more; it shows where the reader is
+- Personal yearly posts are open to readers but left out of search engines, feeds and agent files
+- Added the peaceDrop logo, icons on the links of peaceDrop and digiTale, a large language button on the blog, and one numbered block per consulting option
+- Fixed the empty space below pages on phones
+- Updated Vite and closed the development server to the network, because of a critical flaw in Vite

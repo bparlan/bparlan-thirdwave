@@ -29,5 +29,16 @@ Each `articles` entry is a long page outside the menu. It borrows the color and 
 
 `agent` is optional and off. See [AGENT_ACCESS.md](AGENT_ACCESS.md).
 
+## Blog
+Each post is a Markdown file in `content/blog`. `content/blog.ts` checks the posts, turns them into HTML and makes the feed, the text copies and the redirect list. `src/blog/BlogPages.tsx` draws the pages and `src/blog/render.tsx` lists them. They are finished HTML: the browser gets only `src/blog/client.ts` (text size, search and tracking choice). Texts, categories and old addresses are under `blog` in `content/site.yaml`.
+
+`content/blog/comments.json` holds the approved comments from WordPress, by post, without email addresses. There are no new comments; readers reply by email.
+
+Every post has one `section`. `library` holds texts by other writers and `portfolio` holds old work; both show only the year, because their dates are not reliable. `literature` says that the narrator is not the author. Related posts share the rarest tags and stay inside these three sections.
+
+The outside links were cleaned on 2026-12-24: 61 unsafe, sold or referral links lost their link, 83 dead ones point to the Internet Archive, and 32 became plain text.
+
+Pictures of old posts keep their WordPress address, in `public/wp-content/uploads`. The posts were converted on 2026-12-24 from the backup of 2025-12-07. 56 pictures were already missing in every backup checked and were left out.
+
 ## Videos and visuals
 Sections of `journey` and `peacedrop` can hold `videos` (YouTube) and `visuals` (files in `public/media`). After adding a video, run `npm run video-images` to save its preview image. The build stops if a file is missing. Large originals belong in `docs/visuals/`, which Git ignores.

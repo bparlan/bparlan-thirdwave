@@ -11,7 +11,7 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({ action, placehol
   const params = new URL(action).searchParams;
 
   return (
-    <form action={action} method="post" target="_blank" className="flex flex-col sm:flex-row gap-2 w-full xl:w-auto xl:shrink-0">
+    <form action={action} method="post" target="_blank" className="relative overflow-hidden flex flex-col sm:flex-row gap-2 w-full xl:w-auto xl:shrink-0">
       <input
         type="email"
         name="EMAIL"

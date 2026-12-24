@@ -1,10 +1,12 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { createServer, type Plugin } from 'vite';
+import { createServer, type Plugin, type ViteDevServer } from 'vite';
+import type { BlogPage } from '../src/blog/render';
 import { pagesOf } from '../src/pages';
 import { agentFilesFor } from './agents';
-import { parseContent } from './schema';
-import { headFor, robotsFor, sitemapFor } from './seo';
+import { blogTextsFor, loadPosts, redirectsFor, rssFor } from './blog';
+import { parseContent, type SiteContent } from './schema';
+import { blogHeadFor, headFor, robotsFor, sitemapFor } from './seo';
 
 const CONTENT_FILE = path.resolve('content/site.yaml');
 const HEAD_BLOCK = /<!--head-->[\s\S]*<!--\/head-->/;
@@ -14,11 +16,12 @@ const EMPTY_ROOT = '<div id="root"></div>';
 const checkedContent = (source: string) => {
   const content = parseContent(source);
   const sections = [...content.journey.sections, ...content.peacedrop.sections];
+  const logos = [content.journey.logo, content.peacedrop.logo].flatMap(logo => (logo ? [logo.image] : []));
   const files = sections.flatMap(section => [
     ...(section.videos ?? []).map(video => `/media/youtube/${video.youtube}.webp`),
     ...(section.visuals ?? []).flatMap(visual => [visual.image, ...(visual.loop ? [visual.loop] : [])]),
   ]);
-  const missing = files.filter(file => !existsSync(path.join('public', file)));
+  const missing = [...logos, ...files].filter(file => !existsSync(path.join('public', file)));
   if (missing.length > 0) {
     throw new Error(`Missing files in public/:\n  ${missing.join('\n  ')}\nFor YouTube preview images, run: npm run video-images`);
   }
@@ -26,6 +29,24 @@ const checkedContent = (source: string) => {
 };
 
 const readContent = () => checkedContent(readFileSync(CONTENT_FILE, 'utf8'));
+
+/** Files made from the content, by address: texts for AI agents, and the blog's feed and texts. */
+const textFilesFor = (content: SiteContent, posts = loadPosts(content)): Record<string, string> => ({
+  ...agentFilesFor(content),
+  ...blogTextsFor(content, posts),
+  '/rss.xml': rssFor(content, posts),
+  '/rss-en.xml': rssFor(content, posts.filter(post => post.lang === 'en'), '/rss-en.xml'),
+  '/rss-tr.xml': rssFor(content, posts.filter(post => post.lang === 'tr'), '/rss-tr.xml'),
+});
+
+const renderBlog = async (server: ViteDevServer, content: SiteContent) =>
+  (await server.ssrLoadModule('/src/blog/render.tsx')).blogPagesOf(loadPosts(content)) as BlogPage[];
+
+const blogHtml = (template: string, content: SiteContent, page: BlogPage) =>
+  template
+    .replace('<html lang="tr">', `<html lang="${page.lang}">`)
+    .replace(HEAD_BLOCK, () => blogHeadFor(content, page))
+    .replace(EMPTY_ROOT, () => page.html());
 
 /** Loads content/site.yaml at build time, so no YAML parser or validator reaches the browser. */
 export function siteContent(): Plugin {
@@ -37,17 +58,33 @@ export function siteContent(): Plugin {
     },
     // The build writes these files; the development server makes them on request.
     configureServer(server) {
+      // Drafts show in "npm run dev" only. The build and the tests start a server without its own port.
+      if (!process.env.VITEST && !server.config.server.middlewareMode) process.env.BLOG_DRAFTS = '1';
       server.middlewares.use((request, response, next) => {
-        const file = /\.(txt|json)$/.test(request.url ?? '') && agentFilesFor(readContent())[request.url!];
-        if (!file) return next();
-        response.setHeader('Content-Type', `${request.url!.endsWith('.json') ? 'application/json' : 'text/plain'}; charset=utf-8`);
-        response.end(file);
+        const address = request.url?.split('?')[0] ?? '';
+        const type = { '.txt': 'text/plain', '.json': 'application/json', '.xml': 'application/xml' }[path.extname(address)];
+        const file = type && textFilesFor(readContent())[address];
+        if (file) {
+          response.setHeader('Content-Type', `${type}; charset=utf-8`);
+          response.end(file);
+          return;
+        }
+        if (!/^\/(blog(?:\/.+)?|404|(?:category|tag|series)\/.+|\d{4}\/\d\d\/\d\d\/.+)$/.test(address) || path.extname(address)) return next();
+        const content = readContent();
+        renderBlog(server, content)
+          .then(async pages => {
+            const page = pages.find(item => item.address.replace(/\/$/, '') === address.replace(/\/$/, '')) ?? pages.at(-1)!;
+            response.statusCode = page.hidden ? 404 : 200;
+            response.setHeader('Content-Type', 'text/html; charset=utf-8');
+            response.end(await server.transformIndexHtml(address, blogHtml(readFileSync('blog.html', 'utf8'), content, page)));
+          })
+          .catch(next);
       });
     },
     transformIndexHtml(html) {
       const content = readContent();
       const home = pagesOf(content).find(page => page.address === '/')!;
-      return html.replace(HEAD_BLOCK, () => `<!--head-->${headFor(content, home)}<!--/head-->`);
+      return html.includes('/src/blog/') || !HEAD_BLOCK.test(html) ? html : html.replace(HEAD_BLOCK, () => `<!--head-->${headFor(content, home)}<!--/head-->`);
     },
   };
 }
@@ -65,8 +102,9 @@ export function prerenderPages(): Plugin {
       if (error) return;
       const content = readContent();
       const template = readFileSync(path.join(outDir, 'index.html'), 'utf8');
-      if (!HEAD_BLOCK.test(template) || !template.includes(EMPTY_ROOT)) {
-        throw new Error('index.html must keep its <!--head--> block and <div id="root"></div>');
+      const blogTemplate = readFileSync(path.join(outDir, 'blog.html'), 'utf8');
+      if ([template, blogTemplate].some(html => !HEAD_BLOCK.test(html) || !html.includes(EMPTY_ROOT))) {
+        throw new Error('index.html and blog.html must keep their <!--head--> block and <div id="root"></div>');
       }
 
       const server = await createServer({
@@ -78,24 +116,38 @@ export function prerenderPages(): Plugin {
         optimizeDeps: { noDiscovery: true },
         server: { middlewareMode: true, hmr: false, ws: false, watch: null },
       });
+      const showsDrafts = process.env.BLOG_DRAFTS === '1';
+      const posts = loadPosts(content);
+      const writePage = (address: string, html: string) => {
+        const file = path.join(outDir, address);
+        mkdirSync(file, { recursive: true });
+        writeFileSync(path.join(file, 'index.html'), html);
+        // Servers that look for page.html first can then answer /page without a redirect to /page/.
+        if (!address.endsWith('/')) writeFileSync(`${file}.html`, html);
+      };
+      let blogPages: BlogPage[] = [];
+      rmSync(path.join(outDir, 'blog.html'));
       try {
         const { render } = await server.ssrLoadModule('/src/prerender.tsx');
         for (const page of pagesOf(content)) {
           const html = template
             .replace(HEAD_BLOCK, () => headFor(content, page))
             .replace(EMPTY_ROOT, () => `<div id="root">${render(page.address)}</div>`);
-          const folder = path.join(outDir, page.address);
-          mkdirSync(folder, { recursive: true });
-          writeFileSync(path.join(folder, 'index.html'), html);
-          // Servers that look for page.html first can then answer /page without a redirect to /page/.
-          if (page.address !== '/') writeFileSync(`${folder}.html`, html);
+          writePage(page.address, html);
+        }
+        blogPages = await renderBlog(server, content);
+        if (!showsDrafts && blogPages.some(page => page.post?.draft)) throw new Error('A draft post was about to be published');
+        for (const page of blogPages) {
+          if (page.hidden) writeFileSync(path.join(outDir, `${page.address}.html`), blogHtml(blogTemplate, content, page));
+          else writePage(page.address, blogHtml(blogTemplate, content, page));
         }
       } finally {
         await server.close();
       }
-      writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapFor(content));
+      writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapFor(content, blogPages));
+      writeFileSync(path.join(outDir, 'redirects.map'), redirectsFor(content, posts));
       writeFileSync(path.join(outDir, 'robots.txt'), robotsFor(content));
-      for (const [address, text] of Object.entries(agentFilesFor(content))) {
+      for (const [address, text] of Object.entries(textFilesFor(content, posts))) {
         const file = path.join(outDir, address);
         mkdirSync(path.dirname(file), { recursive: true });
         writeFileSync(file, text);

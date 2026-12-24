@@ -62,8 +62,8 @@ describe('text files for AI agents', () => {
 
   test('cover every page that is not a draft, and llms.txt links to each one', () => {
     const linked = [...files['/llms.txt'].matchAll(/\(https:\/\/bparlan\.com(\/[^)]*)\)/g)].map(match => match[1]);
-    expect(linked.sort()).toEqual(Object.keys(files).filter(file => file !== '/llms.txt').sort());
-    expect(linked).toHaveLength(pagesOf(content).filter(page => !page.draft).length + 1);
+    expect(linked.sort()).toEqual(Object.keys(files).filter(file => file !== '/llms.txt').concat('/blog.md.txt', '/rss.xml').sort());
+    expect(linked).toHaveLength(pagesOf(content).filter(page => !page.draft).length + 3);
   });
 
   test('publish an agent card only once an agent is described', () => {

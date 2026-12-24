@@ -30,6 +30,8 @@ const richText = text.refine(
 );
 
 const iconPaths = new Map(Object.values(simpleIcons).map(icon => [icon.slug, icon.path]));
+// For brands without an icon there: a music note.
+iconPaths.set('music', 'M9 3v11.1A4 4 0 1 0 11 17.5V8h8V3z');
 
 // A simpleicons.org name, turned into its SVG path so only the icons in use reach the browser.
 const icon = z
@@ -41,6 +43,7 @@ const tabId = z.enum(TAB_IDS, `must be one of: ${TAB_IDS.join(', ')}`);
 
 const linkButton = z.strictObject({
   label: text,
+  icon: icon.optional(),
   url: z
     .string()
     .refine(value => URL_PATTERN.test(value) || INTERNAL_PATTERN.test(value), 'must start with https:// or /')
@@ -66,6 +69,8 @@ const events = z.array(z.strictObject({ date: text, title: text, place: text, te
 const story = z.strictObject({
   heading: text,
   title: text,
+  /** A logo in place of the written title. */
+  logo: z.strictObject({ image: mediaFile, width: z.number(), height: z.number() }).optional(),
   intro: richText,
   sections: z.array(
     z.strictObject({
@@ -118,6 +123,32 @@ const agent = z.strictObject({
     )
     .min(1),
 });
+
+const blogLabels = z.strictObject({
+  allPosts: text,
+  morePosts: text,
+  previous: text,
+  next: text,
+  series: text,
+  part: text.refine(value => value.includes('{part}') && value.includes('{parts}'), 'must contain {part} and {parts}'),
+  sharedBy: text,
+  related: text,
+  otherLanguage: text,
+  translated: text.refine(value => value.includes('{year}'), 'must contain {year}'),
+  newsletterTitle: text,
+  newsletterText: text,
+  newsletterButton: text,
+  emailPlaceholder: text,
+  watch: text,
+  outdated: text.refine(value => value.includes('{year}'), 'must contain {year}'),
+  index: text,
+  tags: text,
+  comments: text,
+  reply: text,
+  replySubject: text,
+});
+
+const categoryId = z.string().regex(/^[a-z0-9-]+(\/[a-z0-9-]+)*$/, 'must look like blog or blog/bilisim');
 
 const shape = z.strictObject({
   site: z.strictObject({
@@ -202,6 +233,49 @@ const shape = z.strictObject({
     ),
   }),
   articles: z.array(article),
+  blog: z.strictObject({
+    address,
+    label: text,
+    description: text,
+    searchTitle: text,
+    searchDescription: text,
+    intro: richText,
+    labels: z.strictObject({
+      tr: blogLabels.extend({
+        categories: text,
+        allTags: text,
+        archive: text,
+        latest: text,
+        sections: text,
+        search: text,
+        noResults: text,
+        categoryDescription: text.refine(value => value.includes('{name}'), 'must contain {name}'),
+      }),
+      en: blogLabels.extend({ inEnglish: text, button: text, turkishArchive: text, posts: text }),
+    }),
+    turkish: z.strictObject({ address: z.string().startsWith('/blog/'), label: text, button: text, searchTitle: text, searchDescription: text, intro: richText }),
+    archiveAddress: z.string().startsWith('/blog/'),
+    sections: z.array(
+      z.strictObject({
+        id: z.enum(['essays', 'literature', 'notes', 'library', 'portfolio']),
+        name: text,
+        nameEn: text,
+        description: text,
+        descriptionEn: text,
+        /** Shown above each post of the section, in its language. */
+        note: z.strictObject({ tr: text, en: text }).optional(),
+        /** The exact dates are not reliable, so only the year is shown. */
+        yearOnly: z.boolean().optional(),
+        /** Texts by other writers. */
+        quoted: z.boolean().optional(),
+      }),
+    ),
+    notFound: z.strictObject({ title: text, text, textTr: text }),
+    categories: z.array(z.strictObject({ id: categoryId, name: text, description: text.optional() })),
+    series: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9-]+$/, 'must use only a-z, 0-9 and -'), name: text, description: text.optional() })),
+    agingCategories: z.array(categoryId),
+    redirects: z.array(z.strictObject({ from: z.string().regex(/^(tag\/)?[\w.-]+$/, 'must be the last part of an address'), to: z.string().regex(/^\/[\w./-]*$/, 'must start with /') })),
+  }),
   agent: agent.optional(),
   journey: story,
   peacedrop: story,
@@ -292,8 +366,8 @@ const shape = z.strictObject({
 
 // Every link inside the site must lead to a page, and to a project if it names one.
 export const contentSchema = shape.superRefine((content, context) => {
-  const addresses = new Set(pagesOf(content).map(page => page.address));
-  if (addresses.size < content.menu.length + content.articles.length) {
+  const addresses = new Set([...pagesOf(content).map(page => page.address), content.blog.address]);
+  if (addresses.size < content.menu.length + content.articles.length + 1) {
     context.addIssue({ code: 'custom', path: ['articles'], message: 'use an address that another page already has' });
   }
   const building = content.menu.find(item => item.tab === 'active')?.address;

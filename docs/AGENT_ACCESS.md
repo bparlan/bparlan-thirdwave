@@ -80,3 +80,6 @@ Before taking payments, settle tax and terms of service, and use a separate wall
 - https://blog.cloudflare.com/content-signals-policy/
 - https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/
 - https://facilitator.goplausible.xyz/guide/discovery
+
+## Markdown at the same address
+An agent that sends `Accept: text/markdown` gets the text copy of any page or post at its normal address. The rules are in `docs/coolify-nginx.conf`. Blog copies say who wrote the text, how certain the date is, the language, the section, and where the translation is.

@@ -11,9 +11,12 @@ This is a React 19 application built with Vite, TypeScript, and Tailwind CSS. Th
   - `site.yaml` - Every word, link and address on the page (the only file to edit for content)
   - `schema.ts` - Validation rules and content types
   - `agents.ts` - Makes `llms.txt` and the plain-text pages for AI agents
+  - `blog/` - The blog, one Markdown file per post (see `docs/PLAYBOOK.md`)
+  - `blog.ts` - Checks the posts and makes their HTML, feed and redirect list
   - `plugin.ts` - Vite plugin that loads and checks `site.yaml` at build time
 - `src/` - Main source code
   - `components/` - Reusable UI components
+  - `blog/` - Blog pages, finished at build time without React in the browser
   - `data.ts` - Exports the content as `CONTENT` for components
   - `components/terminal/AsciiArt.tsx` - The hex background and one ASCII animation (`Scene`) per page
   - `comfort.ts` - A visitor's text size, motion and background choice
