@@ -4,7 +4,7 @@ import { createServer, type Plugin, type ViteDevServer } from 'vite';
 import type { BlogPage } from '../src/blog/render';
 import { pagesOf } from '../src/pages';
 import { agentFilesFor } from './agents';
-import { blogTextsFor, listed, loadPosts, redirectsFor, rssFor } from './blog';
+import { blogDataFor, blogTextsFor, listed, loadPosts, redirectsFor, rssFor } from './blog';
 import { parseContent, type SiteContent } from './schema';
 import { blogHeadFor, headFor, robotsFor, sitemapFor } from './seo';
 
@@ -57,6 +57,7 @@ const readContent = () => checkedContent(readFileSync(CONTENT_FILE, 'utf8'));
 const textFilesFor = (content: SiteContent, posts = loadPosts(content)): Record<string, string> => ({
   ...agentFilesFor(content),
   ...blogTextsFor(content, posts),
+  '/blog.json': blogDataFor(content, posts),
   '/rss.xml': rssFor(content, posts),
   '/rss-en.xml': rssFor(content, posts.filter(post => post.lang === 'en'), '/rss-en.xml'),
   '/rss-tr.xml': rssFor(content, posts.filter(post => post.lang === 'tr'), '/rss-tr.xml'),
@@ -92,7 +93,7 @@ export function siteContent(): Plugin {
           response.end(file);
           return;
         }
-        if (!/^\/(blog(?:\/.+)?|404|(?:category|tag|series)\/.+|\d{4}\/\d\d\/\d\d\/.+)$/.test(address) || path.extname(address)) return next();
+        if (!/^\/(blog(?:\/.*)?|404|(?:category|tag|series)\/.+|\d{4}\/\d\d\/\d\d\/.+)$/.test(address) || path.extname(address)) return next();
         const content = readContent();
         renderBlog(server, content)
           .then(async pages => {

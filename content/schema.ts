@@ -222,12 +222,15 @@ const shape = z.strictObject({
     problemLabel: text,
     architectureLabel: text,
     soonLabel: text,
+    openSourceLabel: text,
     groups: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9-]+$/, 'must use only a-z, 0-9 and -'), title: text, text })),
     projects: z.array(
       z.strictObject({
         title: text,
         group: text,
         status: text.optional(),
+        /** Its code is public under an open-source license. */
+        openSource: z.boolean('must be true or false').optional(),
         description: richText,
         /** Large numbers. {blog.posts} and the other {blog.…} words are counted at build time. */
         stats: z.array(z.strictObject({ value: text, label: text })).optional(),

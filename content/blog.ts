@@ -276,6 +276,40 @@ export const blogTextsFor = ({ site, blog, about }: SiteContent, posts: Post[]):
   };
 };
 
+/**
+ * Every public post as data, for tools such as Darkwire. Other programs depend on it: add fields, never rename them.
+ * "shareable" is false for texts by other writers and for old portfolio work.
+ */
+export const blogDataFor = ({ site, blog }: SiteContent, posts: Post[]) => {
+  const full = (address: string) => site.url + address;
+  return JSON.stringify(
+    {
+      version: 1,
+      posts: forMachines(posts).map(post => {
+        const section = blog.sections.find(({ id }) => id === post.section)!;
+        const other = translationFor(posts, post);
+        return {
+          name: post.name,
+          url: full(post.address),
+          text_url: full(postTextAddress(post)),
+          title: post.title,
+          description: post.description,
+          lang: post.lang,
+          date: section.yearOnly ? post.date.slice(0, 4) : shownDate(post),
+          section: post.section,
+          series: post.series ?? null,
+          tags: post.tags ?? [],
+          image: post.image ? full(post.image) : null,
+          translation: other ? full(other.address) : null,
+          shareable: !section.quoted && !section.yearOnly,
+        };
+      }),
+    },
+    null,
+    1,
+  );
+};
+
 /** "old address name, new address" for nginx: see docs/PLAYBOOK.md, "Old addresses". */
 export const redirectsFor = ({ blog }: SiteContent, posts: Post[]) => {
   const targets = new Map(blog.redirects.map(({ from, to }) => [from, to]));

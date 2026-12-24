@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ExternalLink, ArrowDown, ArrowRight, Search, Check, Copy, Mail } from 'lucide-react';
+import { ExternalLink, ArrowDown, ArrowRight, Code, Search, Check, Copy, Mail } from 'lucide-react';
 import { ThemeAccent } from './Types';
 import { getCategoryColor, getWalletAccent } from './ThemeUtils';
 import { EventList } from './MediaCards';
@@ -216,6 +216,7 @@ export const MainContent: React.FC<MainContentProps> = ({
                           <h3 className="min-w-0 wrap-anywhere text-lg font-bold text-white">{a.title}</h3>
                           {a.status && <span className="text-xs px-2 py-0.5 border font-bold uppercase shrink-0" style={{ borderColor: activeAccent.primary, color: activeAccent.accent }}>{a.status}</span>}
                       </div>
+                      {a.openSource && <p className="text-xs font-bold flex items-center gap-2" style={{ color: activeAccent.accent }}><Code className="w-4 h-4" /> {building.openSourceLabel}</p>}
                       <p className="text-sm text-white"><RichText text={a.description} /></p>
                       {a.stats && (
                           <dl className="grid grid-cols-2 gap-px bg-neutral-700 border border-neutral-700">

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { blogTextsFor, forMachines, listed, loadPosts, partsOf, type Post, redirectsFor, relatedTo, rssFor, tagsOf, renderPost, translationFor } from '../content/blog';
+import { blogDataFor, blogTextsFor, forMachines, listed, loadPosts, partsOf, type Post, redirectsFor, relatedTo, rssFor, tagsOf, renderPost, translationFor } from '../content/blog';
 import { parseContent } from '../content/schema';
 import { blogHeadFor, sitemapFor } from '../content/seo';
 import { blogPagesOf } from '../src/blog/render';
@@ -96,6 +96,17 @@ describe('the blog', () => {
       expect(html.includes('id="index_bar"')).toBe(headings.length >= 3);
       expect(new Set(headings.map(heading => heading.id)).size).toBe(headings.length);
       if (headings.length >= 3) for (const { id } of headings) expect(html).toContain(` id="${id}"`);
+    }
+  });
+
+  test('the data file holds only public posts, and says what may be shared', () => {
+    const data = JSON.parse(blogDataFor(content, posts));
+    const byName = new Map(data.posts.map((post: { name: string }) => [post.name, post]));
+    expect(data.version).toBe(1);
+    expect(data.posts).toHaveLength(forMachines(posts).length);
+    for (const post of posts) {
+      if (post.readersOnly || post.unlisted) expect(byName.has(post.name)).toBe(false);
+      else expect(byName.get(post.name)).toMatchObject({ url: content.site.url + post.address, shareable: !['library', 'portfolio'].includes(post.section) });
     }
   });
 

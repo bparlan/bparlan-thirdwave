@@ -162,6 +162,7 @@ building:
   problemLabel: "Problem:"
   architectureLabel: "Architecture:"
   soonLabel: (soon)
+  openSourceLabel: Open source
   # The parts of the page, in order. Every project names one of them in "group".
   groups:
     - id: tools
@@ -177,6 +178,7 @@ building:
     - title: metacontext
       group: tools
       status: Active
+      openSource: true
       description: A framework for building software with AI coding agents, made for solo developers. Checks decide when work is done, not the AI.
       problem: AI agents lose track of context and approve their own unverified work.
       architecture: Each piece of work gets a frozen spec, a fresh agent, and a list of files it may change. No background services.
@@ -188,6 +190,7 @@ building:
     - title: Darkwire
       group: tools
       status: Active
+      openSource: true
       description: A quiet, local-first publishing tool. It turns one idea into drafts for each platform and posts only what I approve. Formerly Autonomedia.
       problem: Staying present on every network takes constant effort, and automation tools post things nobody checked.
       architecture: Runs on your own machine with one SQLite file. It uses official platform APIs first, and keeps proof of every post.
@@ -197,13 +200,25 @@ building:
     - title: Rebalancer
       group: tools
       status: Active
+      openSource: true
       description: An autonomous bot that keeps a crypto portfolio balanced on the Base chain.
       links:
         - label: VIEW REPO
           url: https://github.com/bparlan/rebalancer
+    - title: Digital garden
+      group: tools
+      status: Live
+      openSource: true
+      description: This website. One content file and a folder of plain text posts, without a database. People and AI agents read the same pages. Take the code and grow your own garden.
+      problem: Most websites need a heavy system, are hard to move, and are hard for AI agents to read.
+      architecture: Every page is finished HTML, made by React and Vite at build time. A build that finds a mistake stops, and the old site stays online.
+      links:
+        - label: VIEW REPO
+          url: https://github.com/bparlan/bparlan-thirdwave
     - title: BariaDAO
       group: communities
       status: Community + project
+      openSource: true
       description: Collective intelligence without a center. A concept for a wallet where communities manage shared money and decisions.
       problem: Communities have no simple place to manage money and decisions together without giving up ownership.
       architecture: Non-custodial Web3 login, treasury and vault dashboards, proposals and voting.
@@ -215,6 +230,7 @@ building:
     - title: Ledra's Lament
       group: art
       status: Art
+      openSource: true
       description: "My visuals for an interdisciplinary performance by [Kris Muhammed Adem](https://www.instagram.com/imkrisadem/), projected onto an amphitheater at the [Bank of Cyprus Cultural Foundation](https://boccf.org/en-gb/homepage/exhibitions-actions/previous-events/interdisciplinary-performance-ledras-lament-director-kris-muhammed-adem/) in Nicosia on 10 September 2026."
       architecture: An AI image pipeline that draws every scene to fit the outline of an amphitheater.
       links:
@@ -326,7 +342,7 @@ articles:
   - address: /open-source
     tab: active
     title: Open source
-    updated: "2026-12-23"
+    updated: "2026-12-24"
     searchTitle: Open Source Projects | Barış Parlan
     searchDescription: "Open-source projects by Barış Parlan under AGPLv3: metacontext, Darkwire, Rebalancer, theteam and more. Use them, change them, and keep them open."
     summary: "**My code is open, and I want it to stay open.** You can read it, run it, change it and build a business on it. If you improve it for others, share your improvements too."
@@ -344,6 +360,7 @@ articles:
           - "**[Darkwire](https://github.com/bparlan/darkwire)**: a local-first publishing tool that posts only what you approve."
           - "**[theteam](https://github.com/bparlan/team)**: a panel of AI reviewers that reads your real working session, with a runner for scheduled project tasks."
           - "**[Rebalancer](https://github.com/bparlan/rebalancer)**: a bot that keeps a crypto portfolio balanced on the Base chain."
+          - "**[This website](https://github.com/bparlan/bparlan-thirdwave)**: a digital garden for people and AI agents. The texts and images are not included in the license."
           - "**[seeder-402](https://github.com/bparlan/seeder-402)**: an experiment, paused for now. A service that AI agents can pay to keep peer-to-peer data online."
           - "**[BariaDAO](https://github.com/bparlan/baria)**: a wallet and DAO interface concept for shared treasuries and governance."
           - "**[Ledra's Lament](https://github.com/bparlan/LedrasLament)**: the image pipeline behind a projection mapping art project. The story and images are not included in the license."
