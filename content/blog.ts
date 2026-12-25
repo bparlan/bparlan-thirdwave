@@ -297,6 +297,7 @@ export const blogDataFor = ({ site, blog }: SiteContent, posts: Post[]) => {
           lang: post.lang,
           date: section.yearOnly ? post.date.slice(0, 4) : shownDate(post),
           section: post.section,
+          categories: post.categories,
           series: post.series ?? null,
           tags: post.tags ?? [],
           image: post.image ? full(post.image) : null,
