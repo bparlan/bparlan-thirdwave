@@ -106,7 +106,7 @@ describe('the blog', () => {
     expect(data.posts).toHaveLength(forMachines(posts).length);
     for (const post of posts) {
       if (post.readersOnly || post.unlisted) expect(byName.has(post.name)).toBe(false);
-      else expect(byName.get(post.name)).toMatchObject({ url: content.site.url + post.address, shareable: !['library', 'portfolio'].includes(post.section) });
+      else expect(byName.get(post.name)).toMatchObject({ url: content.site.url + post.address, categories: post.categories, shareable: !['library', 'portfolio'].includes(post.section) });
     }
   });
 

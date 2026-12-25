@@ -42,7 +42,7 @@ The outside links were cleaned on 2026-12-24: 61 unsafe, sold or referral links 
 
 Pictures of old posts keep their WordPress address, in `public/wp-content/uploads`. The posts were converted on 2026-12-24 from the backup of 2025-12-07. 56 pictures were already missing in every backup checked and were left out.
 
-`/blog.json` lists every public post as data. Darkwire reads it, so add fields but never rename them. Personal and hidden posts are not in it.
+`/blog.json` lists every public post as data. Darkwire reads it, so add fields but never rename them. `categories` holds the ids from `content/site.yaml`. Personal and hidden posts are not in it.
 
 ## Videos and visuals
 Sections of `journey` and `peacedrop` can hold `videos` (YouTube) and `visuals` (files in `public/media`). After adding a video, run `npm run video-images` to save its preview image. The build stops if a file is missing. Large originals belong in `docs/visuals/`, which Git ignores.
