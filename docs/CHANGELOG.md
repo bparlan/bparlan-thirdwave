@@ -75,3 +75,4 @@ All notable changes to this project will be documented in this file.
 - Linked ownwire in the footer instead of the meeting page, and let research entries stand without a link (two papers are offline)
 - Renamed Darkwire to ownwire, rewrote its text, linked ownwire.app, and put it first on the building page
 - Explained Cloudflare's visit counter and bot check on the privacy page
+- Added safety headers to the web server rules: no guessing of file types, no framing by other sites
