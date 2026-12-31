@@ -6,7 +6,6 @@ import { DEFAULT_COMFORT } from '../comfort';
 import { Footer } from '../components/terminal/Footer';
 import { Header } from '../components/terminal/Header';
 import { HEX_FIELD_CLASS } from '../components/terminal/hexField';
-import { NewsletterForm } from '../components/terminal/NewsletterForm';
 import { LeftSidebar } from '../components/terminal/panels/LeftSidebar';
 import { RichText } from '../components/terminal/RichText';
 import { getAccentForTab, getTabIcon } from '../components/terminal/ThemeUtils';
@@ -37,14 +36,15 @@ const shortDate = (post: Post) => {
 
 const Newsletter: React.FC<{ lang: Post['lang'] }> = ({ lang }) => {
   const text = blog.labels[lang];
-  const { mailchimpUrl } = about.newsletter;
-  return mailchimpUrl ? (
-    <section className="border border-neutral-700 bg-neutral-950 p-5 space-y-3" lang={lang}>
-      <h2 className="text-lg font-bold text-white">{text.newsletterTitle}</h2>
-      <p className="text-sm text-neutral-300">{text.newsletterText}</p>
-      <NewsletterForm action={mailchimpUrl} placeholder={text.emailPlaceholder} button={text.newsletterButton} />
+  return (
+    <section className="border border-neutral-700 bg-neutral-950 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-8" lang={lang}>
+      <div className="space-y-3">
+        <h2 className="text-lg font-bold text-white">{text.newsletterTitle}</h2>
+        <p className="text-sm text-neutral-300">{text.newsletterText}</p>
+      </div>
+      <a href={about.newsletter.signupUrl} className="accent-button shrink-0 lg:self-center">{text.newsletterButton}</a>
     </section>
-  ) : null;
+  );
 };
 
 const BackLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (

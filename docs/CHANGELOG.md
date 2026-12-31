@@ -69,5 +69,6 @@ All notable changes to this project will be documented in this file.
 - Grouped the projects on the building page, and gave the footer two rows on phones
 - Added `npm run indexnow`, `rel="me"` links to the profiles, and redirects for the last old addresses in Google's report
 - Added this website as an open-source project, an open-source mark on projects, and `/blog.json` for tools such as Darkwire
+- Replaced the Mailchimp form and script with a link to the newsletter's own sign-up page
 - Updated Vite and closed the development server to the network, because of a critical flaw in Vite
 - Listed each post's categories in `/blog.json`, and added a check that GitHub runs on every pull request

@@ -131,13 +131,11 @@ about:
     - Istanbul 🇹🇷
     - Bangkok 🇹🇭
   newsletter:
-    title: ParlanTech Newsletter
-    text: Independent writing on technology, economics and society. No ads, and no more than two or three emails a month.
+    title: Letters by Barış Parlan
+    text: Independent writing on technology, economics and society. One letter a month, no ads. You confirm your address by email first.
     button: SUBSCRIBE
-    emailPlaceholder: Your email address
-    # The form's action link from Mailchimp. Remove this line to show a plain button to fallbackUrl instead.
-    mailchimpUrl: https://bparlan.us12.list-manage.com/subscribe/post?u=9f653da2d1f7c31839acc34ca&id=0d3882bc97
-    fallbackUrl: https://paragraph.com/@parlantech/subscribe
+    # The newsletter's own page. The part after # ticks this letter there, so keep it.
+    signupUrl: https://lists.bparlan.com/subscription/form#bparlan
 
 # ---- ~/building page. Only "title", "group" and "description" are required for a project. To add one, copy this:
 #
@@ -558,7 +556,7 @@ peacedrop:
             - "VJ: Barış Parlan"
             - "Software: [NestDrop](https://nestimmersion.ca/nestdrop.php)"
     - title: Events
-      text: "I play visuals live for DJs, dancers and gatherings. If you know a dark place with light walls and an electricity socket, [write to me](mailto:bparlan@gmail.com). I would love to project on it."
+      text: "I play visuals live for DJs, dancers and gatherings. If you know a dark place with light walls and an electricity socket, [write to me](mailto:baris@bparlan.com). I would love to project on it."
       events:
         - date: 10 September 2026
           title: "Ledra's Lament"
@@ -1022,31 +1020,37 @@ privacy:
         - "**Email address**, submitted voluntarily when you claim a peaceDrop token."
         - "**Wallet address**, if you connect one instead of using email-based claim delivery."
         - "**Standard technical data** (IP address, browser type) collected automatically by Crossmint, the platform used to process claims."
-        - "**Newsletter email address**, if you subscribe. It is stored in Mailchimp."
-        - "**Visit data and cookies** from Google Analytics and Mailchimp, only if you accept tracking on this site."
+        - "**Newsletter email address**, and your name if you give it, if you subscribe. They are stored on my own server."
+        - "**Visit data and cookies** from Google Analytics, only if you accept tracking on this site."
     - title: How It's Used
       list:
-        - To send you the newsletter, if you subscribed. Every email has an unsubscribe link.
+        - To send you the newsletter, if you subscribed. Every letter has an unsubscribe link.
         - To deliver your claimed token.
         - To contact you about this or future peaceDrop-related work, if you've opted in.
         - "**I do not sell your data.** I do not share it beyond what's needed to operate the claim."
     - title: Third-Party Processing
       text: "Token claims are processed via [Crossmint (crossmint.com)](https://crossmint.com), which handles wallet creation and token delivery on my behalf. Their privacy policy governs their handling of your data: [crossmint.com/legal/privacy-policy](https://crossmint.com/legal/privacy-policy)"
-    - title: Newsletter and Tracking
-      text: "The newsletter runs on Mailchimp, an Intuit company. If you accept tracking, Mailchimp and Google Analytics record your visits. Their privacy policies: [intuit.com/privacy/statement](https://www.intuit.com/privacy/statement/) and [policies.google.com/privacy](https://policies.google.com/privacy)"
+    - title: Newsletter
+      list:
+        - "I send one letter a month, without ads. You are added only after you confirm your address by email."
+        - "The list is kept in listmonk, a newsletter program that runs on my own server. [Resend (resend.com)](https://resend.com) delivers the emails, so it receives your address and the letter. Its privacy policy: [resend.com/legal/privacy-policy](https://resend.com/legal/privacy-policy)"
+        - "The letters have no tracking pixel, so I do not see who opens them."
+        - "**To leave,** use the unsubscribe link in any letter. To have your data deleted, use that link or write to [baris@bparlan.com](mailto:baris@bparlan.com)."
+    - title: Tracking
+      text: "If you accept tracking, Google Analytics records your visits to this site. Google's privacy policy: [policies.google.com/privacy](https://policies.google.com/privacy)"
     - title: Videos
       text: "Videos on this site load from YouTube only after you press play. From then on, Google's privacy policy applies: [policies.google.com/privacy](https://policies.google.com/privacy)"
     - title: Blog Comments
       text: "Old blog posts show the comments people left on them, with the name they gave. Email addresses are not published. If you want yours removed, write to me."
     - title: Your Rights
-      text: You can request deletion of your email from my records at any time by contacting [bparlan@gmail.com](mailto:bparlan@gmail.com).
+      text: You can request deletion of your email from my records at any time by contacting [baris@bparlan.com](mailto:baris@bparlan.com).
   contactTitle: Contact
   contact:
     - label: Name
       value: Barış Parlan
     - label: Email
-      value: bparlan@gmail.com
-      url: mailto:bparlan@gmail.com
+      value: baris@bparlan.com
+      url: mailto:baris@bparlan.com
     - label: Website
       value: bparlan.com
       url: https://bparlan.com
@@ -1114,9 +1118,8 @@ blog:
       otherLanguage: Read this in English
       translated: "Bu yazıyı ilk olarak {year} yılında İngilizce yazdım."
       newsletterTitle: Yeni yazılarım e-postana gelsin
-      newsletterText: Ayda en fazla iki ya da üç e-posta, çoğu İngilizce. Reklam yok.
+      newsletterText: Ayda bir mektup, çoğu İngilizce. Reklam yok. Önce adresini e-postayla onaylarsın; kayıt sayfası ve onay e-postası İngilizce.
       newsletterButton: Abone ol
-      emailPlaceholder: E-posta adresin
       watch: Videoyu izle
       outdated: "Bu yazıyı {year} yılında yazdım. İçindeki bilgiler, fiyatlar ve bağlantılar eskimiş olabilir."
       index: İçindekiler
@@ -1144,9 +1147,8 @@ blog:
       otherLanguage: Türkçesini oku
       translated: "I first wrote this in Turkish in {year}."
       newsletterTitle: Get my new writing by email
-      newsletterText: Two or three emails a month at most. No ads.
+      newsletterText: One letter a month, no ads. You confirm your address by email first.
       newsletterButton: Subscribe
-      emailPlaceholder: Your email address
       inEnglish: In English
       button: Read in English
       turkishArchive: The Turkish archive
@@ -1272,10 +1274,9 @@ tracking:
   # Google Tag Manager (GTM-XXXXXXX) or Google Analytics (G-XXXXXXXXXX). Use only one.
   # If you remove it, also remove Google from the "privacy" section above.
   googleTagId: G-V3GBXMMGSS
-  mailchimpScript: https://chimpstatic.com/mcjs-connected/js/users/9f653da2d1f7c31839acc34ca/04e2259f697a0e18861a88108.js
   consent:
     title: Tracking choice
-    message: May I use cookies to see how this site and newsletter are used? The site works the same either way.
+    message: May I use cookies to see how this site is used? The site works the same either way.
     privacyLink: Privacy policy
     accept: Accept
     decline: Decline

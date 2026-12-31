@@ -11,10 +11,10 @@ Everything shown on the page lives in `content/site.yaml`. It is the only file t
 The YAML parser and validator run only at build time and are not sent to the browser. Types come from the schema (`SiteContent`).
 
 ## Newsletter
-`about.newsletter.mailchimpUrl` turns on the Mailchimp signup form. Without it, the button links to `fallbackUrl`.
+`about.newsletter.signupUrl` is the newsletter's own page, where people subscribe and confirm by email. Every sign-up button is a plain link to it: this site never collects the address. The part after `#` ticks this letter on that page, so keep it.
 
 ## Tracking
-`tracking` holds the Google tag ID and the Mailchimp site script. `src/tracking.ts` loads them only after the visitor accepts the banner (`ConsentBanner.tsx`). The privacy page has a button to change the choice.
+`tracking` holds the Google tag ID. `src/tracking.ts` loads it only after the visitor accepts the banner (`ConsentBanner.tsx`). The privacy page has a button to change the choice.
 
 ## Projects
 `stats` shows large numbers. `{blog.posts}`, `{blog.words}`, `{blog.years}` and similar words are counted from the blog at every build, so they never get old. The list is in `content/plugin.ts`.

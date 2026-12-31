@@ -1,11 +1,11 @@
 import { CONTENT } from './data';
 
-const { googleTagId, mailchimpScript } = CONTENT.tracking;
+const { googleTagId } = CONTENT.tracking;
 const STORAGE_KEY = 'tracking-consent';
 
 export type Consent = 'granted' | 'denied';
 
-export const hasTracking = Boolean(googleTagId || mailchimpScript);
+export const hasTracking = Boolean(googleTagId);
 
 export const readConsent = (): Consent | null => {
   try {
@@ -24,7 +24,7 @@ export const saveConsent = (consent: Consent) => {
   }
 };
 
-/** Forgets the choice and reloads, which also unloads any running trackers. */
+/** Forgets the choice and reloads, which also unloads any running tracker. */
 export const resetConsent = () => {
   try {
     localStorage.removeItem(STORAGE_KEY);
@@ -64,5 +64,4 @@ export const loadTracking = () => {
       addScript(`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`);
     }
   }
-  if (mailchimpScript) addScript(mailchimpScript);
 };

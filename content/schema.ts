@@ -138,7 +138,6 @@ const blogLabels = z.strictObject({
   newsletterTitle: text,
   newsletterText: text,
   newsletterButton: text,
-  emailPlaceholder: text,
   watch: text,
   outdated: text.refine(value => value.includes('{year}'), 'must contain {year}'),
   index: text,
@@ -204,16 +203,7 @@ const shape = z.strictObject({
       title: text,
       text,
       button: text,
-      emailPlaceholder: text,
-      mailchimpUrl: z
-        .string()
-        .regex(
-          /^https:\/\/[\w.-]+\.list-manage\.com\/subscribe\/post\?(?=.*\bu=\w+)(?=.*\bid=\w+)/,
-          'must be the form action link from Mailchimp: https://….list-manage.com/subscribe/post?u=…&id=…',
-        )
-        .transform(value => value.replace(/&amp;/g, '&'))
-        .optional(),
-      fallbackUrl: url,
+      signupUrl: z.string().startsWith('https://lists.bparlan.com/subscription/form', 'must be the newsletter page: https://lists.bparlan.com/subscription/form#…'),
     }),
   }),
   building: z.strictObject({
@@ -364,10 +354,6 @@ const shape = z.strictObject({
     googleTagId: z
       .string()
       .regex(/^(GTM|G)-[A-Z0-9]+$/, 'must look like GTM-XXXXXXX or G-XXXXXXXXXX')
-      .optional(),
-    mailchimpScript: z
-      .string()
-      .regex(/^https:\/\/chimpstatic\.com\/[\w./-]+\.js$/, 'must be the https://chimpstatic.com/….js link from Mailchimp')
       .optional(),
     consent: z.strictObject({ title: text, message: text, privacyLink: text, accept: text, decline: text, change: text }),
   }),

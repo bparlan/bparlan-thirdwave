@@ -3,7 +3,6 @@ import { ExternalLink, ArrowDown, ArrowRight, Code, Search, Check, Copy, Mail } 
 import { ThemeAccent } from './Types';
 import { getCategoryColor, getWalletAccent } from './ThemeUtils';
 import { EventList } from './MediaCards';
-import { NewsletterForm } from './NewsletterForm';
 import { RichText, externalLinkProps } from './RichText';
 import { CONTENT } from '../../data';
 import { hasTracking, resetConsent } from '../../tracking';
@@ -129,13 +128,9 @@ export const MainContent: React.FC<MainContentProps> = ({
                 </h2>
                 <p className="text-sm text-neutral-200 mt-1">{newsletter.text}</p>
               </div>
-              {newsletter.mailchimpUrl ? (
-                <NewsletterForm action={newsletter.mailchimpUrl} placeholder={newsletter.emailPlaceholder} button={newsletter.button} />
-              ) : (
-                <a href={newsletter.fallbackUrl} target="_blank" rel="noopener" className="accent-button">
-                  {newsletter.button}
-                </a>
-              )}
+              <a href={newsletter.signupUrl} className="accent-button shrink-0 xl:self-center">
+                {newsletter.button}
+              </a>
             </section>
           </div>
         )}

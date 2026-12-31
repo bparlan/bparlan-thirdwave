@@ -52,11 +52,10 @@ describe('content/site.yaml', () => {
     expect(() => parseContent(edit('site:\n', 'site: "\n'))).toThrow('not valid YAML');
   });
 
-  test('accepts only a Mailchimp form link', () => {
-    const withUrl = (url: string) => source.replace(/^    mailchimpUrl: .*$/m, `    mailchimpUrl: ${url}`);
-    const good = 'https://x.us1.list-manage.com/subscribe/post?u=abc&amp;id=123';
-    expect(parseContent(withUrl(good)).about.newsletter.mailchimpUrl).toBe(good.replace('&amp;', '&'));
-    expect(() => parseContent(withUrl('https://example.com/form'))).toThrow('form action link from Mailchimp');
+  test('the newsletter link leads to its own page', () => {
+    const withUrl = (url: string) => source.replace(/^    signupUrl: .*$/m, `    signupUrl: ${url}`);
+    expect(parseContent(source).about.newsletter.signupUrl).toBe('https://lists.bparlan.com/subscription/form#bparlan');
+    expect(() => parseContent(withUrl('https://example.com/form'))).toThrow('must be the newsletter page');
   });
 });
 

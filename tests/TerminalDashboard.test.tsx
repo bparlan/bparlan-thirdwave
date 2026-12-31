@@ -2,7 +2,6 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import TerminalDashboard from '../src/components/TerminalDashboard';
-import { NewsletterForm } from '../src/components/terminal/NewsletterForm';
 import { drawScene, SCENE_NAMES } from '../src/components/terminal/AsciiArt';
 import { CONTENT } from '../src/data';
 import { pagesOf } from '../src/pages';
@@ -84,7 +83,7 @@ describe('TerminalDashboard', () => {
 
   test('tracking loads only after the visitor accepts', () => {
     const { accept, decline } = CONTENT.tracking.consent;
-    const trackers = () => document.head.querySelectorAll('script[src*="chimpstatic"], script[src*="googletagmanager"]');
+    const trackers = () => document.head.querySelectorAll('script[src*="googletagmanager"]');
 
     const first = render(<TerminalDashboard initialPath={window.location.pathname} />);
     fireEvent.click(screen.getByRole('button', { name: decline }));
@@ -170,12 +169,10 @@ test.each(SCENE_NAMES)('the %s animation draws a picture at every moment', scene
   }
 });
 
-test('the newsletter form submits an email to Mailchimp', () => {
-  const action = 'https://example.us1.list-manage.com/subscribe/post?u=abc&id=123';
-  const { container } = render(
-    <NewsletterForm action={action} placeholder="Email" button="Subscribe" />,
-  );
-  expect(container.querySelector('form')).toHaveAttribute('action', action);
-  expect(screen.getByLabelText('Email')).toHaveAttribute('name', 'EMAIL');
-  expect(container.querySelector('input[name="b_abc_123"]')).toBeInTheDocument();
+test('the newsletter button is a plain link to the sign-up page', () => {
+  const { container } = render(<TerminalDashboard initialPath="/" />);
+  const link = screen.getByRole('link', { name: CONTENT.about.newsletter.button });
+  expect(link).toHaveAttribute('href', CONTENT.about.newsletter.signupUrl);
+  expect(link).not.toHaveAttribute('target');
+  expect(container.querySelector('form, input[type="email"], iframe')).not.toBeInTheDocument();
 });

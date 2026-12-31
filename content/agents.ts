@@ -72,7 +72,7 @@ const bodies: Record<SitePage['tab'], (content: SiteContent) => string> = {
       about.bio,
       `## ${about.rolesTitle}\n\n${list(about.roles)}`,
       `## ${about.locationsTitle}\n\n${list(about.locations)}`,
-      `## Newsletter\n\n${about.newsletter.text} [Subscribe](${about.newsletter.fallbackUrl})`,
+      `## Newsletter\n\n${about.newsletter.text} [Subscribe](${about.newsletter.signupUrl})`,
     ]),
   active: ({ building }) =>
     join([
@@ -134,7 +134,7 @@ export const agentFilesFor = (content: SiteContent): Record<string, string> => {
       `Locations: ${about.locations.join(', ')}`,
       `Book a consultation: ${consult.bookingUrl}`,
       ...(email ? [`Email: ${email}`] : []),
-      `Newsletter: ${about.newsletter.fallbackUrl}`,
+      `Newsletter: ${about.newsletter.signupUrl}`,
     ]),
     `## Pages\n\n${list(pages.map(page => `[${page.searchTitle}](${site.url}${textAddress(page)}): ${page.searchDescription}`))}`,
     `## Blog\n\n- [${content.blog.searchTitle}](${site.url}${content.blog.address}.md.txt): ${content.blog.searchDescription}\n- [RSS feed](${site.url}/rss.xml)\n- [Every post as data](${site.url}/blog.json)`,
