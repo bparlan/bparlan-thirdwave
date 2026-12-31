@@ -74,3 +74,4 @@ All notable changes to this project will be documented in this file.
 - Listed each post's categories in `/blog.json`, and added a check that GitHub runs on every pull request
 - Linked ownwire in the footer instead of the meeting page, and let research entries stand without a link (two papers are offline)
 - Renamed Darkwire to ownwire, rewrote its text, linked ownwire.app, and put it first on the building page
+- Explained Cloudflare's visit counter and bot check on the privacy page

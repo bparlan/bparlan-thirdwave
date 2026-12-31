@@ -1023,6 +1023,7 @@ privacy:
         - "**Standard technical data** (IP address, browser type) collected automatically by Crossmint, the platform used to process claims."
         - "**Newsletter email address**, and your name if you give it, if you subscribe. They are stored on my own server."
         - "**Visit data and cookies** from Google Analytics, only if you accept tracking on this site."
+        - "**Visit counts and loading times** from Cloudflare, on every visit, without cookies."
     - title: How It's Used
       list:
         - To send you the newsletter, if you subscribed. Every letter has an unsubscribe link.
@@ -1037,8 +1038,12 @@ privacy:
         - "The list is kept in listmonk, a newsletter program that runs on my own server. [Resend (resend.com)](https://resend.com) delivers the emails, so it receives your address and the letter. Its privacy policy: [resend.com/legal/privacy-policy](https://resend.com/legal/privacy-policy)"
         - "The letters have no tracking pixel, so I do not see who opens them."
         - "**To leave,** use the unsubscribe link in any letter. To have your data deleted, use that link or write to [baris@bparlan.com](mailto:baris@bparlan.com)."
-    - title: Tracking
-      text: "If you accept tracking, Google Analytics records your visits to this site. Google's privacy policy: [policies.google.com/privacy](https://policies.google.com/privacy)"
+    - title: Analytics and Protection
+      text: I use two services to see which pages are read and how fast they load, and one of them also protects the site.
+      list:
+        - "**Google Analytics** runs only if you accept tracking. It uses cookies. Google's privacy policy: [policies.google.com/privacy](https://policies.google.com/privacy)"
+        - "**Cloudflare Web Analytics** runs on every visit, also if you decline tracking. Cloudflare says that it counts visits without cookies and does not follow people from site to site: [cloudflare.com/web-analytics](https://www.cloudflare.com/web-analytics/)"
+        - "**Cloudflare also delivers and protects this site,** so it receives your IP address and browser type. A small script checks whether a visitor is a person or a bot, and may store a security cookie called cf_clearance. It is not used for analytics or ads. Cloudflare's privacy policy: [cloudflare.com/privacypolicy](https://www.cloudflare.com/privacypolicy/)"
     - title: Videos
       text: "Videos on this site load from YouTube only after you press play. From then on, Google's privacy policy applies: [policies.google.com/privacy](https://policies.google.com/privacy)"
     - title: Blog Comments
