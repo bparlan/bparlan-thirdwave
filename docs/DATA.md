@@ -24,7 +24,7 @@ Only `title`, `group` and `description` are required. `group` is one of `buildin
 ## Pages and Search
 Each `menu` entry is a page with its own address, search title and description. After the build, `content/plugin.ts` writes one complete HTML file per page, because most AI crawlers do not run JavaScript and Google does not index `#` addresses. `content/seo.ts` creates the head tags, the profile data for search engines, `sitemap.xml` and `robots.txt`. A page with `draft: true` is marked `noindex` and left out of the sitemap.
 
-Links inside the site (`/peacedrop`, `/building#darkwire`) are checked at build time.
+Links inside the site (`/peacedrop`, `/building#ownwire`) are checked at build time.
 
 ## Articles and the agent service
 Each `articles` entry is a long page outside the menu. It borrows the color and "back" link of the menu page in `tab`, and gets its own HTML, search tags, sitemap entry and text copy. `src/pages.ts` joins the menu and the articles into one list of pages.
@@ -42,7 +42,7 @@ The outside links were cleaned on 2026-12-24: 61 unsafe, sold or referral links 
 
 Pictures of old posts keep their WordPress address, in `public/wp-content/uploads`. The posts were converted on 2026-12-24 from the backup of 2025-12-07. 56 pictures were already missing in every backup checked and were left out.
 
-`/blog.json` lists every public post as data. Darkwire reads it, so add fields but never rename them. `categories` holds the ids from `content/site.yaml`. Personal and hidden posts are not in it.
+`/blog.json` lists every public post as data. ownwire (formerly Darkwire) reads it, so add fields but never rename them. `categories` holds the ids from `content/site.yaml`. Personal and hidden posts are not in it.
 
 ## Videos and visuals
 Sections of `journey` and `peacedrop` can hold `videos` (YouTube) and `visuals` (files in `public/media`). After adding a video, run `npm run video-images` to save its preview image. The build stops if a file is missing. Large originals belong in `docs/visuals/`, which Git ignores.

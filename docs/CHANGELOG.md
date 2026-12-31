@@ -72,3 +72,5 @@ All notable changes to this project will be documented in this file.
 - Replaced the Mailchimp form and script with a link to the newsletter's own sign-up page
 - Updated Vite and closed the development server to the network, because of a critical flaw in Vite
 - Listed each post's categories in `/blog.json`, and added a check that GitHub runs on every pull request
+- Linked ownwire in the footer instead of the meeting page, and let research entries stand without a link (two papers are offline)
+- Renamed Darkwire to ownwire, rewrote its text, linked ownwire.app, and put it first on the building page

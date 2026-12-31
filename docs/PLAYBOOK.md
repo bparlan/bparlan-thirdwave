@@ -40,7 +40,7 @@ Tests are located in `tests/` and use React Testing Library with Vitest.
 - `tests/content.test.ts` checks the content rules; `tests/TerminalDashboard.test.tsx` checks navigation, wallet copying, link search and the newsletter link
 
 #### Check on Pull Requests
-GitHub runs `.github/workflows/check.yml` on every pull request to `main`: types, tests and the build. A post that breaks a rule fails it, and the log names the file. It publishes nothing. Darkwire waits for the job `check`, so keep that name.
+GitHub runs `.github/workflows/check.yml` on every pull request to `main`: types, tests and the build. A post that breaks a rule fails it, and the log names the file. It publishes nothing. ownwire (formerly Darkwire) waits for the job `check`, so keep that name.
 
 ### Deployment
 

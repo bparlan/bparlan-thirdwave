@@ -15,7 +15,7 @@ import { copyText } from '../copy';
 const { headerWords } = CONTENT.site;
 const pages = pagesOf(CONTENT);
 
-/** Splits "/building#darkwire" into its page and project. */
+/** Splits "/building#ownwire" into its page and project. */
 const parseAddress = (address: string) => {
   const [path, anchor = ''] = address.split('#');
   const page = pages.find(item => item.address === (path.replace(/\/$/, '') || '/'));

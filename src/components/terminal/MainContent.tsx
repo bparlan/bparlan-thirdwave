@@ -181,9 +181,11 @@ export const MainContent: React.FC<MainContentProps> = ({
                           <span className="text-xs text-neutral-400 whitespace-nowrap ml-4">{r.date}</span>
                       </div>
                       <p className="text-sm text-neutral-300 flex-grow">{r.summary}</p>
-                      <a href={r.url} target="_blank" rel="noopener" aria-label={`${research.button}: ${r.title}`} className="accent-button">
-                          {research.button} <ArrowRight className="w-4 h-4" />
-                      </a>
+                      {r.url && (
+                          <a href={r.url} target="_blank" rel="noopener" aria-label={`${research.button}: ${r.title}`} className="accent-button">
+                              {research.button} <ArrowRight className="w-4 h-4" />
+                          </a>
+                      )}
                   </div>
               ))}
             </div>

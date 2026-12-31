@@ -277,7 +277,7 @@ export const blogTextsFor = ({ site, blog, about }: SiteContent, posts: Post[]):
 };
 
 /**
- * Every public post as data, for tools such as Darkwire. Other programs depend on it: add fields, never rename them.
+ * Every public post as data, for tools such as ownwire. Other programs depend on it: add fields, never rename them.
  * "shareable" is false for texts by other writers and for old portfolio work.
  */
 export const blogDataFor = ({ site, blog }: SiteContent, posts: Post[]) => {

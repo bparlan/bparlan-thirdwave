@@ -8,7 +8,7 @@
 # - Keep the indentation (spaces, not tabs).
 # - Put quotes around text containing ": " or " #", or starting with a symbol.
 # - "about.bio", "consult.intro" project and story texts accept **bold** and [label](https://link).
-#   Links inside this site look like [label](/peacedrop), or [label](/building#darkwire) for one project.
+#   Links inside this site look like [label](/peacedrop), or [label](/building#ownwire) for one project.
 
 # ---- The top bar. headerWords rotate in the typing effect.
 site:
@@ -57,7 +57,7 @@ menu:
     label: ~/building
     description: My Focus
     searchTitle: Projects | Barış Parlan
-    searchDescription: "Projects by Barış Parlan: metacontext for AI coding agents, Darkwire for social publishing, the Rebalancer bot, BariaDAO and more."
+    searchDescription: "Projects by Barış Parlan: ownwire for social publishing, metacontext for AI coding agents, the Rebalancer bot, BariaDAO and more."
   - tab: journey
     address: /digitale-journey
     label: ~/digiTale
@@ -173,6 +173,19 @@ building:
       title: Art and stories
       text: Performances, films, music and writing.
   projects:
+    - title: ownwire
+      group: tools
+      status: Early access
+      openSource: true
+      description: "**own**wire is a publishing agent for one person. I write an idea once. It shapes the idea for every network, I approve the words, and it keeps posting for months. It also publishes articles on my own website. Formerly Darkwire."
+      problem: People with good ideas have no time to be online every day, and most automation posts things nobody checked.
+      architecture: Runs on your own computer or server, with one SQLite file. AI is optional and suggests; you approve. A post counts only with the network's own link as proof. A hosted version is being prepared.
+      links:
+        - label: ownwire.app
+          url: https://ownwire.app
+        # The repository keeps the old name for now.
+        - label: VIEW REPO
+          url: https://github.com/bparlan/darkwire
     - title: metacontext
       group: tools
       status: Active
@@ -185,16 +198,6 @@ building:
           url: /metacontext
         - label: VIEW REPO
           url: https://github.com/bparlan/metacontext
-    - title: Darkwire
-      group: tools
-      status: Active
-      openSource: true
-      description: A quiet, local-first publishing tool. It turns one idea into drafts for each platform and posts only what I approve. Formerly Autonomedia.
-      problem: Staying present on every network takes constant effort, and automation tools post things nobody checked.
-      architecture: Runs on your own machine with one SQLite file. It uses official platform APIs first, and keeps proof of every post.
-      links:
-        - label: VIEW REPO
-          url: https://github.com/bparlan/darkwire
     - title: Rebalancer
       group: tools
       status: Active
@@ -340,9 +343,9 @@ articles:
   - address: /open-source
     tab: active
     title: Open source
-    updated: "2026-12-24"
+    updated: "2026-12-31"
     searchTitle: Open Source Projects | Barış Parlan
-    searchDescription: "Open-source projects by Barış Parlan under AGPLv3: metacontext, Darkwire, Rebalancer, theteam and more. Use them, change them, and keep them open."
+    searchDescription: "Open-source projects by Barış Parlan under AGPLv3: ownwire, metacontext, Rebalancer, theteam and more. Use them, change them, and keep them open."
     summary: "**My code is open, and I want it to stay open.** You can read it, run it, change it and build a business on it. If you improve it for others, share your improvements too."
     sections:
       - title: Why open source?
@@ -354,8 +357,8 @@ articles:
       - title: The projects
         text: "These are under the GNU Affero General Public License v3 (AGPLv3):"
         list:
+          - "**[ownwire](https://github.com/bparlan/darkwire)**: a publishing agent for one person. It shapes one idea for every network and posts what you approve. More at [ownwire.app](https://ownwire.app)."
           - "**[metacontext](https://github.com/bparlan/metacontext)**: a framework for building software with AI coding agents. [See how it works](/metacontext)"
-          - "**[Darkwire](https://github.com/bparlan/darkwire)**: a local-first publishing tool that posts only what you approve."
           - "**[theteam](https://github.com/bparlan/team)**: a panel of AI reviewers that reads your real working session, with a runner for scheduled project tasks."
           - "**[Rebalancer](https://github.com/bparlan/rebalancer)**: a bot that keeps a crypto portfolio balanced on the Base chain."
           - "**[This website](https://github.com/bparlan/bparlan-thirdwave)**: a digital garden for people and AI agents. The texts and images are not included in the license."
@@ -764,7 +767,7 @@ partners:
       description: Online nutrition, exercise and breathwork by [Güralp Yücelgazi](https://www.instagram.com/guralpyucelgazi/). I am the technology consultant.
       url: https://www.instagram.com/kenshobody/
 
-# ---- ~/research page. "date" is optional.
+# ---- ~/research page. "date" and "url" are optional.
 research:
   heading: ~/research
   intro: On-chain analysis and independent writing about DeFi, DAOs and NFT marketplaces. I look at what the numbers and the audits leave out.
@@ -776,11 +779,9 @@ research:
       date: Sep 2025
     - title: "Merit Circle DAO: Asset Allocation and Yield Strategies"
       summary: A proposal for how the DAO could allocate its assets and earn yield.
-      url: https://research.bparlan.com/merit-submission
       date: May 2023
     - title: "Origin Protocol: Prime Tokenomics Upgrades"
       summary: A proposal for improving Origin's tokenomics.
-      url: https://research.bparlan.com/origin-submission
       date: Jan 2023
     - title: NFTKey Volume Dynamics & Platform Fees Analysis
       summary: The top 0.1% of users traded half of the marketplace volume. An on-chain look at its reach, retention and revenue.
@@ -1255,13 +1256,13 @@ footer:
   links:
     - label: BariaDAO
       url: https://baria.bparlan.com
-    - label: n8n
-      url: https://n8n.bparlan.com
-    - label: MEET
-      url: https://meet.bparlan.com
+    - label: ownwire
+      url: https://ownwire.app
     - label: START
       description: The Architecture of a Free Person
       url: https://start.bparlan.com
+    - label: n8n
+      url: https://n8n.bparlan.com
     - label: PRIVACY
       tab: privacy
   copyright: BARIŞ PARLAN | 2027

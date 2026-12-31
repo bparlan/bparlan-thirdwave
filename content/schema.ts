@@ -10,7 +10,7 @@ export const TAB_IDS = ['bio', 'active', 'journey', 'peacedrop', 'consult', 'par
 
 const URL_PATTERN = /^(https?:\/\/[^\s/]+\.[^\s]+|mailto:[^\s@]+@[^\s@]+)$/;
 
-// A page of this site, optionally with one project: /building#darkwire
+// A page of this site, optionally with one project: /building#ownwire
 const INTERNAL_PATTERN = /^\/[a-z0-9/-]*(#[a-z0-9-]+)?$/;
 
 // YAML reads an unquoted 2026 as a number; accept it as text.
@@ -307,7 +307,7 @@ const shape = z.strictObject({
     heading: text,
     intro: richText,
     button: text,
-    items: z.array(z.strictObject({ title: text, summary: text, url, date: text.optional() })),
+    items: z.array(z.strictObject({ title: text, summary: text, url: url.optional(), date: text.optional() })),
     talksTitle: text,
     talks: events,
   }),
