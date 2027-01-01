@@ -81,3 +81,4 @@ All notable changes to this project will be documented in this file.
 - Added a share button to every public post: the phone's own share menu, or a list of plain links with "Copy link" first
 - Gave four research papers their DOI, on their pages and on the research page
 - Completed the correct reference list of the 2017 journal article with two sources that were missing
+- Published the Black Mirror paper from 2015, with its language edited, and added it to the research page
