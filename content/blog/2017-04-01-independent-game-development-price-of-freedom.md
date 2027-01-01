@@ -42,7 +42,7 @@ It grew out of my course paper [Critical Political Economy of the Game](/2016/01
 
 ## Correct references
 
-The reference list printed in the journal is wrong: it mixes in works that I did not cite. This is the list from my manuscript of February 2017. Where I could confirm one, a work has its DOI.
+The reference list printed in the journal is wrong: it mixes in works that I did not cite. This is the list from my final manuscript of February 2017. Where I could confirm one, a work has its DOI.
 
 Alha, K. (2012). The Concept of Game Innovation: The History of Winners. *Games and Innovation Research Seminar 2011 Working Papers*, pp. 8-12.
 
@@ -66,15 +66,17 @@ Christiansen, P. A. (2013). *Breaking Out Of The Industry: The Independent Games
 
 *CryEngine - Terms of Service*. (2017, 01 06). Retrieved from CryEngine: https://www.cryengine.com/terms
 
+Fares Ketbi, Baris Parlan. (2016). *List of most expensive video game acquisitions*. Retrieved January 16, 2017, from Wikipedia: https://en.wikipedia.org/wiki/List_of_most_expensive_video_game_acquisitions
+
 *Games acquisitions top $25 billion to July 2016.* (2016, July). Retrieved from Digi-Capiral: http://www.digi-capital.com/news/2016/07/games-acquisitions-top-25-billion-to-july-2016/
 
 Gee, J. P. (2008). Learning Theory, Video Games, and Popular Culture. In S. L. Kirsten Drotner, *International Handbook of Children, Media and Culture* (pp. 196-213). London: SAGE. [https://doi.org/10.4135/9781848608436.n13](https://doi.org/10.4135/9781848608436.n13)
 
 Hardy, J. (2014). *Critical Political Economy Of The Media: An Introduction.* New York: Routledge. [https://doi.org/10.4324/9780203136225](https://doi.org/10.4324/9780203136225)
 
-Klappenbach, M. (2016, November 01). *Top PC Game Digital Download Services*. Retrieved from Lifewire: https://www.lifewire.com/top-pc-game-digital-download-services-813065
+*Humble Bundle Company Information*. (2016). Retrieved January 18, 2017, from Humble Bundle: http://jobs.humblebundle.com/company/
 
-Maria B. Garda, Pawel Grabarczyk. (2016, October). Is Every Indie Game Independent? Towards the Concept of Independent Game. *the international journal of computer game research, 16*(1).
+Klappenbach, M. (2016, November 01). *Top PC Game Digital Download Services*. Retrieved from Lifewire: https://www.lifewire.com/top-pc-game-digital-download-services-813065
 
 Maria B. Garda, Paweł Grabarczyk. (2016, October). Is Every Indie Game Independent? Towards the Concept of Independent Game. *The International Journal of Computer Game Research, 16*(1). Retrieved from http://gamestudies.org/1601/articles/gardagrabarczyk
 
