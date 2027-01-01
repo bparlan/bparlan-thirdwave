@@ -82,3 +82,4 @@ All notable changes to this project will be documented in this file.
 - Gave four research papers their DOI, on their pages and on the research page
 - Completed the correct reference list of the 2017 journal article with two sources that were missing
 - Published the Black Mirror paper from 2015, with its language edited, and added it to the research page
+- Published the film analyses of Wild Tales and Blade Runner from 2015, with their language edited
