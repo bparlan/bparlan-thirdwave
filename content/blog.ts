@@ -3,7 +3,7 @@ import path from 'node:path';
 import { Marked, type Tokens } from 'marked';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import type { SiteContent } from './schema';
+import { doi, doiLink, type SiteContent } from './schema';
 
 // The blog: one Markdown file per post in content/blog, named 2021-05-18-the-address.md.
 // Posts become plain HTML pages at /2021/05/18/the-address/, the addresses they had in WordPress.
@@ -23,7 +23,7 @@ const paper = z
     issue: z.number().optional(),
     pages: z.string().regex(/^\d+(-\d+)?$/, 'must look like "57-69"').optional(),
     issn: z.string().regex(/^\d{4}-\d{3}[\dX]$/, 'must look like "2147-9879"').optional(),
-    doi: z.string().regex(/^10\.\d{4,9}\/\S+$/, 'must look like 10.5281/zenodo.1234567, without https://doi.org/').optional(),
+    doi: doi.optional(),
     /** The page and the file of the published version. */
     url: link.optional(),
     pdf: link.optional(),
@@ -79,8 +79,6 @@ export type Section = SiteContent['blog']['sections'][number];
 
 /** The date to show and sort by. */
 export const shownDate = (post: Pick<Post, 'date' | 'written'>) => post.written ?? post.date;
-
-export const doiLink = (doi: string) => `https://doi.org/${doi}`;
 
 /** The reference to a paper in APA style. */
 export const citationFor = (author: string, siteUrl: string, post: Post & { paper: NonNullable<Post['paper']> }) => {

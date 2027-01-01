@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, Moon, Play } from 'lucide-react';
-import { citationFor, doiLink, type Heading, listed, partsOf, type Post, postsIn, relatedTo, shownDate, type Tag, tagAddress, tagName, tagsOf, translationFor } from '../../content/blog';
+import { ArrowLeft, ArrowRight, ChevronDown, Moon, Play, Share2 } from 'lucide-react';
+import { citationFor, type Heading, listed, partsOf, type Post, postsIn, relatedTo, shownDate, type Tag, tagAddress, tagName, tagsOf, translationFor } from '../../content/blog';
+import { doiLink } from '../../content/schema';
 import { ConsentBox } from '../components/terminal/ConsentBanner';
 import { DEFAULT_COMFORT } from '../comfort';
 import { Footer } from '../components/terminal/Footer';
@@ -293,6 +294,26 @@ const IndexBar: React.FC<{ headings: Heading[]; label: string }> = ({ headings, 
   </details>
 );
 
+/**
+ * Plain links in a list that opens without JavaScript. client.ts adds "Copy link", and the phone's own share menu.
+ * Personal and hidden posts have no share button.
+ */
+const ShareMenu: React.FC<{ post: Post }> = ({ post }) => {
+  const text = blog.labels[post.lang];
+  const values: Record<string, string> = { url: site.url + post.address, title: post.title, description: post.description };
+  return (
+    <details id="share" data-url={values.url} data-title={post.title} data-copied={text.copied} className="open:basis-full">
+      <summary className="accent-button list-none [&::-webkit-details-marker]:hidden"><Share2 className="w-4 h-4" aria-hidden />{text.share}</summary>
+      <ul className="flex flex-wrap gap-x-5 gap-y-3 mt-3 border border-neutral-800 bg-neutral-950 p-4 text-sm">
+        <li id="copy_link" hidden><button type="button" className="text-link cursor-pointer font-bold" aria-live="polite">{text.copyLink}</button></li>
+        {blog.shareTo.map(({ name, link }) => (
+          <li key={name}><a href={link.replace(/\{(\w+)\}/g, (match, key: string) => (values[key] ? encodeURIComponent(values[key]) : match))} className="text-link" target={link.startsWith('mailto:') ? undefined : '_blank'} rel="noopener">{name}</a></li>
+        ))}
+      </ul>
+    </details>
+  );
+};
+
 /** Above a research paper: what it is, its DOI, where to read it and how to cite it. */
 const PaperBox: React.FC<{ post: Post & { paper: NonNullable<Post['paper']> } }> = ({ post }) => {
   const { kind, in: source, doi, url, pdf, copies } = post.paper;
@@ -373,7 +394,10 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
             </ul>
           </section>
         )}
-        {reply && <p><a href={reply} className="accent-button">{text.reply}</a></p>}
+        <div className="flex flex-wrap items-start gap-3">
+          {!post.readersOnly && !post.unlisted && <ShareMenu post={post} />}
+          {reply && <a href={reply} className="accent-button">{text.reply}</a>}
+        </div>
         <nav aria-label={parts ? `${text.series}: ${text.morePosts}` : text.morePosts} className="grid sm:grid-cols-2 gap-6 border-t border-neutral-800 pt-6 text-sm">
           {[{ neighbour: older, label: text.previous }, { neighbour: newer, label: text.next }].map(({ neighbour, label }, i) =>
             neighbour ? (

@@ -1,6 +1,7 @@
 ---
 title: "Merit Circle: a Fundamental Report on a Gaming DAO"
 date: 2022-04-27
+updated: 2027-01-01
 lang: en
 section: essays
 description: "My 2022 rating of the gaming guild Merit Circle: its value, treasury, token, team and governance, scored 167 out of 230 for Prime Rating."
@@ -9,6 +10,8 @@ tags: ["DAO", "merit circle", "web3", "governance", "blockchain gaming"]
 paper:
   kind: report
   in: "Prime Rating Report V1.2, PrimeDAO, Metaverse Rate-athon. Reviewed by xm3van"
+  doi: 10.5281/zenodo.25855421
+  pdf: https://zenodo.org/records/25855421/files/2022-merit-circle-fundamental-report.pdf
 ---
 
 *I wrote this report in April 2022 for Prime Rating, a community of PrimeDAO that scored crypto projects. The scores and opinions are from that time, and the numbers are old. It is a historical record, not investment advice.*

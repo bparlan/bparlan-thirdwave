@@ -120,6 +120,9 @@ paper:
 
 A DOI never changes. Write it only after the work is published there, and open `https://doi.org/` with it once. In the list of references, end a work with its DOI link where it has one.
 
+#### Share Links
+The list below each post is `blog.shareTo` in `content/site.yaml`. To add or remove a platform, change only that list. LinkedIn and Facebook read the title, text and picture from the page, so give an important post its own `image`, best at 1200 x 630. Personal and unlisted posts have no share button.
+
 #### Blog Languages
 `/blog` is in English and shows English posts first. `/blog/turkce/` is the Turkish home. A post has one language and its own address. Write in the language the text wants, and translate only what deserves it. Each language has a feed: `/rss-en.xml` and `/rss-tr.xml`.
 

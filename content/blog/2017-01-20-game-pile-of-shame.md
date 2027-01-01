@@ -1,6 +1,7 @@
 ---
 title: "Game Pile of Shame in Perspective of Consumer Behavior"
 date: 2017-01-20
+updated: 2027-01-01
 lang: en
 section: essays
 description: "Why do we buy video games that we never play? A narrative review on impulse buying, virtual possession and craft consumption."
@@ -9,6 +10,8 @@ tags: ["video games", "game studies", "consumer behavior", "pile of shame"]
 paper:
   kind: course
   in: "COMM 537, Consuming Passion, Eastern Mediterranean University"
+  doi: 10.5281/zenodo.25855495
+  pdf: https://zenodo.org/records/25855495/files/2017-game-pile-of-shame.pdf
   copies:
     - label: Academia.edu
       url: https://www.academia.edu/42356262/Game_Pile_of_Shame_In_Perspective_of_Consumer_Behavior

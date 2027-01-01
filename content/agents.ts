@@ -1,5 +1,5 @@
 import { type Article, pagesOf, type SitePage } from '../src/pages';
-import type { SiteContent } from './schema';
+import { doiLink, type SiteContent } from './schema';
 
 // Plain-text copies of the pages for AI assistants and agents, made from the same content as the site.
 // They end in .md.txt so that any web server sends them as readable text instead of a download.
@@ -104,7 +104,7 @@ const bodies: Record<SitePage['tab'], (content: SiteContent) => string> = {
   partners: ({ partners }) =>
     join([partners.intro, ...partners.items.map(item => join([`## ${item.name}`, `${item.role}. ${item.description}`, item.url]))]),
   research: ({ research }) =>
-    join([research.intro, ...research.items.map(item => join([`## ${item.title}`, item.date, item.summary, item.url])), `## ${research.talksTitle}`, eventList(research.talks)]),
+    join([research.intro, ...research.items.map(item => join([`## ${item.title}`, item.date, item.summary, item.doi && `DOI: ${doiLink(item.doi)}`, item.url])), `## ${research.talksTitle}`, eventList(research.talks)]),
   links: ({ links }) =>
     join([links.intro, list(links.items.map(item => `[${item.name}](${item.url})${item.description ? `: ${item.description}` : ''}`))]),
   privacy: ({ privacy }) =>

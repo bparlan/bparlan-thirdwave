@@ -168,6 +168,19 @@ describe('the blog', () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
+  test('every public post can be shared, with its address and title, and personal posts cannot', () => {
+    const post = { ...posts[0], title: 'Art & "code"?', readersOnly: undefined, unlisted: undefined };
+    const html = (shown: Post) => blogPagesOf([shown]).find(({ address }) => address === shown.address)!.html();
+    const links = [...html(post).matchAll(/<li><a href="([^"]+)" class="text-link"[^>]*rel="noopener">/g)].map(match => match[1].replace(/&amp;/g, '&')).slice(0, content.blog.shareTo.length);
+    expect(links).toHaveLength(content.blog.shareTo.length);
+    for (const link of links) {
+      expect(link).toContain(encodeURIComponent(content.site.url + post.address));
+      expect(link).not.toMatch(/[{}"\s]/);
+    }
+    expect(new URL(links.find(link => link.startsWith('https://x.com'))!).searchParams.get('text')).toBe(post.title);
+    expect(html({ ...post, readersOnly: true })).not.toContain('id="share"');
+  });
+
   test('a research paper shows its DOI, its citation and the data that Google Scholar reads', () => {
     const post = {
       ...posts[0],

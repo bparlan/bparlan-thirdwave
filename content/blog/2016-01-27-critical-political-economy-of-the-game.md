@@ -1,6 +1,7 @@
 ---
 title: "Critical Political Economy of the Game"
 date: 2016-01-27
+updated: 2027-01-01
 lang: en
 section: essays
 description: "Who owns the video game industry? A paper on production, distribution, independent developers, and the players who work for free."
@@ -9,6 +10,8 @@ tags: ["video games", "game studies", "political economy", "playbour"]
 paper:
   kind: course
   in: "COMM 602, final paper, Eastern Mediterranean University"
+  doi: 10.5281/zenodo.25855517
+  pdf: https://zenodo.org/records/25855517/files/2016-critical-political-economy-of-the-game.pdf
   copies:
     - label: Academia.edu
       url: https://www.academia.edu/42356389/Critical_Political_Economy_of_Game

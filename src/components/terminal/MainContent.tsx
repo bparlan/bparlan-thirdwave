@@ -14,7 +14,7 @@ import { ArticlePage } from './ArticlePage';
 import type { Article } from '../../pages';
 import { toAnchor } from '../../anchor';
 
-const { site, about, building, consult, partners, research, links, privacy } = CONTENT;
+const { site, about, blog, building, consult, partners, research, links, privacy } = CONTENT;
 const { newsletter } = about;
 const { tracking } = CONTENT;
 
@@ -181,6 +181,7 @@ export const MainContent: React.FC<MainContentProps> = ({
                           <span className="text-xs text-neutral-400 whitespace-nowrap ml-4">{r.date}</span>
                       </div>
                       <p className="text-sm text-neutral-300 flex-grow">{r.summary}</p>
+                      {r.doi && <p className="text-xs text-neutral-400 break-words">{blog.paper.doi}: <a href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener" className="text-link">{r.doi}</a></p>}
                       {r.url && (
                           <a href={r.url} target="_blank" rel="noopener" aria-label={`${research.button}: ${r.title}`} className="accent-button">
                               {research.button} <ArrowRight className="w-4 h-4" />

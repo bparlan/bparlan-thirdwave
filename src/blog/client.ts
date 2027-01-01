@@ -2,6 +2,7 @@ import '../index.css';
 import { watchBars } from '../bars';
 import { applyTextSize, applyTheme, type Comfort, readComfort, saveComfort } from '../comfort';
 import { drawHexField, followMouse, runFrames } from '../components/terminal/hexField';
+import { copyText } from '../copy';
 import { CONTENT } from '../data';
 import { loadTracking, readConsent, saveConsent } from '../tracking';
 
@@ -149,4 +150,29 @@ if (links.length > 0) {
   bar.addEventListener('click', event => {
     if ((event.target as Element).closest('[data-index]')) bar.open = false;
   });
+}
+
+// The share button: phones and tablets open their own share menu, other devices the list of links.
+const share = document.getElementById('share') as HTMLDetailsElement | null;
+if (share) {
+  const { url, title, copied } = share.dataset as Record<string, string>;
+  const row = document.getElementById('copy_link')!;
+  const button = row.querySelector('button')!;
+  const label = button.textContent;
+  row.hidden = false;
+  button.addEventListener('click', async () => {
+    if (!(await copyText(url))) return;
+    button.textContent = copied;
+    setTimeout(() => (button.textContent = label), 2000);
+  });
+  if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+    share.querySelector('summary')!.addEventListener('click', event => {
+      if (share.open) return;
+      event.preventDefault();
+      navigator.share({ title, url }).catch((error: DOMException) => {
+        // The reader closed the menu: fine. Anything else: show the list instead.
+        if (error.name !== 'AbortError') share.open = true;
+      });
+    });
+  }
 }

@@ -1,6 +1,7 @@
 ---
 title: "Origin Protocol: a Fundamental Report on OGN and OUSD"
 date: 2022-06-06
+updated: 2027-01-01
 lang: en
 section: essays
 description: "My 2022 rating of Origin Protocol: its products, tokens, team, governance and legal position, scored 139 out of 250 for Prime Rating."
@@ -9,6 +10,8 @@ tags: ["DeFi", "origin protocol", "web3", "governance", "stablecoin"]
 paper:
   kind: report
   in: "Prime Rating Report V2.1, PrimeDAO, Season 3. Reviewed by xm3van"
+  doi: 10.5281/zenodo.25855364
+  pdf: https://zenodo.org/records/25855364/files/2022-origin-protocol-fundamental-report.pdf
 ---
 
 *I wrote this report in June 2022 for Prime Rating, a community of PrimeDAO that scored crypto projects. The scores and opinions are from that time, and the numbers are old. It is a historical record, not investment advice.*

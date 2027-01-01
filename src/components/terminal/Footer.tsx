@@ -12,7 +12,9 @@ const { footer } = CONTENT;
 
 export const Footer: React.FC<FooterProps> = ({ activeAccent, hoveredBottomLink, setHoveredBottomLink }) => {
   return (
+    // English capitals, also on Turkish pages: OWNWIRE, not OWNWİRE.
     <footer
+      lang="en"
       className="border-t px-1 py-1 lg:px-4 lg:py-3 text-[clamp(11px,3.75vw,16px)] lg:text-xs leading-tight whitespace-nowrap font-mono font-bold tracking-tight flex flex-col lg:flex-row justify-between items-center bg-black lg:gap-2 select-none shrink-0 rounded-none transition-colors duration-200"
       style={{ borderColor: activeAccent.primary, color: activeAccent.primary }}
     >

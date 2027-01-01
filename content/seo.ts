@@ -1,8 +1,8 @@
 import { type Article, pagesOf, type SitePage } from '../src/pages';
 import { textAddress } from './agents';
 import type { BlogPage } from '../src/blog/render';
-import { doiLink, type Post, postTextAddress, shownDate } from './blog';
-import type { SiteContent } from './schema';
+import { type Post, postTextAddress, shownDate } from './blog';
+import { doiLink, type SiteContent } from './schema';
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

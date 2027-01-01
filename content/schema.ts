@@ -124,6 +124,10 @@ const agent = z.strictObject({
     .min(1),
 });
 
+/** The permanent address of a research work, without https://doi.org/ in front. */
+export const doi = z.string().regex(/^10\.\d{4,9}\/\S+$/, 'must look like 10.5281/zenodo.1234567, without https://doi.org/');
+export const doiLink = (value: string) => `https://doi.org/${value}`;
+
 const blogLabels = z.strictObject({
   allPosts: text,
   morePosts: text,
@@ -145,6 +149,9 @@ const blogLabels = z.strictObject({
   comments: text,
   reply: text,
   replySubject: text,
+  share: text,
+  copyLink: text,
+  copied: text,
 });
 
 const categoryId = z.string().regex(/^[a-z0-9-]+(\/[a-z0-9-]+)*$/, 'must look like blog or blog/bilisim');
@@ -269,6 +276,13 @@ const shape = z.strictObject({
         quoted: z.boolean().optional(),
       }),
     ),
+    /** Where readers can share a post. {url}, {title} and {description} are filled in. */
+    shareTo: z.array(
+      z.strictObject({
+        name: text,
+        link: z.string().regex(/^(https:\/\/|mailto:)\S+$/, 'must be a link without spaces').refine(value => value.includes('{url}'), 'must contain {url}'),
+      }),
+    ),
     /** The box above a research paper. */
     paper: z.strictObject({ article: text, report: text, course: text, doi: text, read: text, pdf: text, cite: text, copies: text }),
     notFound: z.strictObject({ title: text, text, textTr: text }),
@@ -309,7 +323,7 @@ const shape = z.strictObject({
     heading: text,
     intro: richText,
     button: text,
-    items: z.array(z.strictObject({ title: text, summary: text, url: url.optional(), date: text.optional() })),
+    items: z.array(z.strictObject({ title: text, summary: text, url: url.optional(), doi: doi.optional(), date: text.optional() })),
     talksTitle: text,
     talks: events,
   }),
