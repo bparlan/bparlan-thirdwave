@@ -269,6 +269,8 @@ const shape = z.strictObject({
         quoted: z.boolean().optional(),
       }),
     ),
+    /** The box above a research paper. */
+    paper: z.strictObject({ article: text, report: text, course: text, doi: text, read: text, pdf: text, cite: text, copies: text }),
     notFound: z.strictObject({ title: text, text, textTr: text }),
     categories: z.array(z.strictObject({ id: categoryId, name: text, description: text.optional() })),
     series: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9-]+$/, 'must use only a-z, 0-9 and -'), name: text, description: text.optional() })),

@@ -1,7 +1,7 @@
 import { type Article, pagesOf, type SitePage } from '../src/pages';
 import { textAddress } from './agents';
 import type { BlogPage } from '../src/blog/render';
-import { type Post, postTextAddress, shownDate } from './blog';
+import { doiLink, type Post, postTextAddress, shownDate } from './blog';
 import type { SiteContent } from './schema';
 
 const escapeHtml = (value: string) =>
@@ -107,9 +107,46 @@ export const headFor = (content: SiteContent, page: SitePage) => {
   return tags.filter(Boolean).join('\n    ');
 };
 
+const PAPER_TYPES = { article: 'ScholarlyArticle', report: 'Report', course: 'Article' };
+
+const paperData = ({ kind, doi, url, pdf, copies, volume, issue, pages, issn, in: source }: NonNullable<Post['paper']>) => {
+  const same = [doi && doiLink(doi), url, ...(copies ?? []).map(copy => copy.url)].filter(Boolean);
+  return {
+    ...(doi && { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: doi, url: doiLink(doi) } }),
+    ...(same.length > 0 && { sameAs: same }),
+    ...(pdf && { encoding: { '@type': 'MediaObject', contentUrl: pdf, encodingFormat: 'application/pdf' } }),
+    ...(kind === 'article'
+      ? { isPartOf: { '@type': 'PublicationIssue', issueNumber: issue, isPartOf: { '@type': 'PublicationVolume', volumeNumber: volume, isPartOf: { '@type': 'Periodical', name: source, issn } } }, pagination: pages }
+      : { genre: kind === 'course' ? 'University paper' : 'Research report', isPartOf: source }),
+  };
+};
+
+/** The tags that Google Scholar and reference managers such as Zotero read. */
+const citationTags = (name: string, url: string, post: Post) => {
+  if (!post.paper) return [];
+  const { kind, in: source, volume, issue, pages, issn, doi, pdf } = post.paper;
+  const [first, last] = pages?.split('-') ?? [];
+  const tags: [string, string | number | undefined][] = [
+    ['title', post.title],
+    ['author', name],
+    ['publication_date', shownDate(post).replaceAll('-', '/')],
+    ['language', post.lang],
+    [kind === 'article' ? 'journal_title' : 'technical_report_institution', source],
+    ['volume', volume],
+    ['issue', issue],
+    ['firstpage', first],
+    ['lastpage', last],
+    ['issn', issn],
+    ['doi', doi],
+    ['abstract_html_url', url],
+    ['pdf_url', pdf],
+  ];
+  return tags.filter(([, value]) => value !== undefined).map(([key, value]) => `<meta name="citation_${key}" content="${escapeHtml(String(value))}" />`);
+};
+
 const postData = ({ site, about }: SiteContent, post: Post, { quoted, yearOnly }: Pick<BlogPage, 'quoted' | 'yearOnly'>) => ({
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
+  '@type': post.paper ? PAPER_TYPES[post.paper.kind] : 'BlogPosting',
   headline: post.title,
   description: post.description,
   url: site.url + post.address,
@@ -119,6 +156,7 @@ const postData = ({ site, about }: SiteContent, post: Post, { quoted, yearOnly }
   inLanguage: post.lang,
   ...(post.image && { image: site.url + post.image }),
   commentCount: post.comments.length,
+  ...(post.paper && paperData(post.paper)),
   // For texts by other writers, I am the publisher and not the author.
   [quoted ? 'publisher' : 'author']: { '@type': 'Person', '@id': `${site.url}/#person`, name: about.name, url: `${site.url}/` },
 });
@@ -147,6 +185,7 @@ export const blogHeadFor = ({ site, about, blog }: SiteContent, page: BlogPage) 
     `<meta property="og:image" content="${escapeHtml(site.url + (page.post?.image ?? '/share.jpg'))}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     page.post && !page.yearOnly && `<meta property="article:published_time" content="${shownDate(page.post)}" />`,
+    ...(page.post && !page.noindex ? citationTags(about.name, url, page.post) : []),
     page.post && !page.noindex && dataTag(postData({ site, about } as SiteContent, page.post, page)),
   ]
     .filter(Boolean)

@@ -12,6 +12,16 @@ Done: all 257 WordPress posts (2004 to 2021) are Markdown files in `content/blog
 - Next: look for the 56 missing pictures, review the 90 old drafts, translate the best posts
 - `wp.bparlan.com` still appears in Google; it could redirect here
 
+### Share button on blog posts
+Waiting for decisions: which platforms, and where the button stands.
+- One button. Phones open their own share menu; computers show a short list with "Copy link" first
+- Plain links only: no scripts, cookies or counters from the platforms
+- LinkedIn and Facebook take only the address and read title, text and picture from the page, so posts need good share pictures
+
+### Research papers
+- Publish the drafts, then correct the two entries on `/research` and link them to the posts
+- Deposit the strongest papers on Zenodo, and add each DOI to its post (see `PLAYBOOK.md`)
+
 ### peaceDrop
 The page is live with videos, visuals and the 2026 POAP.
 - Next: new mints that support the artists who take part

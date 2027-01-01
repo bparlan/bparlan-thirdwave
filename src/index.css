@@ -404,7 +404,7 @@
     @apply block overflow-x-auto text-sm;
   }
   .post-body :is(th, td) {
-    @apply border border-neutral-700 px-3 py-1 text-left;
+    @apply border border-neutral-700 px-3 py-1 text-left wrap-normal;
   }
   .post-body hr {
     @apply border-neutral-800;

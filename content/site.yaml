@@ -88,7 +88,7 @@ menu:
     label: ~/research
     description: Publications
     searchTitle: Web3 Research and Talks | Barış Parlan
-    searchDescription: "Research and talks by Barış Parlan: DeFi security, DAO treasuries, NFT marketplaces, and programmes on the digital lira and e-government in Cyprus."
+    searchDescription: "Research and talks by Barış Parlan: DeFi and DAO reports, NFT marketplaces, the video game industry, and e-government and the digital lira in Cyprus."
   - tab: links
     address: /links
     label: ~/links
@@ -770,19 +770,13 @@ partners:
 # ---- ~/research page. "date" and "url" are optional.
 research:
   heading: ~/research
-  intro: On-chain analysis and independent writing about DeFi, DAOs and NFT marketplaces. I look at what the numbers and the audits leave out.
+  intro: On-chain analysis and independent writing about DeFi, DAOs and NFT marketplaces, and my academic work on the video game industry. I look at what the numbers and the audits leave out.
   button: READ PAPER
   items:
     - title: "Yo Protocol's Unseen Dangers: Why Code Audits Aren't Enough"
       summary: "Three security audits found no critical bug. This analysis looks at the risks they leave open: centralization, MEV and gaps in the bug bounty."
       url: https://paragraph.com/@parlantech/yo-protocols-unseen-dangers-why-code-audits-arent-enough
       date: Sep 2025
-    - title: "Merit Circle DAO: Asset Allocation and Yield Strategies"
-      summary: A proposal for how the DAO could allocate its assets and earn yield.
-      date: May 2023
-    - title: "Origin Protocol: Prime Tokenomics Upgrades"
-      summary: A proposal for improving Origin's tokenomics.
-      date: Jan 2023
     - title: NFTKey Volume Dynamics & Platform Fees Analysis
       summary: The top 0.1% of users traded half of the marketplace volume. An on-chain look at its reach, retention and revenue.
       url: https://x.com/bparlan/status/1598141873029537793
@@ -791,6 +785,26 @@ research:
       summary: "Where should $100,000 in liquidity rewards go? A comparison of STG trading on SushiSwap (Polygon) and PancakeSwap (BNB Chain)."
       url: https://medium.com/@bparlan/stargate-focused-dex-usage-comparison-a885369a1974
       date: Nov 2022
+    - title: "Origin Protocol: a Fundamental Report"
+      summary: "My rating of its products, tokens, team and governance for Prime Rating: 139 of 250 points. Votes were decided by three to five core developers."
+      url: https://bparlan.com/2022/06/06/origin-protocol-fundamental-report/
+      date: Jun 2022
+    - title: "Merit Circle: a Fundamental Report on a Gaming DAO"
+      summary: "My rating of its treasury, token and governance for Prime Rating: 167 of 230 points. Under 1.5% of token holders took part in votes."
+      url: https://bparlan.com/2022/04/27/merit-circle-fundamental-report/
+      date: Apr 2022
+    - title: "Independent Game Development: Price of Freedom"
+      summary: "My journal article. Are independent video games really independent, or a risk-free research department for the big companies?"
+      url: https://bparlan.com/2017/04/01/independent-game-development-price-of-freedom/
+      date: Apr 2017
+    - title: Game Pile of Shame in Perspective of Consumer Behavior
+      summary: "Why do we buy video games that we never play? A review of research on impulse buying, virtual possession and craft consumption."
+      url: https://bparlan.com/2017/01/20/game-pile-of-shame/
+      date: Jan 2017
+    - title: Critical Political Economy of the Game
+      summary: "Who owns the video game industry? A paper on production, distribution, independent developers, and players who work for free."
+      url: https://bparlan.com/2016/01/27/critical-political-economy-of-the-game/
+      date: Jan 2016
   # Talks and programmes, newest first.
   talksTitle: Talks and programmes
   talks:
@@ -1166,6 +1180,16 @@ blog:
       comments: Comments
       reply: Reply by email
       replySubject: About your post
+  # The box above a research paper. A post is a paper when it has a "paper" block. See docs/PLAYBOOK.md.
+  paper:
+    article: Journal article
+    report: Research report
+    course: University paper
+    doi: DOI
+    read: READ THE ARTICLE
+    pdf: PDF
+    cite: How to cite
+    copies: Also at
   # Shown for any address that does not exist.
   notFound:
     title: This page is not here

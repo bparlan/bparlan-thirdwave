@@ -76,3 +76,5 @@ All notable changes to this project will be documented in this file.
 - Renamed Darkwire to ownwire, rewrote its text, linked ownwire.app, and put it first on the building page
 - Explained Cloudflare's visit counter and bot check on the privacy page
 - Added safety headers to the web server rules: no guessing of file types, no framing by other sites
+- Added research papers to the blog: a box with the DOI and the citation, and the data that Google Scholar reads
+- Published five research papers in the blog, and corrected two entries on the research page that described them wrongly

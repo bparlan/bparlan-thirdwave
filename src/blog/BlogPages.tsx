@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, Moon, Play } from 'lucide-react';
-import { type Heading, listed, partsOf, type Post, postsIn, relatedTo, shownDate, type Tag, tagAddress, tagName, tagsOf, translationFor } from '../../content/blog';
+import { citationFor, doiLink, type Heading, listed, partsOf, type Post, postsIn, relatedTo, shownDate, type Tag, tagAddress, tagName, tagsOf, translationFor } from '../../content/blog';
 import { ConsentBox } from '../components/terminal/ConsentBanner';
 import { DEFAULT_COMFORT } from '../comfort';
 import { Footer } from '../components/terminal/Footer';
@@ -293,6 +293,28 @@ const IndexBar: React.FC<{ headings: Heading[]; label: string }> = ({ headings, 
   </details>
 );
 
+/** Above a research paper: what it is, its DOI, where to read it and how to cite it. */
+const PaperBox: React.FC<{ post: Post & { paper: NonNullable<Post['paper']> } }> = ({ post }) => {
+  const { kind, in: source, doi, url, pdf, copies } = post.paper;
+  const text = blog.paper;
+  const { before, link } = citationFor(about.name, site.url, post);
+  const outside = { target: '_blank', rel: 'noopener' };
+  return (
+    <section aria-label={text[kind]} lang="en" className="frame border border-neutral-800 bg-neutral-950 p-4 sm:p-6 space-y-3 text-sm text-neutral-200 break-words">
+      <p><strong className="text-white">{text[kind]}</strong>: {source}</p>
+      {doi && <p><strong className="text-white">{text.doi}</strong>: <a href={doiLink(doi)} className="text-link" {...outside}>{doiLink(doi)}</a></p>}
+      <p><strong className="text-white">{text.cite}</strong>: {before} <a href={link} className="text-link">{link}</a></p>
+      {copies && <p><strong className="text-white">{text.copies}</strong>: {copies.map((copy, i) => <React.Fragment key={copy.url}>{i > 0 && ', '}<a href={copy.url} className="text-link" {...outside}>{copy.label}</a></React.Fragment>)}</p>}
+      {(url || pdf) && (
+        <p className="flex flex-wrap gap-3 pt-1">
+          {url && <a href={url} className="accent-button" {...outside}>{text.read}</a>}
+          {pdf && <a href={pdf} className="accent-button" {...outside}>{text.pdf}</a>}
+        </p>
+      )}
+    </section>
+  );
+};
+
 export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[]; posts: Post[]; tags: Map<string, Tag> }> = ({ post, html, headings, posts, tags }) => {
   const showsIndex = headings.length >= HEADINGS_FOR_INDEX;
   // Inside a series, the next post is the next part.
@@ -319,6 +341,7 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
           {translation && <p className="text-sm"><a href={translation.address} lang={translation.lang} className="text-link">{text.otherLanguage}</a>{post.translationOf && ` ${text.translated.replace('{year}', shownDate(translation).slice(0, 4))}`}</p>}
         </header>
         {showsIndex && <IndexBar headings={headings} label={text.index} />}
+        {post.paper && <PaperBox post={{ ...post, paper: post.paper }} />}
         {section.note && <p className="text-xs text-neutral-400">{section.note[post.lang]}</p>}
         {parts && <SeriesBox post={post} parts={parts} />}
         {mayBeOutdated && <p className="text-sm text-neutral-300 border-l-2 pl-4" style={{ borderColor: accent.primary }}>{text.outdated.replace('{year}', post.date.slice(0, 4))}</p>}

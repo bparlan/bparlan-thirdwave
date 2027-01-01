@@ -11,6 +11,27 @@ import type { SiteContent } from './schema';
 const FOLDER = path.resolve('content/blog');
 const FILE_NAME = /^(\d{4})-(\d{2})-(\d{2})-([a-z0-9-]+)\.md$/;
 
+const link = z.string().regex(/^https:\/\/\S+$/, 'must be a full link starting with https://');
+
+/** For research: what kind of work it is, where it was published, and its permanent address (DOI). */
+const paper = z
+  .strictObject({
+    kind: z.enum(['article', 'report', 'course']),
+    /** The journal, the publisher of a report, or the course and university. */
+    in: z.string().min(1),
+    volume: z.number().optional(),
+    issue: z.number().optional(),
+    pages: z.string().regex(/^\d+(-\d+)?$/, 'must look like "57-69"').optional(),
+    issn: z.string().regex(/^\d{4}-\d{3}[\dX]$/, 'must look like "2147-9879"').optional(),
+    doi: z.string().regex(/^10\.\d{4,9}\/\S+$/, 'must look like 10.5281/zenodo.1234567, without https://doi.org/').optional(),
+    /** The page and the file of the published version. */
+    url: link.optional(),
+    pdf: link.optional(),
+    /** Other places that hold the same work. */
+    copies: z.array(z.strictObject({ label: z.string().min(1), url: link })).optional(),
+  })
+  .refine(({ kind, volume, issue, pages, issn }) => kind === 'article' || [volume, issue, pages, issn].every(value => value === undefined), 'volume, issue, pages and issn belong to a journal article');
+
 const frontmatter = z.strictObject({
   title: z.string().min(1),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -35,6 +56,7 @@ const frontmatter = z.strictObject({
   /** The id of a series in content/site.yaml. Its posts are ordered by date. */
   series: z.string().optional(),
   image: z.string().startsWith('/').optional(),
+  paper: paper.optional(),
   /** Earlier addresses of the post; they lead to it. */
   oldNames: z.array(z.string()).optional(),
 });
@@ -57,6 +79,18 @@ export type Section = SiteContent['blog']['sections'][number];
 
 /** The date to show and sort by. */
 export const shownDate = (post: Pick<Post, 'date' | 'written'>) => post.written ?? post.date;
+
+export const doiLink = (doi: string) => `https://doi.org/${doi}`;
+
+/** The reference to a paper in APA style. */
+export const citationFor = (author: string, siteUrl: string, post: Post & { paper: NonNullable<Post['paper']> }) => {
+  const [family, ...given] = author.split(' ').reverse();
+  const { kind, volume, issue, pages, doi, url } = post.paper;
+  const source =
+    kind === 'article' ? `${post.paper.in}${volume ? `, ${volume}` : ''}${issue ? `(${issue})` : ''}${pages ? `, ${pages.replace('-', '–')}` : ''}.` : `${post.paper.in}.`;
+  const initials = given.reverse().map(name => `${name[0]}.`).join(' ');
+  return { before: `${family}, ${initials} (${shownDate(post).slice(0, 4)}). ${post.title}. ${source}`, link: doi ? doiLink(doi) : (url ?? siteUrl + post.address) };
+};
 
 const withDrafts = () => process.env.BLOG_DRAFTS === '1';
 
@@ -239,6 +273,11 @@ export const postTextAddress = (post: Post) => `${post.address.slice(0, -1)}.md.
 /** The date in words an agent can trust: only the year when the rest is not certain. */
 const dateText = (post: Post, section: Section) => (section.yearOnly ? `${post.date.slice(0, 4)} (only the year is certain)` : shownDate(post));
 
+const paperFacts = (siteUrl: string, author: string, post: Post & { paper: NonNullable<Post['paper']> }) => {
+  const { before, link: address } = citationFor(author, siteUrl, post);
+  return [...(post.paper.doi ? [`DOI: ${doiLink(post.paper.doi)}`] : []), ...(post.paper.pdf ? [`Full text: ${post.paper.pdf}`] : []), `Cite as: ${before} ${address}`];
+};
+
 /** Plain-text copies of the posts and of the lists, for AI assistants and agents. */
 export const blogTextsFor = ({ site, blog, about }: SiteContent, posts: Post[]): Record<string, string> => {
   const shown = forMachines(posts);
@@ -267,6 +306,7 @@ export const blogTextsFor = ({ site, blog, about }: SiteContent, posts: Post[]):
           `Date: ${dateText(post, section)}`,
           `Language: ${post.lang}`,
           `Section: ${section.nameEn}`,
+          ...(post.paper ? paperFacts(site.url, about.name, { ...post, paper: post.paper }) : []),
           ...(section.note ? [`Note: ${section.note.en}`] : []),
           ...(other ? [`Other language: ${site.url}${postTextAddress(other)}`] : []),
         ];

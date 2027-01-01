@@ -168,6 +168,25 @@ describe('the blog', () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
+  test('a research paper shows its DOI, its citation and the data that Google Scholar reads', () => {
+    const post = {
+      ...posts[0],
+      title: 'A test paper',
+      date: '2017-04-01',
+      written: undefined,
+      paper: { kind: 'article' as const, in: 'A Journal', volume: 2, issue: 3, pages: '57-69', issn: '2147-9879', doi: '10.5281/zenodo.1234567' },
+    };
+    const page = blogPagesOf([post]).find(({ address }) => address === post.address)!;
+    const html = page.html();
+    expect(html).toContain('href="https://doi.org/10.5281/zenodo.1234567"');
+    expect(html).toContain('Parlan, B. (2017). A test paper. A Journal, 2(3), 57–69.');
+    const head = blogHeadFor(content, page);
+    expect(head).toContain('<meta name="citation_doi" content="10.5281/zenodo.1234567" />');
+    expect(head).toContain('<meta name="citation_journal_title" content="A Journal" />');
+    expect(head).toContain('"@type":"ScholarlyArticle"');
+    expect(blogHeadFor(content, blogPagesOf(posts).find(({ post }) => post && !post.paper)!)).not.toContain('citation_');
+  });
+
   test('sitemap, feed and text files cover the blog', () => {
     const sitemap = sitemapFor(content, pages);
     for (const post of forMachines(posts)) expect(sitemap).toContain(`${content.site.url}${post.address}</loc>`);

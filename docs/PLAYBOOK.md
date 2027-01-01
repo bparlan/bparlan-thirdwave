@@ -99,6 +99,27 @@ Optional fields:
 - `translationOf: the-name`: links a post and its translation, for readers and search engines.
 - `written: "2013-01"`: the real date, when the one in the address is wrong.
 
+#### Research Papers
+Add a `paper` block to a post, and the page shows a box with its DOI, its citation and its other copies. Google Scholar and reference managers read the same facts from the page.
+
+```yaml
+paper:
+  kind: article        # or report, course
+  in: "The journal, the publisher of a report, or the course and university"
+  volume: 2            # volume, issue, pages and issn: only for an article
+  issue: 2
+  pages: "57-69"
+  issn: "2147-9879"
+  doi: 10.5281/zenodo.1234567   # optional, without https://doi.org/
+  url: https://example.com/the-published-page   # optional
+  pdf: https://example.com/the-published.pdf    # optional
+  copies:              # optional
+    - label: Academia.edu
+      url: https://www.academia.edu/1/The_Paper
+```
+
+A DOI never changes. Write it only after the work is published there, and open `https://doi.org/` with it once. In the list of references, end a work with its DOI link where it has one.
+
 #### Blog Languages
 `/blog` is in English and shows English posts first. `/blog/turkce/` is the Turkish home. A post has one language and its own address. Write in the language the text wants, and translate only what deserves it. Each language has a feed: `/rss-en.xml` and `/rss-tr.xml`.
 
