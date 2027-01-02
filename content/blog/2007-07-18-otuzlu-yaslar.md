@@ -7,6 +7,7 @@ description: "annem haklıydı sevgilim en başından beri... sen kalbimi çalan
 categories: [blog, yazilarim]
 tags: ["edebiyat", "o", "otuzlu", "şiir", "tuzlu", "yaşlar"]
 oldNames: ["otuzlu-yaslar-2"]
+image: "/wp-content/uploads/2007/07/O__tuz__lu_Yas__lar____by_siyah-e1424077739375.jpg"
 ---
 
 annem haklıydı sevgilim en başından beri... *sen kalbimi çalan organ mafyası,

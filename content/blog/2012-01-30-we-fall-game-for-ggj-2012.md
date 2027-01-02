@@ -7,6 +7,7 @@ description: "I'm prodly presenting the \"We Fall\" game that developed in Globa
 categories: [english, portfolyo]
 tags: ["ggj", "global game jam", "oyun", "we fall"]
 oldNames: ["we-fall"]
+image: "/wp-content/uploads/2012/01/feature11.jpg"
 ---
 
 I'm prodly presenting the "We Fall" game that developed in Global Game Jam (GGJ) 2012 - Famagusta Eastern Mediterranean University JamSite by me and Aram Azhari.

@@ -9,6 +9,7 @@ description: "İnsanların 2016da (kısaca onaltı) yaşanılan bütün kötü o
 categories: [blog, blog/yillik]
 series: yillik
 tags: ["anı", "kayıt", "onaltı", "yaşam", "yıllık"]
+image: "/wp-content/uploads/2017/01/onalti-1.jpg"
 ---
 
 İnsanların 2016da (kısaca onaltı) yaşanılan bütün kötü olaylardan ötürü takvimin rakamlarına gücenmeleri, ve hatta "yeni yıl" olarak kutlama sırasında 2017ye dair iyi dilek dileme çılgınlıklarına facebook'da bir paylaşımım ile tepki göstermiştim:

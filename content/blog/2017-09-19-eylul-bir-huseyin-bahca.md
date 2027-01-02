@@ -7,6 +7,7 @@ section: portfolio
 description: "Adres Dergisi, 17.09.2017 Şair ve yazar dostum Hüseyin Bahca'nın yazdığı, tasarım ve dizgisi benim tarafımdan hazırlanan, Işık Kitabevi'nin bastığı Eylül Bir adlı şiir kitabı raflardaki yerini…"
 categories: [portfolyo/grafiktasarim]
 tags: ["eylül bir", "hüseyin bahca", "kitap", "şiir"]
+image: "/wp-content/uploads/2017/09/header.jpg"
 ---
 
 ![](/wp-content/uploads/2019/09/liste.jpg)

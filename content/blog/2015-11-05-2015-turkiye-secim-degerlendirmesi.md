@@ -6,6 +6,7 @@ section: essays
 description: "2015 Türkiye Seçim Değerlendirmesi"
 categories: [birey-toplum-yasam]
 tags: ["medya", "politika", "seçim", "sistem", "türkiye"]
+image: "/wp-content/uploads/2015/11/secim-2015.jpg"
 ---
 
 1 Kasım 2015 tarihinde gerçekleştirilen Türkiye Genel Seçimlerine ([1 Kasım Türkiye Genel Seçimleri - Wiki](https://tr.wikipedia.org/wiki/Kas%C4%B1m_2015_T%C3%BCrkiye_genel_se%C3%A7imleri)) dair düşülmesi gereken notlar mevcuttur. Öncelikle, seçimlerle ilgili resmî kaynaklardan açıklanan tek sonuç, %10 barajını aşan dört parti olduğu bilgisidir ([YSK Kararı](https://web.archive.org/web/20151106025755/http://www.ysk.gov.tr:80/ysk/docs/Kararlar/2015Pdf/2015-2193.pdf)), hangi partinin % kaç oy aldığına dair herhangi bir resmî ifade halen daha yoktur. Bu durum öncelikle “normal” değildir, neden bu seçimde resmî rakamlar için 10 gün bekleme gereği görülmüştür, öncelikle bu sorgulanmalıdır. Özellikle **“anket şirketlerinin hiç birisi doğru rakamlara yaklaşamadı”** şeklinde ifade edilen bir seçimin sonuçlarını biz nasıl medya şirketlerinin “doğru bildiği” şeklinde algılayabiliriz ki? Anti demokrat şartlar altında yapılan seçimin resmî olmayan sonuçlarını **“uygundur”** kabul etmeye neden bu kadar hevesli bir medyayı takip ediyoruz?

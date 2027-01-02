@@ -13,6 +13,7 @@ paper:
   copies:
     - label: Academia.edu
       url: https://www.academia.edu/29693706/Black_Mirror_Technology_Society_and_Media_Analysis_and_Review_of_Season_1
+image: "/media/papers/black-mirror-title.jpg"
 ---
 
 *I wrote this paper in June 2015, as a Ph.D. student at Eastern Mediterranean University. In January 2027 I edited the language with the help of an AI assistant, and corrected names and source details; the arguments are the same. It tells the whole story of each episode.*

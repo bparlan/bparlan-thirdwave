@@ -6,6 +6,7 @@ section: notes
 description: "Bu yazı, Witcher adlı bilgisayar oyunu tanıtımı için yayımlanan \"Unutulmayacak Bir Gece\" adlı videonun içeriğine / konusuna dair bir anlatıdır."
 categories: [blog/bilisim, blog/bilisim/oyunlar]
 tags: ["kederin ninnisi", "unutulmayacak bir gece", "wild hunt", "witcher"]
+image: "/wp-content/uploads/2017/01/2017-01-08-unutulmayacak-bir-gece.jpg"
 ---
 
 Bu yazı, Witcher adlı bilgisayar oyunu tanıtımı için yayımlanan *"Unutulmayacak Bir Gece"* adlı videonun konusuna dair yazdığım bir anlatıdır. Oyunu oynamayan (ve hatta oynayan) pek çok kişinin gözden kaçırması muhtemel hikayeyi öyküsel değeri sebebi ile açıklama ihtiyacı hissettim. Yazıyı okuduktan sonra seyredebilmeniz için video vs. aşağıda mevcuttur. **Witcher**, canavar avlaması için kiralanan kişilere verilen addır. Kişinin witcher okulunda zihinsel, fiziksel ve mistik rütel konularında kapsamlı eğitime tabi tutulması gereklidir. **Geralt**, oyun içerisinde kararlarına ve davranışlarına yön verdiğimiz ana karakterimiz, bir witcher'dır.

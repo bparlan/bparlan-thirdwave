@@ -7,6 +7,7 @@ section: library
 description: "Kırık cümleler atadım yâdıma..."
 categories: [tapinak]
 tags: ["bizuh", "hasret", "karanfil", "umay", "zemsiz"]
+image: "/wp-content/uploads/2011/11/BParlanThumbs.jpg"
 ---
 
 Kırık cümleler atadım yâdıma...

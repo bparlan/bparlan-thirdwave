@@ -7,6 +7,7 @@ description: "Sevgili, kendisine aşık olunmasını isteyen kadınlar birliği,
 categories: [birey-toplum-yasam]
 series: asik-olamayan-erkekler
 tags: ["aşk", "bildiri", "cinsiyet", "ilişki", "toplum"]
+image: "/wp-content/uploads/2016/01/AOEBBB.jpg"
 ---
 
 Sevgili, kendisine aşık olunmasını isteyen kadınlar birliği, bilgilerinize sunmak isteriz ki (her ne kadar hali hazırda yüzyıllardır bilip de, bunun getirdiği farkındalık acısına katlanmak istemediğiniz için, bilmemezlikten geldiğiniz konusunda ciddi şüphelerimiz olsa da), şimdiye kadar yaşanılan yanlış anlaşılmalar ve hatta anlaşılamamalar sebebi yüzünden biz erkekler, kesin bir şekilde ifade etmek durumunda kaldık:

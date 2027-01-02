@@ -5,6 +5,7 @@ lang: en
 section: portfolio
 description: "My first training for Kinetic Typography. Soundbooth, Illustrator, After Effects, Virtual Dub used. Credits: Speech by Terrence McKenna - Your Mission Music by Rob Dougan - Clubbed to Death…"
 categories: [video-2]
+image: "/wp-content/uploads/2010/03/2010-03-01-Our-Mission.avi_000033533.jpg"
 ---
 
 https://vimeo.com/9831066

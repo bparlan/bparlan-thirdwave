@@ -6,6 +6,7 @@ section: essays
 description: "Olimpiyat geleneğinde atletler kıyafet giymezler, çıplak bir şekilde yarışırlardı. Zira o zamanlar atletlerin bedeni \"kusursuzluk\" sembolü olduğu için..."
 categories: [birey-toplum-yasam]
 tags: ["beden", "cinsiyet", "eleştirel", "kıyafet", "sistem"]
+image: "/wp-content/uploads/2015/11/AkilBedenKiyafet.jpg"
 ---
 
 Milattan önce 776 yılında Antik Yunan topraklarında düzenlenerek başlayan ve bugün bütün dünyaya hitab eden 2700 yıllık olimpiyat geleneğinde atletler kıyafet giymezler, çıplak bir şekilde yarışırlardı. Zira o zamanlar atletlerin bedeni **"kusursuzluk"** sembolü olduğu için her hangi bir kumaş parçası ile kapatılması gereksiz bir durumdu. Günümüzde bütün günahların ve utançların insana "bir yaprak ile" aşılanmaya başladığını düşündüğümden dolayı ne zaman çıplak bir şekilde yaşamlarını sürdüren insanların fotoğraflarını görsem içim gider. Zira insan beyni nasıl bir sistemde nasıl bir manipülasyona uğramaktadır ki, her bir insan doğadaki istisnasız bütün canlılar gibi çırıl çıplak doğmakta, ama çıplaklık "aykırı" ve hatta "yasak" & "ayıp", kıyafetler ise "doğal" algılanmaktadır.

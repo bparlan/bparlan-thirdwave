@@ -6,6 +6,7 @@ section: essays
 description: "Tanrı neden Ateistleri yarattı? sorusuna din/inanç temelli yazılar içerisinde, ilk defa \"ateist düşünce sistemini doğru aktaran\" bir metin."
 categories: [birey-toplum-yasam]
 tags: ["ateist", "ateizm", "din", "inanç", "tanrı"]
+image: "/wp-content/uploads/2016/11/Tanri-Neden-Ateistleri-Yaratti.jpg"
 ---
 
 "Tanrı neden Ateistleri yarattı?" sorusuna din / inanç temelli yazılar içerisinde, Ateist olarak hayatımda ilk defa "ateizmin düşünce sistemini doğru aktaran" bir metin okudum. Lütfen dikkat ediniz,  burada sözünü ettiğim önem, "pozitif" bir ateizm sergilemesi değil, bir ateistin nasıl düşündüğünü çarpıtmadan aktarmasıdır. 18. yüzyıl Doğu Avrupa'sında oluşmaya başlayan [Hasidik Yahudi](https://en.wikipedia.org/wiki/Hasidism) inancının yazılı ve sözlü öğretilerini kaleme alan Yahudi filozofu [Martin Buber](https://en.wikipedia.org/wiki/Martin_Buber)'in "Hasidim Öyküler" şeklinde çevirebileceğimiz "[Tales of the Hasidim](https://en.wikipedia.org/wiki/Tales_of_the_Hasidim)" adlı kitabında geçiyor bu öykü. "Geç Dönem Ustaları" (The Later Masters) adlı 2. cildinde yer alan "Tanrı neden Ateistleri yarattı?" adlı öykünün Türkçe metnini bulamadığım için kendim çevirip burada konu ile ilgilenen insanlar ile paylaşmak istedim.

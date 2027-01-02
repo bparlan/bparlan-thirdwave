@@ -6,6 +6,7 @@ section: notes
 description: "This note is about my personal observation of CS:GO (Counter Strike: Global Offensive) and its\"win condition dynamics which may affect behavioral psychology"
 categories: [english, blog/bilisim/oyunlar]
 tags: ["behavioral", "bomb explosion", "cs:go", "game studies", "psychology"]
+image: "/wp-content/uploads/2016/06/csgo.jpg"
 ---
 
 This note is about my personal observation of CS:GO (Counter Strike: Global Offensive) and it's "win condition" dynamics which may affect behavioral psychology of player. Look at the most played online games on earth, we know it with numbers actually, for example DOTA2 is having +820.000 players online and CS:GO +320.000 players playing the game at the moment that I write this small note. If we consider a little bit critically, second most played game online at this moment, is a real time killing simulator, endless repeatation of rounds within war.

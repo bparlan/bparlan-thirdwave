@@ -6,6 +6,7 @@ section: essays
 description: "Evet vicdanınızın bile sömürüldüğü ve bu sömürünün bile sistematiksel olarak planlandığı bir dünyada yaşamaktayız. Hemen açıklayalım: Plastik - pet şişe..."
 categories: [blog, birey-toplum-yasam]
 tags: ["dayanışma", "gerçek", "hukuk", "kola", "sistem"]
+image: "/wp-content/uploads/2015/07/mavikapak-cocacola.jpg"
 ---
 
 Evet vicdanınızın bile sömürüldüğü ve bu sömürünün bile sistematiksel olarak planlandığı bir dünyada yaşamaktayız. Hemen açıklayalım: Plastik - pet şişe üreten şirketlerin, ürettikleri şişeleri toplamak ve geri dönüştürmek zorunlulukları var. Bu şişe toplamak zahmetli bir durum olunca, politikacılar güzel bir yasa tasarısı ile "kapağı gösteren şişeyi topladığını kanıtlamış olur" şeklinde bir düzenleme getirdiler.

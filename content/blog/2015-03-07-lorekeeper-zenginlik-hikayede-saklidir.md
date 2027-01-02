@@ -6,6 +6,7 @@ section: notes
 description: "LoreKeeper.net - siteyi tanıtmak çok basit, bilgisayar oyunlarının \"hikaye\" bazında olay örgüleri anlatılıyor... Çünkü zenginlik hikayede saklıdır."
 categories: [blog/teknolog]
 tags: ["hikaye", "lorekeeper", "öykü", "oyun", "site"]
+image: "/wp-content/uploads/2015/03/lorekeeper-banner.jpg"
 ---
 
 [LoreKeeper.net](http://lorekeeper.net/) adında bir web sitesi açılmış, siteyi tanıtmak çok basit, bilgisayar oyunlarının "konu" - "hikaye" bazında olay örgüleri anlatılıyor, kâh masalsı, kâh anı gibi... Ancak bazılarınızın bildiği gibi, konu hikâye olunca, hakkında biraz daha konuşmak gerekir... Çünkü zenginlik hikayede saklıdır.

@@ -7,6 +7,7 @@ section: library
 description: "Yarın Çok Geç Olabilir Sevgilim"
 categories: [tapinak]
 tags: ["edebiyat", "sevgilim", "şiir", "uğur özakıncı", "yarın çok geç olabilir"]
+image: "/wp-content/uploads/2011/11/BParlanThumbs2.jpg"
 ---
 
 **1

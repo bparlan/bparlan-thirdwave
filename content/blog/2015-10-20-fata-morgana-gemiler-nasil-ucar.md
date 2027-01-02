@@ -6,6 +6,7 @@ section: essays
 description: "Fata Morgana - Gemiler Nasıl Uçar?"
 categories: [blog, birey-toplum-yasam]
 tags: ["algı", "beyin", "bilim", "fata morgana", "yanılgı"]
+image: "/wp-content/uploads/2015/10/fata-morgana-gemiler-nasil-ucar.jpg"
 ---
 
 ### Tarih

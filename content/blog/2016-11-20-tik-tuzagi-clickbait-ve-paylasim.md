@@ -6,6 +6,7 @@ section: essays
 description: "İnternette \"yalan haber kirliliği\" söz konusu. Bu yalan / aldatıcı içerikli paylaşımlara Tık Tuzağı (Clickbait) denmektedir."
 categories: [birey-toplum-yasam, blog/bilisim, blog/bilisim/genel]
 tags: ["click bait", "insan", "internet", "politik ekonomi", "tık tuzağı"]
+image: "/wp-content/uploads/2016/11/Tik-Tuzagi.png"
 ---
 
 Genel olarak İnternet'in başlangıcından beri, ancak son zamanlarda sosyal medya'nın ekonomik gelir kapısı olması sebebi ile daha sık bir şekilde beni rahatsız eden bir "yalan haber kirliliği" söz konusu. Bu yalan / aldatıcı içerikli paylaşımlara Tık Tuzağı (Clickbait) denmektedir. Aslında bu kirlilik sebepsiz değil, zira internetteki her türlü "içerik" paylaşılıp tıklandıkça "para getirdiği" için, doğrusu yanlışı sorgulanmadan her türlü içerik düzenli aralıklarla çıkmaya devam etti, ve edecek. Unutmayınız, internetteki her "tıkınız" para etmekte. Bu yazıdan aklınızda kalması gereken en temel bilgi budur.

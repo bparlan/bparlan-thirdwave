@@ -6,6 +6,7 @@ section: essays
 description: "4600 intihar bombası saldırısını incelemek, chicago güvenlik ve terörizm projesi'ni kuran profesör robert pape adlı abimizin yapmış olduğu girişimdir."
 categories: [birey-toplum-yasam]
 tags: ["asker", "ideoloji", "intihar", "militarizm", "terör"]
+image: "/wp-content/uploads/2016/11/4600-intihar-bombasi-saldirisi.jpg"
 ---
 
 4600 intihar bombası saldırısını incelemek Chicago Üniversitesinde, Chicago Güvenlik ve Terörizm Projesi'ni kuran profesör [Robert Pape](https://en.wikipedia.org/wiki/Robert_Pape) adlı politik bilim insanının yapmış olduğu girişimdir. 1980'den 2016'ya kadar dünyada gerçekleşmiş 4600 intihar bombası saldırısını alıp araştırıyor ve tek tek inceliyor. Sonuç olarak diyor ki: *"intihar bombası saldırılarının %95'inin ortak noktası din değildir, 'askeri müdahaleye tepki olarak yapılmış stratejik hareket' olmalarıdır."* Bu ifadenin her iki bölümü de çok önemlidir, zira tarih boyu olduğu gibi günümüzde de savaşlarda "kazanan" tek taraf "silah üreticileri" olmuştur. İnsanlar ise hiç bir "savaş" konseptinde bu şirketlere dair haberler duymazlar. Bu araştırma sonucu söylenen cümlenin ilk kısmı, Din'in suçlu algılanması için sarf edilen çabanın göstergesidir. İkinci kısmı ise Din'i alet edip güdümleyenlere dairdir... Benim için önemli olan ise, bu gerçeği görmek ve hakkında konuşabilmek için bir dine inanmaya gerek yoktur.

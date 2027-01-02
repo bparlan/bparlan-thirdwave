@@ -7,6 +7,7 @@ description: "I'm keeping and organizing my notes about recent news of communica
 categories: [english, birey-toplum-yasam, blog/bilisim/oyunlar]
 tags: ["communication", "economy", "game", "industry", "ludology"]
 oldNames: ["communication-and-game-studies"]
+image: "/wp-content/uploads/2016/01/GameStudies.jpg"
 ---
 
 I'm keeping and organizing my notes about recent news of communication and game studies area which may be furtherly researched within academic aspect in order to express the need of scientifical (psychological - sociological - economical - political) understanding.

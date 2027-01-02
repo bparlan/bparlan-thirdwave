@@ -6,6 +6,7 @@ section: essays
 description: "Demokrasi adı altında yaşanan monarşiye dair tartışmaların yaşandığı şu günlerde, gündeme getirmek istediğim bir kelime, bir politik sistem: Noocracy."
 categories: [birey-toplum-yasam]
 tags: ["bilinç", "demokrasi", "noocracy", "politik sistem", "toplum"]
+image: "/wp-content/uploads/2017/01/2017-01-10-noocracy.jpg"
 ---
 
 *Demokrasi adı altında dayatılan monarşiye dair tartışmaların yaşandığı şu günlerde, "kahrolsun bazı şeyler" şeklinde düşünüyorum. Bu sebeple gündeme getirmek istediğim bir kelime, bir politik sistem var: Noocracy.*

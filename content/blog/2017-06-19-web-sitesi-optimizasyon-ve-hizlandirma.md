@@ -6,6 +6,7 @@ section: notes
 description: "Google ve insanların en büyük ortak noktası, hızlı açılan websitelerini sevmeleridir. Başarılı optimizasyon bu yüzden çok önemlidir."
 categories: [blog/bilgimerkezi, blog/bilisim]
 tags: ["hızlandırma", "optimizasyon", "rapor", "test", "website"]
+image: "/wp-content/uploads/2017/06/website-optimizasyon.jpg"
 ---
 
 Google ve insanların en büyük ortak noktası, hızlı açılan websitelerini sevmeleridir. Başarılı optimizasyon bu yüzden çok önemlidir. İster wordpress, joomla, drupal vb. CMS (content management system) kullanıyor olun, isterseniz kendi sitenizi baştan sonra kendiniz yazmış olun, sayfanızın yüklenme hızı bütünüyle sitenize yaptığınız optimizasyon ile ilgilidir. Bu yazıda dört temel optimizasyon testini tanıtmanın yanında, nice zamandır notlarını düştüğüm daha pek çok optimizasyon ile ilgili yöntem ve aracın da tanıtımlarını yaptım. Öncelikle mahşerin dört atlısı olarak adlandırabileceğimiz dört önemli optimizasyon test sistemini tanıtmak ile başlayalım: Pingdom, GTmetrix, Varvy ve Google PageSpeed.

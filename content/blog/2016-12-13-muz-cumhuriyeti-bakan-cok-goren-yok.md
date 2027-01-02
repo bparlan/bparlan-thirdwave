@@ -6,6 +6,7 @@ section: essays
 description: "Muz Cumhuriyeti, kendi olay kurgularımı yazıp düşünce yetimi geliştirme çabamın sonucu uydurduğum hayali bir yerdir. Kanada hükümetini ve bakan listesini..."
 categories: [birey-toplum-yasam]
 tags: ["bakan", "devlet", "halk", "kabine", "muz cumhuriyeti", "yasa"]
+image: "/wp-content/uploads/2016/12/muz-cumhuriyeti.jpg"
 ---
 
 *Muz Cumhuriyeti, kendi olay kurgularımı yazıp düşünce yetimi geliştirme çabamın sonucu uydurduğum hayali bir yerdir. Bu yazı Kanada hükümetini ve bakan listesini örneklemekte ve Muz Cumhuriyetine dair saptamalar / çözümlemeler üretmektedir. Dünya üzerindeki hiç bir legal / illegal devleti hedef almamaktadır. Benzerlikler tamamen rastlantısaldır.*

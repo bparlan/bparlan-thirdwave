@@ -13,6 +13,7 @@ paper:
   copies:
     - label: Academia.edu
       url: https://www.academia.edu/29693607/Movie_Analysis_Wild_Tales_2014_
+image: "/media/papers/wild-tales-pasternak.jpg"
 ---
 
 *I wrote this paper in May 2015, as a Ph.D. student at Eastern Mediterranean University. In January 2027 I edited the language with the help of an AI assistant, and corrected a few details; the arguments are the same. It tells the whole story of the film.*

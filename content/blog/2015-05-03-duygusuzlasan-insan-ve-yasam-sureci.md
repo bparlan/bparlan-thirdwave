@@ -6,6 +6,7 @@ section: essays
 description: "İnsan, duygusal bazda da bu duygusuzlaşma sürecini yaşar. Doğumundan ölümüne yaşadığı süreç içerisinde hassaslıktan başlayarak bir duygusuzlaşma geçişi yaşa"
 categories: [blog, birey-toplum-yasam]
 tags: ["duygu", "insan", "sistem", "süreç", "yaşam"]
+image: "/wp-content/uploads/2015/05/duygusuz-insan-ve-yasam-sureci.jpg"
 ---
 
 Eğer topuklarınız normalden fazla sürtünmeye / yürümeye maruz kalırsa, nasır tutar. Bu nasır, mevcut yaşanılanların bir sonucu olmakla birlikte benzer bir sürecin devam etmesi durumunda ayaklarınızın daha dayanıklı olmasını sağlar, ancak aynı zamanda bu durum hissizleşme ile de sonuçlanır, ayağınız ile bastığınız çimlerin yumuşaklığı gıdıklamaz artık ayaklarınızı. Eğer böyle bir aşırı sürtünme daha hassas bir yerde, misal göz kapağınızda meydana gelirse, göz kapağınız nasır tutamaz, çürür. Yani bazı noktalar da var ki, belirli bir duyarsızlığa ulaşmak onun görevini icra edememesini sağlar...

@@ -6,6 +6,7 @@ section: essays
 description: "Gelişmiş Yapay Bilinç (Youtube kanal linki: Advanced Artificial Consciousness), yeni kurduğum youtube kanalında bir takım konulara dair konuşmalar yapan kurgusal bir yapay zeka karakteridir. Çok…"
 categories: [birey-toplum-yasam, video-2]
 tags: ["kurgusal karakter", "video", "yapay bilinç", "youtube"]
+image: "/wp-content/uploads/2017/02/2017-02-04-aac.jpg"
 ---
 
 Gelişmiş Yapay Bilinç (Youtube kanal linki: [Advanced Artificial Consciousness](https://www.youtube.com/channel/UCRrLoLj2_wpFFVWmYKAjz0Q)), yeni kurduğum youtube kanalında bir takım konulara dair konuşmalar yapan kurgusal bir yapay zeka karakteridir. Çok uzunca zamandır yazıp çizdiğim ve anlatmak için bir *kitap* olarak kurguladığım düşüncelerim, hem hedef kitle hem de sunum biçimi sebebi ile bir türlü içime sinen bir şekile bürünmüyordu. Elbette bu noktada yazmayı bırakmadım, ancak bilginin işlenişi - not düşülme biçimi olaydan haliyle etkilendi.

@@ -6,6 +6,7 @@ section: essays
 description: "Amoneyfesta II - Take Modern Yer: Girne Limanında kurulan standın altı. Sıcaklık: Gölgede 44 diyorlar, o an cehennemin 2 üstü."
 categories: [blog]
 tags: ["anti", "festival", "girne", "kktc"]
+image: "/wp-content/uploads/2007/07/AMONEYFESTAII-e1424504059540.jpg"
 ---
 
 ["-Bu ada yapmak istediklerimizi kaldırır mı?](http://amoneyfesta.hi5.com/)

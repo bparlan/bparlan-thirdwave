@@ -7,6 +7,7 @@ description: "Gemişte Aşık Olamayan Erkekler Başkanlığı olarak yaptığı
 categories: [birey-toplum-yasam]
 series: asik-olamayan-erkekler
 tags: ["aşk", "bildiri", "cinsiyet", "ilişki", "toplum"]
+image: "/wp-content/uploads/2016/02/AOEBBB2.jpg"
 ---
 
 Gemişte *Aşık Olamayan Erkekler Başkanlığı* olarak yaptığımız [Basın Bildirisi](/2016/02/02/asik-olamayan-erkekler-baskanligindan-basin-bildirisi/)nin akabinde elimize ve kulağımıza ulaşan pek çok farklı dişisel yorum neticesi, bizi kâh tebessüm ile gülümsetmiş, kâh tedirgin bir hüzne boğmuştur.

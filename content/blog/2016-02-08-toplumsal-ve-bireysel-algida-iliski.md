@@ -6,6 +6,7 @@ section: essays
 description: "\"Sağlıklı ilişki, iki bağımsız bireyin, birbirlerinin olabilecek en iyi hallerine ulaşmalarına yardımcı olmaları üzerine anlaşmaları durumudur.\" ~Anonim"
 categories: [birey-toplum-yasam]
 tags: ["algı", "bağ", "birey", "ilişki", "toplum", "yaşam"]
+image: "/wp-content/uploads/2016/02/iliski.jpg"
 ---
 
 > "Sağlıklı ilişki, iki bağımsız bireyin, birbirlerinin olabilecek en iyi hallerine ulaşmalarına yardımcı olmaları üzerine anlaşmaları durumudur." ~Anonim

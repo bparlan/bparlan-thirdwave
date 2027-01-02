@@ -7,6 +7,7 @@ section: essays
 description: "Buldum ve evlendim o tektaş yüzük istemeyen kadın ile. Tektaş öte dursun, gelinliğini arkadaşından ödünç aldı, düğün günü saçına kendisi fön çekti..."
 categories: [birey-toplum-yasam]
 tags: ["holodomor", "kapitalizm", "reklam", "tektaş", "yapay kıtlık"]
+image: "/wp-content/uploads/2017/01/tektas.jpg"
 ---
 
 Buldum ve evlendim o tektaş yüzük istemeyen kadın ile. Tektaş öte dursun, gelinliğini arkadaşından ödünç aldı, düğün günü saçına kendisi fön çekti ve yeter dedi (yetti de), makyajını kendisi yaptı, bir tek siyah eldiven istedi ekstradan, onu da 15 tl'ye aldık çarşıdan. Bütün bunlara para harcamayı saçmalığın dibi olarak görme yetisi, sosyologluğundan ve zihinsel kapasitesinin muhteşemliğinden geliyor. Soracaksınız "madem öyle neden düğün yaptınız hiç yapmayaydınız", biz de öyle diyorduk, ama işte bir anne ricasıdır ki kırmayalım dedik... Masrafsız ve içtenlice bir güzellikle atlattık o olayları.

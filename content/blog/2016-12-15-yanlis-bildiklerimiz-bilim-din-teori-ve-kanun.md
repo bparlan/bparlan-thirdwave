@@ -6,6 +6,7 @@ section: essays
 description: "Gözlemlediğim kadarı ile toplumun 'inde yanlış bilinen bilim ve din temelli birkaç konu defalarca insanların akıllarının karışmasına, ve yanlış..."
 categories: [birey-toplum-yasam]
 tags: ["bilim", "din", "fenomen", "inanç", "kanun", "teori"]
+image: "/wp-content/uploads/2016/12/Yanlis-Bildiklerimiz.jpg"
 ---
 
 Gözlemlediğim kadarı ile toplumun %95'inde *"yanlış"* bilinen bilim ve din temelli birkaç konu defalarca insanların akıllarının karışmasına, ve yanlış düşünmelerine sebep olmaktadır. Lisede 3-4 yıl boyunca bir türlü doğru anlatılamayan bu konuları 15 dakikalık bir metinde düzeltmeyi amaçlamaktayım. Ali Can arkadaşımın aşağıdaki iki cümlelik paylaşımı, sözünü ettiğim iki farklı ve genellikle hatalı algılanan konuya dikkat çekmiş. Önce cümleyi sizlerle paylaşıp, akabinde bu cümledeki kritik düşünce yapısından yola çıkarak ne zamandır açıklığa kavuşturmayı düşündüğüm konulara değineceğim.

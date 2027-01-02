@@ -6,6 +6,7 @@ section: library
 description: "Avukat Yarkın Özbalcı'nın (tabiri caiz ise Bilal'e anlatır gibi) anlattığı İç Güvenlik Yasa Tasarısı konusuna dair yazısı, sadece bu konu ile değil..."
 categories: [tapinak]
 tags: ["avukat", "iç güvenlik", "tasarı", "yarkın özbalcı", "yasa"]
+image: "/wp-content/uploads/2015/02/icguvenlik.jpg"
 ---
 
 > Avukat Yarkın Özbalcı'nın (tabiri caiz ise Bilal'e anlatır gibi) anlattığı İç Güvenlik Yasa Tasarısı konusuna dair yazısı, sadece bu konu ile değil, günümüz Devlet yapısında Hukuk nasıl işliyor anlayabilmek için her vatandaşın okuması, bir insanlık gerekliliğidir... Orjinal yazıyı birebir yayımlıyorum.

@@ -6,6 +6,7 @@ section: essays
 description: "BetaGoogle.com adresinde bulunan Google taklidi sistem aslında kahin kılığına girmiş bir farkındalık kampanyasını kritik düşünce ile inceleyelim."
 categories: [blog/teknolog, birey-toplum-yasam]
 tags: ["düşünce", "eleştirel", "google", "kahin", "kritik"]
+image: "/wp-content/uploads/2015/11/Google-Kahin.jpg"
 ---
 
 BetaGoogle.com adresinde bulunan Google taklidi sistem aslında kahin kılığına girmiş bir farkındalık kampanyasını kritik düşünce ile inceleyelim. Siteye girdiğiniz zaman geleceğiniz ile ilgili ona soru sormanızı istiyor. Sorduğunuz soru çerçevesinde *Predict my future (Geleceğimi tahmin et)* düğmesine basarak aramalar yapıp, geleceğinize dair sorunuzun en olası cevabını göstereceğini ifade ediyor.

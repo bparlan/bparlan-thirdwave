@@ -8,6 +8,7 @@ description: "Neyin feryadı ile başlar Mesnevi'sine Mevlana, doğduğu toprakl
 categories: [tapinak]
 tags: ["edebiyat", "hayat", "insan", "mercan dede", "seyahatname"]
 oldNames: ["seyahatname"]
+image: "/wp-content/uploads/2011/11/mercan-dede-seyahatname.jpg"
 ---
 
 Neyin feryadı ile başlar Mesnevi'sine Mevlana, doğduğu topraklardan kopuşunu, hayat dediğimiz bize ayrılan zaman dilimindeki seyahatini, bir diyardan diğerine, bir sevdadan başka sevdalara gidişini anlatır ney'in.

@@ -6,6 +6,7 @@ section: essays
 description: "Abraham Lincoln, Hames A. Garfield, William McKinley ve John F. Kennedy. Bu insanların hepsi Amerika Birleşik Devletleri - Devlet Başkanlığı görevindeyken suikast sonucu öldürüldüler. Ortak…"
 categories: [birey-toplum-yasam]
 tags: ["düşün", "hayat", "hisset", "insan", "oku"]
+image: "/wp-content/uploads/2016/05/oku-dusun-hisset.jpg"
 ---
 
 Abraham Lincoln, Hames A. Garfield, William McKinley ve John F. Kennedy. Bu insanların hepsi Amerika Birleşik Devletleri - Devlet Başkanlığı görevindeyken suikast sonucu öldürüldüler. Ortak noktaları, bir şeyleri değiştirme çabası olan, özellikle "The Federal Reserve Act" adlı bankacılık yasa ve kurallarının değişimine - uygulamalarına karşı tutumlarının hemen sonrasında öldürülmek söz konusu iken, "katil kim?" diyerek bireylere ceza vermek, öte yandan bu yasalara göz yuman diğer devlet başkanlarının ise halen daha devletleri "daha medeni bir noktaya" taşıyabileceklerine inanarak demokratik seçimler ve seçim kampanyaları sürdürmek, geçmişin "kölelik" sisteminin günümüz bankacılık sektörü sayesinde modernize edilmesi gerçeği ile birleştiğinde çok basit ve acı bir tablo ortaya çıkmaktadır.

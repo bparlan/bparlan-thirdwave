@@ -6,6 +6,7 @@ section: notes
 description: "Bu yazı, Shadowrun Hong Kong adlı oyunda gözlemlediğim inanç harmonisi hakkında kendimce gelecekte hatırlamak istediğim hoş bir anının kaydıdır."
 categories: [blog/bilisim, blog/bilisim/oyunlar]
 tags: ["din", "harmoni", "inanç", "kültür", "oyun", "shadowrun"]
+image: "/wp-content/uploads/2016/12/inanc-harmonisi-shadowrun-hong-kong.jpg"
 ---
 
 Shadowrun aslen orjinali masaüstü olan, yani kağıt kalem ile oynanan cyberpunk / post-apocalypse öğeleri içeren bir rol yapma oyunu evrenidir. Bu yazı, [Shadowrun Hong Kong](https://store.steampowered.com/app/346940/) adlı oyunda gözlemlediğim inanç harmonisi hakkında kendimce gelecekte hatırlamak istediğim hoş bir anının kaydıdır.

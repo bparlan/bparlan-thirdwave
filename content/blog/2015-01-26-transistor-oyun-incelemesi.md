@@ -6,6 +6,7 @@ section: notes
 description: "Super Giant Games tarafından yapılan Transistor adlı oyunun incelemesi. Grafik, Müzik ve Hikaye anlatımı olarak muazzam bir sanat eseri..."
 categories: [blog/teknolog, blog/bilisim/oyunlar]
 tags: ["inceleme", "indie", "oyun", "super giant games", "transistor"]
+image: "/wp-content/uploads/2015/01/Transistor_20140521233531-e1424504739293.jpeg"
 ---
 
 [Super Giant Games](https://www.supergiantgames.com/)'in yaptığı [Bastion](https://www.supergiantgames.com/games/bastion/) adlı oyundan sonra, [Transistor](https://www.supergiantgames.com/games/transistor/)'u oynamak bir farz olmuştu. Bulduğum ilk fırsatta başına oturup tek uyku molalı 2 oturum süresinde, toplamda 12 saatte Transistor'u bitirdim. Sonrasında da hatırı sayılır miktarda tekrarını oynayıp iyice inceleme yaptım, ve dedim ki, buna oyun demek akılı peynir ekmekle yemektir, ve ayrıca bunun hakkında mutlaka bir şeyler yazılıp çizilmelidir.

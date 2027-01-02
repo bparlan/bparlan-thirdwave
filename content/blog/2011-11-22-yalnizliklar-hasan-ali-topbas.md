@@ -8,6 +8,7 @@ description: "\"ben ninemi yalnızlık sanmıştım bir keresinde. o yıllarda s
 categories: [tapinak]
 tags: ["edebiyat", "hasan ali topbaş", "şiir", "uçurum", "yalnızlıklar"]
 oldNames: ["yalnizliklar"]
+image: "/wp-content/uploads/2011/11/Yalnizliklar-Hasan-Ali-Topbas.jpg"
 ---
 
 "ben ninemi yalnızlık sanmıştım bir keresinde.

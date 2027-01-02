@@ -84,5 +84,6 @@ All notable changes to this project will be documented in this file.
 - Published the Black Mirror paper from 2015, with its language edited, and added it to the research page
 - Published the film analyses of Wild Tales and Blade Runner from 2015, with their language edited
 - Brought back 115 pictures of old posts in their first positions, and the figures of four papers; pictures can now have a caption or form a gallery
+- Brought back the cover pictures of 56 old posts: own designs, and stills of the films and games they write about
 - Showed a date on every row of the archive
 - Added a share button under the title of each public post, and moved sharing, replying and comments above the newsletter box

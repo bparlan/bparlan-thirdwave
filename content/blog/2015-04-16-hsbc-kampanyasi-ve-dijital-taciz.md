@@ -6,6 +6,7 @@ section: notes
 description: "HSBC'nin SMS, email ve telefon aracılığı ile reklam yapma izni almak için yaptığı kampanyayı günümüzde Dijital Taciz olarak tanımlamak doğru mudur?"
 categories: [blog, blog/teknolog]
 tags: ["Banka", "dijital", "HSBC", "kampanya", "taciz"]
+image: "/wp-content/uploads/2015/04/dijital_taciz.jpg"
 ---
 
 HSBC'nin *SMS, email ve telefon aracılığı ile reklam yapma izni almak için* yaptığı kampanyayı günümüzde **Dijital Taciz** olarak tanımlamak doğru mudur? Hiç bir kurum veya kuruluşa saygısızlık etmeden, ismini kötülemeden bu konuyu incelemek istiyorum.

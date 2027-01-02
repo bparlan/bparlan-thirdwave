@@ -6,6 +6,7 @@ section: essays
 description: "Hüseyin Cengiz’in yazdığı ve Destek Yayınları tarafından yayımlanan “Ve Sonra Yol Bitti” kitapta bulunan zoofili içerikli anlatım sebebi ile sosyal linç"
 categories: [birey-toplum-yasam]
 tags: ["edebiyat", "hüseyin cengiz", "lanetleme ayini", "sansür", "sosyal linç", "ve sonra yol bitti", "zoofili"]
+image: "/wp-content/uploads/2017/02/2017-02-09-sosyal-linc.jpg"
 ---
 
 Hüseyin Cengiz’in yazdığı ve [Destek Yayınları](https://www.facebook.com/DestekYayinevi/) tarafından yayımlanan “Ve Sonra Yol Bitti” adlı kitapta bulunan zoofili içerikli anlatım sebebi ile kitabın toplatılmasını talep eden sosyal linç durumuna dair kişisel düşüncemi ifade etmek istiyorum. Kitabın söz konusu paragrafının fotoğrafı çekilerek sosyal medyada dalga dalga paylaşılan bir içerik haline sokulmuştur. İnsanlar ise bu görseli lanet temelli dileklerini ekleyerek paylaşmış, bunu yapmanın rahatlatmadığı kişiler yayınevinin facebook sayfasına girip dava açılsa kazanılacak raddede hakaretlerle "düşüncelerini ifade etmişler".

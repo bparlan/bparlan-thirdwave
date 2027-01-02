@@ -7,6 +7,7 @@ description: "Ücretsiz, açık kaynak kodlu Blender adlı şeytan icadı 3 Boyu
 categories: [blog/teknolog]
 tags: ["blender", "ücretsiz"]
 oldNames: ["blender"]
+image: "/wp-content/uploads/2012/06/t3_b-e1424095594412.jpg"
 ---
 
 Ücretsiz, açık kaynak kodlu [Blender](https://web.archive.org/web/20120629164611/http://www.blender.org/) adlı şeytan icadı 3 Boyutlu animasyon program, vakti zamanının 100.000€'ya satışa çıkan, 2002 yılında ise pek çok kullanıcının bir araya gelip "ortak satın aldığı" ve akabinde kaynak kodlarını ücretsiz olarak piyasaya sürdüğü, bu sayede de gelmiş geçmiş en iyi 3d Modelleme - dokulama - rigging - sıvı & duman simülasyon - parçacık simülasyon - animasyon - hareket eşleme - renderleme - video editing ve compositing programı olma özelliği kazanana kadar sayısız insan tarafından geliştirilmeye bşalanmıştır.
