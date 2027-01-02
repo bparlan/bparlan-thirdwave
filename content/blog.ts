@@ -208,6 +208,11 @@ export interface Heading {
 
 const VIDEO = /^https:\/\/(?:www\.)?(youtube|vimeo)\.com\/\S+$/;
 
+const picture = ({ href, text }: Pick<Tokens.Image, 'href' | 'text'>) => `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" loading="lazy" decoding="async" />`;
+
+/** A picture that opens in full size. Without a description it stays a plain picture, because a link needs a name. */
+const openPicture = (image: Tokens.Image) => (image.text ? `<a href="${escapeHtml(image.href)}" target="_blank" rel="noopener">${picture(image)}</a>` : picture(image));
+
 /** The post as HTML, with its headings. Raw HTML in a post is shown as text, never run. */
 export const renderPost = (post: Post, watchLabel: string) => {
   const headings: Heading[] = [];
@@ -228,6 +233,11 @@ export const renderPost = (post: Post, watchLabel: string) => {
         return `<h${level} id="${id}">${inner}</h${level}>\n`;
       },
       paragraph({ tokens, text }: Tokens.Paragraph) {
+        // Pictures alone in a paragraph: one becomes a figure, more become a gallery.
+        const pictures = tokens.filter((token): token is Tokens.Image => token.type === 'image');
+        const alone = pictures.length > 0 && tokens.every(token => token.type === 'image' || token.type === 'br' || token.raw.trim() === '');
+        if (alone && pictures.length > 1) return `<div class="post-gallery">${pictures.map(openPicture).join('')}</div>\n`;
+        if (alone) return `<figure>${openPicture(pictures[0])}${pictures[0].title ? `<figcaption>${escapeHtml(pictures[0].title)}</figcaption>` : ''}</figure>\n`;
         const video = text.trim().match(VIDEO);
         if (!video) return `<p>${this.parser.parseInline(tokens)}</p>\n`;
         const site = video[1] === 'vimeo' ? 'Vimeo' : 'YouTube';
@@ -239,7 +249,7 @@ export const renderPost = (post: Post, watchLabel: string) => {
         const outside = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
         return `<a class="text-link" href="${escapeHtml(href)}"${outside}>${label}</a>`;
       },
-      image: ({ href, text }) => `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" loading="lazy" decoding="async" />`,
+      image: picture,
       code: ({ text }) => `<pre tabindex="0"><code>${text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre>\n`,
     },
   }).parse(post.markdown, { async: false });

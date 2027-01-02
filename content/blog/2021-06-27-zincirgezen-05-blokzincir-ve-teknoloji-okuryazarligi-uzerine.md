@@ -61,13 +61,10 @@ https://twitter.com/Snyke/status/1393860414878924803
 
 ### Transaction Per Second - TPS
 
--   ![](/wp-content/uploads/2021/06/tps1-2.jpg)
-
--   ![](/wp-content/uploads/2021/06/tps2.jpg)
-
--   ![](/wp-content/uploads/2021/06/tps3.jpg)
-
--   ![](/wp-content/uploads/2021/06/tps4.png)
+![](/wp-content/uploads/2021/06/tps1-2.jpg)
+![](/wp-content/uploads/2021/06/tps2.jpg)
+![](/wp-content/uploads/2021/06/tps3.jpg)
+![](/wp-content/uploads/2021/06/tps4.png)
 
 Ethereum Creators: Charles Hoskinson, Vitalik Buterin, Gavin Wood etc..
 

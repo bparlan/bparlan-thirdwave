@@ -17,3 +17,8 @@ Lemse Computer, basit seviye HTML, PHP ve MySQL kullanılarak yapılmış bir bi
 
 **Site Tasarım & Geliştirme:**
 Barış Parlan
+
+![Lemse Computer web sitesi, ekran görüntüsü 1](/wp-content/uploads/2012/01/Lemse-Computer-1.jpg)
+![Lemse Computer web sitesi, ekran görüntüsü 2](/wp-content/uploads/2012/01/Lemse-Computer-2.jpg)
+![Lemse Computer web sitesi, ekran görüntüsü 3](/wp-content/uploads/2012/01/Lemse-Computer-3.jpg)
+![Lemse Computer web sitesi, ekran görüntüsü 4](/wp-content/uploads/2012/01/Lemse-Computer-4.jpg)

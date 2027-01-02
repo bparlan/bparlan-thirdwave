@@ -47,9 +47,14 @@ Komik olan ise, halkın mevcut **yaratılmış problem'**den bu derece kâr sağ
 
 Medya ise bu masa hakkında olduğu gibi bu ada hakkında da olan bitene dair haber yapmak konusunda çok rezil bir noktadadır. **Kıbrıs Manşet** adlı *sözümona* haber sitesi 29 Haziran tarihli haberinde ellerine geçen bilgilere dayanarak ELAM'ın (Ülkü Ocaklarının Rum Versiyonu) 20 Temmuz'da saldırıda bulunacakları haberini servis etti. Komiktir ki 25 Haziran 2016'da aynı haber aynı metin ile aynı sitede servis edilmiş durumda. Yalan haberciliğin otomasyona bağlandığı sitede milliyetçi ideoloji sömüren üç paragraf *copy+paste* metin, etrafındaki 6 reklam ile esas amacını net bir şekilde göstermektedir. Yarın öbürgün sayfaları kaldırma ihtimallerinden dolayı (ve reklam'dan gelir kazanmamaları için) bu sefer link vermek yerine ekran görüntüsü koyuyorum.
 
+![Kıbrıs Manşet sitesinin ekran görüntüsü, 2017](/wp-content/uploads/2017/07/KibrisManset-2017-ELAM.jpg)
+![Kıbrıs Manşet sitesinin ekran görüntüsü, 2016](/wp-content/uploads/2017/07/KibrisManset-2016-ELAM.jpg)
+
 ### Medyada Haber Metni Kıyaslama
 
 **Haber değeri taşıyan olay** konusunda bu hafta öyle bir örnek yaşandı ki hakkında bir iki satır yazmadan geçemeyeceğim. Tözün Kurutemizleme adlı şirkete yapılan polis baskını sonucu 9 yabancı kadın işçi, çalışma / oturma izinleri olmaması gerekçesi ile 15 gün sonra sınır-dışı edilmek üzere hapse gönderildiler. Kıbrıs Gazetesinin yayımladığı haber metninin ve o haberi kaynak göstererek yorumlayan Ankara Değil Lefkoşa adlı sitenin metnini kaydettim. Bu metinlerin sol taraflarına görsel olarak **işçiler** için mavi, **patron** için kırmızı, **nötr** ifade için ise gri şerit çektim. Göz atınca çok daha rahat anlayacaksınızdır.
+
+![Aynı olayın iki haber metni yan yana, farklı yerleri işaretli](/wp-content/uploads/2017/07/Haber-Degeri.jpg)
 
 *Medya Haber Metni Kıyaslaması: Patron / İşçi*
 

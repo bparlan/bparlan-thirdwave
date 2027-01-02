@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { blogDataFor, blogTextsFor, forMachines, listed, loadPosts, partsOf, type Post, redirectsFor, relatedTo, rssFor, tagsOf, renderPost, translationFor } from '../content/blog';
 import { parseContent } from '../content/schema';
@@ -18,12 +18,29 @@ describe('the blog', () => {
     for (const post of posts) expect(post.address).toMatch(/^\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9-]+\/$/);
   });
 
+  test('every row of the archive shows a date, and only the year where the day is not certain', () => {
+    const html = pages.find(page => page.address === content.blog.archiveAddress)!.html();
+    const rows = [...html.matchAll(/<li data-post[^>]*>(<time[^>]*>([^<]+)<\/time>)?/g)].map(match => match[2]);
+    expect(rows).toHaveLength(listed(posts).length);
+    for (const date of rows) expect(date).toMatch(/^((\d{2}\.)?\d{2}\.)?\d{4}$/);
+  });
+
+  test('pictures alone in a paragraph become a figure or a gallery', () => {
+    const one = renderPost(draft('![A cat](/a.jpg "My cat")'), 'Watch').html;
+    expect(one).toContain('<figure><a href="/a.jpg"');
+    expect(one).toContain('<figcaption>My cat</figcaption>');
+    const many = renderPost(draft('![One](/a.jpg)\n![Two](/b.jpg)'), 'Watch').html;
+    expect(many).toContain('<div class="post-gallery">');
+    expect(many.match(/<img /g)).toHaveLength(2);
+    expect(renderPost(draft('![](/a.jpg)Text beside it'), 'Watch').html).toMatch(/^<p><img /);
+  });
+
   test('links inside the blog lead to pages that exist', () => {
     const known = new Set([...pages.map(page => page.address), ...content.menu.map(page => page.address), ...content.articles.map(page => page.address)]);
     const broken = pages.flatMap(page =>
       [...page.html().matchAll(/<a [^>]*href="(\/[^"#?]*)/g)]
         .map(match => match[1])
-        .filter(link => !known.has(link) && !link.startsWith('/wp-content/'))
+        .filter(link => !known.has(link) && !existsSync(`public${decodeURI(link)}`))
         .map(link => `${page.address} -> ${link}`),
     );
     expect(broken).toEqual([]);
@@ -178,7 +195,7 @@ describe('the blog', () => {
       expect(link).not.toMatch(/[{}"\s]/);
     }
     expect(new URL(links.find(link => link.startsWith('https://x.com'))!).searchParams.get('text')).toBe(post.title);
-    expect(html({ ...post, readersOnly: true })).not.toContain('id="share"');
+    expect(html({ ...post, readersOnly: true })).not.toContain('data-share');
   });
 
   test('a research paper shows its DOI, its citation and the data that Google Scholar reads', () => {

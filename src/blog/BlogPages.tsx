@@ -29,11 +29,8 @@ const plainLink = 'underline decoration-dotted underline-offset-4 hover:decorati
 const longDate = (date: string, lang: Post['lang']) =>
   new Date(`${date.length === 7 ? `${date}-15` : date}T12:00:00Z`).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { ...(date.length > 7 && { day: 'numeric' }), month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PostDate: React.FC<{ post: Post }> = ({ post }) => (sectionOf(post).yearOnly ? <time dateTime={post.date.slice(0, 4)}>{post.date.slice(0, 4)}</time> : <time dateTime={shownDate(post)}>{longDate(shownDate(post), post.lang)}</time>);
-/** The day and month in a list that already shows the year. */
-const shortDate = (post: Post) => {
-  const [, month, day] = shownDate(post).split('-');
-  return sectionOf(post).yearOnly ? '' : [day, month].filter(Boolean).join('.');
-};
+/** "28.06.2021" for lists, or as much of it as is known: "01.2013", "2011". */
+const listDate = (post: Post) => (sectionOf(post).yearOnly ? shownDate(post).slice(0, 4) : shownDate(post).split('-').reverse().join('.'));
 
 const Newsletter: React.FC<{ lang: Post['lang'] }> = ({ lang }) => {
   const text = blog.labels[lang];
@@ -93,10 +90,10 @@ interface Group {
 }
 
 const PostList: React.FC<{ posts: Post[] }> = ({ posts }) => (
-  <ul className="space-y-2">
+  <ul className="space-y-4 sm:space-y-2">
     {posts.map(post => (
       <li key={post.name} data-post lang={post.lang} className="flex flex-col sm:flex-row sm:gap-5">
-        {shortDate(post) && <time dateTime={shownDate(post)} className="text-xs text-neutral-400 shrink-0 sm:pt-1 sm:w-14">{shortDate(post)}</time>}
+        <time dateTime={sectionOf(post).yearOnly ? listDate(post) : shownDate(post)} className="text-xs text-neutral-400 shrink-0 sm:pt-1 sm:w-[11ch] tabular-nums">{listDate(post)}</time>
         <a href={post.address} className="text-base text-neutral-100 hover:underline underline-offset-4 break-words">{post.title}</a>
       </li>
     ))}
@@ -296,16 +293,16 @@ const IndexBar: React.FC<{ headings: Heading[]; label: string }> = ({ headings, 
 
 /**
  * Plain links in a list that opens without JavaScript. client.ts adds "Copy link", and the phone's own share menu.
- * Personal and hidden posts have no share button.
+ * Personal and hidden posts have no share button. The quiet one sits under the title, the other at the end of the text.
  */
-const ShareMenu: React.FC<{ post: Post }> = ({ post }) => {
+const ShareMenu: React.FC<{ post: Post; quiet?: boolean }> = ({ post, quiet }) => {
   const text = blog.labels[post.lang];
   const values: Record<string, string> = { url: site.url + post.address, title: post.title, description: post.description };
   return (
-    <details id="share" data-url={values.url} data-title={post.title} data-copied={text.copied} className="open:basis-full">
-      <summary className="accent-button list-none [&::-webkit-details-marker]:hidden"><Share2 className="w-4 h-4" aria-hidden />{text.share}</summary>
+    <details data-share data-url={values.url} data-title={post.title} data-copied={text.copied} className="open:basis-full">
+      <summary className={`${quiet ? 'text-link inline-flex items-center gap-2 text-sm cursor-pointer' : 'accent-button'} list-none [&::-webkit-details-marker]:hidden`}><Share2 className="w-4 h-4" aria-hidden />{text.share}</summary>
       <ul className="flex flex-wrap gap-x-5 gap-y-3 mt-3 border border-neutral-800 bg-neutral-950 p-4 text-sm">
-        <li id="copy_link" hidden><button type="button" className="text-link cursor-pointer font-bold" aria-live="polite">{text.copyLink}</button></li>
+        <li data-copy-link hidden><button type="button" className="text-link cursor-pointer font-bold" aria-live="polite">{text.copyLink}</button></li>
         {blog.shareTo.map(({ name, link }) => (
           <li key={name}><a href={link.replace(/\{(\w+)\}/g, (match, key: string) => (values[key] ? encodeURIComponent(values[key]) : match))} className="text-link" target={link.startsWith('mailto:') ? undefined : '_blank'} rel="noopener">{name}</a></li>
         ))}
@@ -349,6 +346,7 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
   const text = blog.labels[post.lang];
   const mayBeOutdated = post.categories.some(id => blog.agingCategories.some(aging => id === aging || id.startsWith(`${aging}/`)));
   const showsImage = post.image && !post.markdown.includes(post.image);
+  const mayBeShared = !post.readersOnly && !post.unlisted;
   const reply = email && `${email}?subject=${encodeURIComponent(`${text.replySubject}: ${post.title}`)}`;
 
   return (
@@ -358,7 +356,10 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
         <BackLink href={post.lang === 'en' && !section.yearOnly ? blog.address : sectionAddress(section.id)}>{post.lang === 'en' ? (section.yearOnly ? section.nameEn : text.allPosts) : section.name}</BackLink>
         <header className="space-y-3 border-b border-neutral-800 pb-6">
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight break-words">{post.title}</h1>
-          <p className="text-xs text-neutral-400">{section.quoted && `${text.sharedBy}: `}{about.name} | <PostDate post={post} /> | <CategoryLinks ids={post.categories} /></p>
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+            <p className="text-xs text-neutral-400">{section.quoted && `${text.sharedBy}: `}{about.name} | <PostDate post={post} /> | <CategoryLinks ids={post.categories} /></p>
+            {mayBeShared && <ShareMenu post={post} quiet />}
+          </div>
           {translation && <p className="text-sm"><a href={translation.address} lang={translation.lang} className="text-link">{text.otherLanguage}</a>{post.translationOf && ` ${text.translated.replace('{year}', shownDate(translation).slice(0, 4))}`}</p>}
         </header>
         {showsIndex && <IndexBar headings={headings} label={text.index} />}
@@ -374,13 +375,10 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
             {(tags.get(tagName(tag))?.posts.length ?? 0) > 1 ? <a href={tagAddress(tagName(tag))} className={plainLink} style={{ color: accent.accent }}>{tag}</a> : tag}
           </React.Fragment>
         ))}</p>}
-        <Newsletter lang={post.lang} />
-        {related.length > 0 && (
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-white">{text.related}</h2>
-            <PostListWithYears posts={related} />
-          </section>
-        )}
+        <div className="flex flex-wrap items-start gap-3">
+          {mayBeShared && <ShareMenu post={post} />}
+          {reply && <a href={reply} className="accent-button">{text.reply}</a>}
+        </div>
         {post.comments.length > 0 && (
           <section className="space-y-4 border-t border-neutral-800 pt-6">
             <h2 className="text-xl font-bold text-white">{text.comments} ({post.comments.length})</h2>
@@ -394,10 +392,13 @@ export const PostPage: React.FC<{ post: Post; html: string; headings: Heading[];
             </ul>
           </section>
         )}
-        <div className="flex flex-wrap items-start gap-3">
-          {!post.readersOnly && !post.unlisted && <ShareMenu post={post} />}
-          {reply && <a href={reply} className="accent-button">{text.reply}</a>}
-        </div>
+        <Newsletter lang={post.lang} />
+        {related.length > 0 && (
+          <section className="space-y-4">
+            <h2 className="text-xl font-bold text-white">{text.related}</h2>
+            <PostListWithYears posts={related} />
+          </section>
+        )}
         <nav aria-label={parts ? `${text.series}: ${text.morePosts}` : text.morePosts} className="grid sm:grid-cols-2 gap-6 border-t border-neutral-800 pt-6 text-sm">
           {[{ neighbour: older, label: text.previous }, { neighbour: newer, label: text.next }].map(({ neighbour, label }, i) =>
             neighbour ? (

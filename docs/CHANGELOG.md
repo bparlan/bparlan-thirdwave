@@ -83,3 +83,6 @@ All notable changes to this project will be documented in this file.
 - Completed the correct reference list of the 2017 journal article with two sources that were missing
 - Published the Black Mirror paper from 2015, with its language edited, and added it to the research page
 - Published the film analyses of Wild Tales and Blade Runner from 2015, with their language edited
+- Brought back 115 pictures of old posts in their first positions, and the figures of four papers; pictures can now have a caption or form a gallery
+- Showed a date on every row of the archive
+- Added a share button under the title of each public post, and moved sharing, replying and comments above the newsletter box

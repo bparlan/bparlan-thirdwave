@@ -101,7 +101,7 @@ When I try to identify dividend segments of this $60 price tag, I find out Alex 
 
 > “Another way to look at it is to say publishers such as Activision and Electronic Arts receive $45 after retailers take a $15 cut. Publishers turn around and pay a $7 licensing fee to console manufacturers such as Microsoft, Sony and Nintendo. The cost of making, packaging and shipping game discs to stores carves up another $4. Finally, not all games sell, so the expense of returning unsold inventory eats up another $7.” (Pham, 2010)
 
-*Figure 1 Anatomy of a $60 Video Game (picture not included)*
+![Pie chart of a $60 game: publisher $27, retailer margin $15, returns $7, platform royalty $7, distribution and cost of goods $4](/media/papers/game-economy-figure-1.jpg "Figure 1. Anatomy of a $60 Video Game. Chart: Alex Pham, Los Angeles Times")
 
 So in a short version, after paying all the expenses of the sales, the publisher takes 27$ for each sold copy of the game while developers that worked for years to make it takes no share from the success of the shares in exchange of no risk for failure.
 
@@ -111,7 +111,7 @@ Addition to this point, game critic and reviewer Melissa Loomis writes her view 
 
 A change in the trend of video game distribution format easily proven with statistical data with regular research done by ESA based on every year’s format sale percentages (ESA, 2015, p. 13). As we know that digitally distributed games do not have cost of good as physical items, no distribution cost, no storage cost in returns, actually no returned item at all and no retailer margin, critical question must be answered at this exact point, why digital products are sold with the exact price of physical format?
 
-*Figure 2 Digital and Physical Sales Comparison by years (picture not included)*
+![Bar chart of digital and physical sales: digital grows from 29% in 2010 to 32%, 41%, 47% and 52% in 2014](/media/papers/game-economy-figure-2.jpg "Figure 2. Digital and Physical Sales Comparison by Years")
 
 In an article written by Eddie Makuch at GameSpot magazine, he includes Nintendo’s president Satoru Iwata’s explanation into this specific topic as *“we decided that, since the contents are the same, the company would offer the software at the same price, be it the packaged version or the digital version”* (Makuch, 2013). Obvious that this is not a reasonable answer in terms of political economy aspects of the issue and solution applied for the problem benefits only for the corporation while technological advancement was in favor of opposite.
 
@@ -163,7 +163,7 @@ As the game industry became the newest communication media, which involves with 
 
 When Christian Fuchs mentions about social media, he reminds us that amount of time a user spends to create data and value over the network is potentially transformed into profit by a company which is called *“the law of value”* (Fuchs, 2014, p. 115). This issue relatively exists in the video game world since every action of the player recorded by the game and those decision / interaction records are available for producers to examine for analyze. For example, *“Walking Dead”* is an adventure game where story narrative is linear in essence, but decision options given to user creates a feeling of authentic storyline: It is up to the players’ decision to rescue a character or abandon, this decision does not change games linear narrative where player goes from A to B eventually, alone, or not. However, at the end of the chapter surprising screen greets the user with the statistical results of their choices compared to other users’ decisions.
 
-*Figure 3 Walking Dead End of Chapter Statistics Screen (picture not included)*
+![The screen after a chapter of The Walking Dead game, comparing five choices of the player with those of other players](/media/papers/game-economy-figure-3.jpg "Figure 3. The Walking Dead, End of Chapter Statistics Screen")
 
 This is literally social research on human behavior and the decision about topics that are extremely deep in the aspect of psychology, as whether the user would let or help another character to commit suicide which caused by a feeling of waste (66% saved him). This control of users’ decisions / interactions creates risky issues since users buying habits can observed.
 
@@ -199,7 +199,7 @@ Just a decade ago, there was a job title named *“beta-tester”*, a worker who
 
 Since developing a game takes too much time and companies need to increase their game’s shelf life, they have a tendency to release free modification tools or level-design programs for players to let them develop their own “mods”. As companies show this as giving freedom to users, it is the exploitation of labor in simplest form since no user paid for their efforts while they increase the profit of the company. Christian Fuchs reminds us that when a person loves to do this as a hobby, this does not make a person less exploited (Fuchs, 2014, p. 64).
 
-*Figure 4 - Top Games by Current Player on Steam ~2016 Jan 25 - 22:20 (picture not included)*
+![List of the ten games with the most players: Dota 2 first with 671,339, Counter-Strike: Global Offensive second with 597,773](/media/papers/game-economy-figure-4.jpg "Figure 4. Top Games by Current Players on Steam, 25 January 2016, 22:20")
 
 As seen in Figure 4, top two games on the list are Dota 2 and Counter-Strike. Their current player number was more than 1 million even in their lower period in terms of time, which is more than the sum of all games in the rest of the list. Surprisingly Dota 2 was originally a modification for WarCraft game which name was *"Defense Of The Ancients"*. In the same manner, Counter-Strike is a modification of Half-Life. Those two games invented by modders and became a stand-alone product of their own after eventual acquisitions, which demonstrates us the importance of modding for the video game industry as they bring in creativity, which is commercially risky for companies. This *“unpaid labor which veiled by the perception of modding as a leisure activity”* named as *“playbour”* by Kücklich in his article about modding community (Kücklich, 2005).
 

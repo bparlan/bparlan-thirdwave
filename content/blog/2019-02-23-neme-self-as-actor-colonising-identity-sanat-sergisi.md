@@ -23,9 +23,8 @@ Yaptığı [open call](https://www.neme.org/blog/self-as-actor-call-for-entries)
 
 Sergide çalışması bulunan sanatçı ve katılımcıların tam listesi şu şekilde: Garrett Lynch (IRL), Ben Grosser, Jennifer Gradecki & Curry Derek, Andreas Papallas, Alexia Achilleos, Tyler Coburn, Hazel Soper, Sid & Jim (Jim Bicknell-Knight, Sidney Smith), Liat Berdugo & Emily Martinez, Christina Smiros, Barış Parlan, Lanfranco Aceti, Maria Alexandrou, Kammari Research Group (Sakari Laurila, Lau Lukkarila, Niklas Toivakainen). Ayrıca Adam Harvey sergiye Think Privacy adlı poster seçkisi ile renk katmakta.
 
--   ![](/wp-content/uploads/2019/09/poster1.jpg)
-
--   ![](/wp-content/uploads/2019/09/poster2.jpg)
+![](/wp-content/uploads/2019/09/poster1.jpg)
+![](/wp-content/uploads/2019/09/poster2.jpg)
 
 Bünyesinde benim de çalışmamın bulunduğu Self as Actor: Colonizing Identity adlı sanat sergisini, 15 Şubat - 15 Mart tarihleri arasında Limasol - NeMe Sanat Merkezi'nde ziyaret edebilirsiniz. Günümüzde hayatlarımızın çılgınca dijitalleştiği gerçekliğinde, kimliklerimizin ve varoluşumuzun hangi noktaya gittiğine dair çok farklı bakış açıları göreceğinize eminim...
 

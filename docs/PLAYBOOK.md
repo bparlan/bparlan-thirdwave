@@ -89,6 +89,7 @@ The menu is designed for 9 items: 3 x 3 on phones, and filling the full height o
    ```
 3. A YouTube or Vimeo address on a line of its own becomes a button. A single line break stays a line break, which suits poems.
    A post with three headings or more gets an index by itself: at the side on wide screens, in a slim bar on phones.
+   A picture on a line of its own: `![What it shows](/media/picture.jpg "The text under it")`. The text under it is optional. Several pictures on lines right below each other become a gallery, two in a row. A click opens the full picture.
 4. Run `npm run build`. It names the file and the problem if something is wrong.
 5. Commit and push. The list, categories, feed, sitemap and text copies update by themselves.
 
@@ -121,7 +122,7 @@ paper:
 A DOI never changes. Write it only after the work is published there, and open `https://doi.org/` with it once. In the list of references, end a work with its DOI link where it has one.
 
 #### Share Links
-The list below each post is `blog.shareTo` in `content/site.yaml`. To add or remove a platform, change only that list. LinkedIn and Facebook read the title, text and picture from the page, so give an important post its own `image`, best at 1200 x 630. Personal and unlisted posts have no share button.
+Every public post has a share button under its title and another after its text. Their list is `blog.shareTo` in `content/site.yaml`. To add or remove a platform, change only that list. LinkedIn and Facebook read the title, text and picture from the page, so give an important post its own `image`, best at 1200 x 630. Personal and unlisted posts have no share button.
 
 #### Blog Languages
 `/blog` is in English and shows English posts first. `/blog/turkce/` is the Turkish home. A post has one language and its own address. Write in the language the text wants, and translate only what deserves it. Each language has a feed: `/rss-en.xml` and `/rss-tr.xml`.

@@ -21,9 +21,8 @@ https://www.youtube.com/watch?v=xl-Wp1XvmCU
 
 https://www.youtube.com/watch?v=zfVgPmyWYBo
 
--   ![](/wp-content/uploads/2021/06/1719766884Generation-Guide.jpeg)
-
--   ![](/wp-content/uploads/2021/06/Gen_Research_precis_FINAL_06_09_13.jpeg)
+![](/wp-content/uploads/2021/06/1719766884Generation-Guide.jpeg)
+![](/wp-content/uploads/2021/06/Gen_Research_precis_FINAL_06_09_13.jpeg)
 
 MUD & BBS - Old Internet
 

@@ -20,4 +20,6 @@ Kitleler halinde imha edilen insanların sayısı milyonlar ile ifade edildiğin
 
 Yol kenarında bir kamyonet arkasında kuzu / inek gördüğünüz vakit etrafınıza bakınınız öncelikle. O gördüğünüz canların fiyatı, kilosu, ve teslim tarihi üzerine tartışan bir işletme fark etmeniz çok olasıdır. Sonra da hayvanların gözlerine bakınız birkaç saniye olsun. Kimi insanların, doğada yaşaması gereken bu canlılar ile tek bağı bu bakışmalardan oluşacak olabilir. **Afiyet olsun modern insan**.
 
+![Yolda, kasasında iki hayvan taşıyan bir kamyonet](/wp-content/uploads/2017/06/DSC_1525-E.jpg)
+
 *Et - Kasap - Restorant Üçlüsünde İki Can*

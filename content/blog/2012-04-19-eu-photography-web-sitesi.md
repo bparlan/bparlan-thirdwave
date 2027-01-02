@@ -14,3 +14,8 @@ Fotoğraf Sanatçısı Emre Uyar'ın bütün taleplerini en başarılı şekilde
 **Site Adresi:** [www.emreuyar.com](https://web.archive.org/web/20120430211659/http://www.emreuyar.com:80/) **Tasarım & Geliştirme:** Barış E. Parlan
 
 #### Görsel Galeri:
+
+![EU Photography web sitesi, ekran görüntüsü 1](/wp-content/uploads/2012/04/EU-Web-011-e1424529619264.jpg)
+![EU Photography web sitesi, ekran görüntüsü 2](/wp-content/uploads/2012/04/EU-Web-021.jpg)
+![EU Photography web sitesi, ekran görüntüsü 3](/wp-content/uploads/2012/04/EU-Web-041.jpg)
+![EU Photography web sitesi, ekran görüntüsü 4](/wp-content/uploads/2012/04/EU-Web-051.jpg)

@@ -152,11 +152,10 @@ if (links.length > 0) {
   });
 }
 
-// The share button: phones and tablets open their own share menu, other devices the list of links.
-const share = document.getElementById('share') as HTMLDetailsElement | null;
-if (share) {
+// The share buttons: phones and tablets open their own share menu, other devices the list of links.
+for (const share of document.querySelectorAll<HTMLDetailsElement>('[data-share]')) {
   const { url, title, copied } = share.dataset as Record<string, string>;
-  const row = document.getElementById('copy_link')!;
+  const row = share.querySelector<HTMLElement>('[data-copy-link]')!;
   const button = row.querySelector('button')!;
   const label = button.textContent;
   row.hidden = false;

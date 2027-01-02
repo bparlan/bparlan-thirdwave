@@ -40,7 +40,7 @@ Every post has one `section`. `library` holds texts by other writers and `portfo
 
 The outside links were cleaned on 2026-12-24: 61 unsafe, sold or referral links lost their link, 83 dead ones point to the Internet Archive, and 32 became plain text.
 
-Pictures of old posts keep their WordPress address, in `public/wp-content/uploads`. The posts were converted on 2026-12-24 from the backup of 2025-12-07. 56 pictures were already missing in every backup checked and were left out.
+Pictures of old posts keep their WordPress address, in `public/wp-content/uploads`. The posts were converted on 2026-12-24 from the backup of 2025-12-07. 56 pictures were missing in the backups checked then. On 2027-01-02 an older backup of 2019 gave back the galleries of the old web design posts and the pictures of seven other posts, each in its first position. Still missing: pictures in `oyungezer`, `islandim`, `lorekeeper-zenginlik-hikayede-saklidir`, `fata-morgana-gemiler-nasil-ucar` and `gelecekten-haberler-3`, and two in the live broadcast post of 2021-04-25; most of them were on other websites. Pictures of the papers are in `public/media/papers`.
 
 `/blog.json` lists every public post as data. ownwire (formerly Darkwire) reads it, so add fields but never rename them. `categories` holds the ids from `content/site.yaml`. Personal and hidden posts are not in it.
 

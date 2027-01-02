@@ -19,3 +19,10 @@ Tasarım: [Şakir Yıldırım](https://web.archive.org/web/20120120021031/http:/
 Programlama: [Samed Konak](https://web.archive.org/web/20120111025127/http://www.samkon.org:80/)
 
 Proje Yönetimi & CSS & Flash: Barış Parlan
+
+![Turkorea web sitesi, ekran görüntüsü 1](/wp-content/uploads/2012/01/TurKorea-v5-Ana-Sayfa.jpg)
+![Turkorea web sitesi, ekran görüntüsü 2](/wp-content/uploads/2012/01/TurKorea-v5-Bilgi-Merkezi.jpg)
+![Turkorea web sitesi, ekran görüntüsü 3](/wp-content/uploads/2012/01/TurKorea-v5-Hizmetlerimiz.jpg)
+![Turkorea web sitesi, ekran görüntüsü 4](/wp-content/uploads/2012/01/TurKorea-v5-Ticaret-Katalogu.jpg)
+![Turkorea web sitesi, ekran görüntüsü 5](/wp-content/uploads/2012/01/Giris.jpg)
+![Turkorea web sitesi, ekran görüntüsü 6](/wp-content/uploads/2012/01/ana4.jpg)

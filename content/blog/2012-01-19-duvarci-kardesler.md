@@ -15,4 +15,11 @@ Duvarcı Kardeşler ferforje - demir işleri yapan şirket için hazırladığı
 
 [www.duvarcikardesler.com](https://web.archive.org/web/20111224170133/http://duvarcikardesler.com:80/)
 
+![Duvarcı Kardeşler web sitesi, ekran görüntüsü 1](/wp-content/uploads/2012/01/01-ana.jpg)
+![Duvarcı Kardeşler web sitesi, ekran görüntüsü 2](/wp-content/uploads/2012/01/02-kat.jpg)
+![Duvarcı Kardeşler web sitesi, ekran görüntüsü 3](/wp-content/uploads/2012/01/03-gal.jpg)
+![Duvarcı Kardeşler web sitesi, ekran görüntüsü 4](/wp-content/uploads/2012/01/04-ref.jpg)
+![Duvarcı Kardeşler web sitesi, ekran görüntüsü 5](/wp-content/uploads/2012/01/05-hak.jpg)
+![Duvarcı Kardeşler web sitesi, ekran görüntüsü 6](/wp-content/uploads/2012/01/06-ilet.jpg)
+
 Site tasarımı için gerekli menü Adobe Flash CS ve ActionScript kullanılarak yapılmıştır...

@@ -57,6 +57,8 @@ Corruption increases when the investigator accepts a bribe, and increases even f
 
 From the perspective of feminist theory, it is important to see the role of Helena (the wife) at this point. She is represented as a cheetah in the credits, and she negotiated much better with the investigator and the lawyer, while Mauricio had already given up on his son in order to protect his personal power.
 
+![Passengers in the cabin of a plane; Pasternak stands at the far end of the corridor](/media/papers/wild-tales-pasternak.jpg "The plane scene with Salgado and Isabel in front. Wild Tales, 2014")
+
 When we look at Salgado’s patriarchy with this background, we easily understand that the problem is not Salgado as a person, but the system that gives “power” to such persons.
 
 During the conversation of Salgado and Isabel, we can see Pasternak walk the whole corridor of the plane from back to front, like an Easter egg of the story. To me this looked like a march of confidence, as he walked through a plane full of people who had a major impact on his life, even though only his back was visible to the passengers.

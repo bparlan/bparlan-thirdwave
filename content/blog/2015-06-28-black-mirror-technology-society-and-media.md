@@ -31,6 +31,8 @@ Our societies are used to consuming Hollywood-style products that try to give th
 
 When it comes to criticizing society, environment, politics or technology, constructing a dystopia and writing stories in that future lets us express real-world issues in a more realistic way, by showing the results through exaggeration. Dystopias usually contain dehumanization and totalitarian governments. In Black Mirror we will observe very similar topics.
 
+![The title of the series under broken glass: Black Mirror](/media/papers/black-mirror-title.jpg "The title of the series. Picture: Channel 4")
+
 Each episode is self-contained, with different characters and a different world. This gives us the opportunity to look at different forms of “media”, since media blends with technology in a very different way every time.
 
 ## The National Anthem
@@ -54,6 +56,8 @@ Art critics describe the event as the “first big art event of the 21st century
 The way Carlton controls the media reminds us of an important definition of the information society, made by Sivanandan in his concept of the technological revolution: “Information is not only a factor of production, so to speak, but also a factor in social communication and political discourse. The term ‘information society’ should be understood to mean both the information fed into machines to produce commodities and the information fed to people to produce cultural homogeneity, political consensus etc. Those who control the means of communication control also the economic, the cultural and the political.” (Sivanandan, 1996)
 
 In summary, we see a very creative anarchist approach to protesting against the media-saturated society, and how an individual can affect the public agenda and politics by personal determination.
+
+![A person lying alone on an empty bridge over a river](/media/papers/black-mirror-the-national-anthem.jpg "The National Anthem. Picture: Channel 4")
 
 ## Fifteen Million Merits
 
@@ -96,6 +100,8 @@ In his speech, he criticizes the media, which is the dominating factor in their 
 The judges do not take what he said into consideration. Instead, they are impressed by his performance and offer him his own show, to keep criticizing the system. The words “I like to hear your talk again” stun Bing. "It is still possible to make one’s way in entertainment, if one is not too obstinate about one’s own concerns, and proves appropriately pliable. Anyone who resists can only survive by fitting in." (Horkheimer & Adorno, 1944) This is the strongest point of capitalism as we know it. It shows how capitalism becomes part of the media that gives people the right to criticize the system itself, and how this criticism becomes another commodity, a product within the system to sell to other people. It is very much like the inspirational YouTube videos that we see every single day, which advise us to stop watching YouTube and go out to live in reality. Exactly this happens in the script of this episode: we see Bing talking about “15,000 new meaningless items added to the store this week”, and this information is consumed by a man riding a bicycle while he buys one of those meaningless items. Especially: “Whatever the futuristic rhetoric that surrounds it, the global information society in fact works to foreclose the real productive possibilities inherent in the future. What has finally been achieved in this respect is no less than the capitalist enclosure of the future.” (Robins & Webster, 2002)
 
 We see that Bing keeps the shard of glass in a box with extreme caution, drinks real orange juice, and glances at a wooden penguin, which symbolizes Abi and her penguin origami. Lastly, he goes to a huge window with a view of a real forest and sky, which is beautiful but not free. Its price tag was that shard of glass.
+
+![Bing, seen from behind, looking at a green forest through a wall of glass](/media/papers/black-mirror-fifteen-million-merits.jpg "Fifteen Million Merits. Picture: Channel 4")
 
 ## The Entire History of You
 

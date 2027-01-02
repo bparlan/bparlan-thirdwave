@@ -25,6 +25,8 @@ In *Blade Runner (1982)*, the Tyrell Corporation produces androids and makes the
 
 ## Eye of the Pyramid
 
+![The pyramid with an eye on the one-dollar bill](/media/papers/blade-runner-eye-of-the-pyramid.jpg "The Eye of Providence on the one-dollar bill")
+
 At the very beginning of the movie, the camera flies among pyramid-shaped buildings on a very darkly lit Earth. A text tells us that the city is Los Angeles, but there is not a single tree or a hint of blue sky to be seen. Within this scene, an extreme close-up of an eye comes to the screen for a second, and then we return to the view over the city with the pyramids. This symbolism can easily be recognized from the one-dollar banknote of the USA, as the “Eye of the Pyramid”. This introduction gives us the religious framework of the movie.
 
 Other views of the city include a high level of advertising blended into cyberpunk culture, which makes religion collaborate with a capitalistic perspective as an environment. One of the main characters, the owner of the Tyrell Corporation, is introduced as a high-class person, from his “pyramid”-like, fully secured home to his game of chess. Chess is a “no luck involved” game, which gives the impression that the only way to win is to be “more clever”.
