@@ -87,3 +87,4 @@ All notable changes to this project will be documented in this file.
 - Brought back the cover pictures of 56 old posts: own designs, and stills of the films and games they write about
 - Showed a date on every row of the archive
 - Added a share button under the title of each public post, and moved sharing, replying and comments above the newsletter box
+- Named the people behind four projects in their descriptions on the collabs page, with links to their profiles

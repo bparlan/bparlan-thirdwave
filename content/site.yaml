@@ -739,32 +739,32 @@ consult:
 # ---- ~/collabs page. "url" is optional.
 partners:
   heading: ~/collabs
-  intro: The people and organizations I work with, and what I do for them.
+  intro: The people and organizations I work with as a technology consultant and mentor.
   button: VISIT
   items:
     - name: ReHub
       role: Practice space network
-      description: Health and wellness professionals find flexible places to work through ReHub. I have been its technology consultant since the beginning.
+      description: Health and wellness professionals find flexible places to work through ReHub. I have been with it since the beginning.
       url: https://rehubcy.com/
     - name: Crux
       role: Visual communication studio
-      description: Crux connects brands with independent artists for UI/UX, product design, brand identity and web applications. I am the lead technology consultant.
+      description: Crux connects brands with independent artists for UI/UX, product design, brand identity and web applications. I am the technology consultant of [Kemal Özkaram](https://www.instagram.com/kemalozkaram/).
       url: https://www.cruxcy.com/
     - name: ConnectionCyprus
       role: Documentary production
-      description: Documentaries about the culture, heritage and people of Cyprus. I design how the work is published.
+      description: "[Doğuş Bozkurt](https://www.instagram.com/saintetic/) and [Faik Uzuner](https://www.instagram.com/faikuzuner/) tell the stories of the culture, heritage and people of Cyprus in documentaries."
       url: https://www.youtube.com/@connectioncyprus
     - name: tagmac.dev
       role: Digital workshop
-      description: A workshop in Nicosia that makes maps, 3D visualizations, apps and search engines for Cyprus. It shares some of its tools as open source.
+      description: From a workshop in Nicosia, [Tağmaç Çankaya](https://www.instagram.com/tagmacdev/) makes maps, 3D visualizations, apps and search engines for Cyprus, and shares some of the tools as open source.
       url: https://tagmac.dev/
     - name: AstraCastra
       role: AI astrology startup
-      description: A Turkish AI app for birth charts and dream analysis, founded by Mustafa Bostancı. I am its [technology mentor](https://astracastra.tr/kurumsal.html).
+      description: A Turkish AI app for birth charts and dream analysis, from an idea of [Mustafa Bostancı](https://www.instagram.com/seibastian.mb/).
       url: https://astracastra.tr/
     - name: Kenshō
       role: Body and breath studio
-      description: Online nutrition, exercise and breathwork by [Güralp Yücelgazi](https://www.instagram.com/guralpyucelgazi/). I am the technology consultant.
+      description: Online nutrition, exercise and breathwork by [Güralp Yücelgazi](https://www.instagram.com/guralpyucelgazi/).
       url: https://www.instagram.com/kenshobody/
 
 # ---- ~/research page. "date", "url" and "doi" are optional.
